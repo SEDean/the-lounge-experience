@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-auNiKa+ve8zQ4qEcxtQ3D8QWLgE5ZEEXkxUaB3bkKHc='; script-src 'sha256-OXqcPgBGTq+W864sX5IE4d+2stcCQCSY+EFocIF1UC4='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qtVeuxRkhnsFvvdGN6Kb73AP473O1MC1rhNntbJqdlo='; script-src 'sha256-qnE9qYyGTWnxwJER1JWyKj5k1V0rS492Oo75FtHSD7w='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -18,188 +18,280 @@
 @font-face{font-family:"Caladea";font-weight:400;font-style:italic;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
 /* =====================================================================
    The guest journey · leave-behind
-   1. tokens   2. shell (top bar, hint bar, drawer)   3. phone pages
-   4. lock screen and messages   5. lounge web pages   6. cards (home, return, end)
+   1. tokens and resets   2. the phone (pages, sheet, banner, flash, cue)
+   3. shared pieces       4. at the door and messages   5. lounge home
+   6. ordering            7. reserving and feedback     8. cards and the lock screen
    Palette and type follow the presentation: navy, ivory, burnt orange, gold,
    Chesapeake blue; Caladea for headlines, Carlito for everything else.
    ===================================================================== */
 
-/* ---------- 1. tokens ---------- */
+/* ---------- 1. tokens and resets ---------- */
 :root{
   --navy:#0f1a40; --ivory:#f4ece4; --orange:#c4581c; --gold:#e2b238; --blue:#4874a6; --link:#3f6a9c;
-  --ink:#17191d; --mute:#6f6f6f; --rule:#e6e4de; --ok:#1f6046; --ok-bg:#e3f1ea; --warn:#7a4a00; --warn-bg:#fff1d6;
+  --ink:#17191d; --mute:#6b6f76; --rule:#e6e4de; --grey:#ecebe6; --ok:#1f6046; --ok-bg:#e3f1ea; --warn:#7a4a00; --warn-bg:#fff1d6;
   --sans:"Carlito",Calibri,Arial,sans-serif; --serif:"Caladea",Cambria,Georgia,serif;
+  --top:env(safe-area-inset-top,0px); --bottom:env(safe-area-inset-bottom,0px);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:var(--navy);color:var(--ink);font:400 17px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center;background:var(--navy);color:var(--ink);font:400 17px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 h1,h2,h3,h4,p{margin:0}
+i,em{font-style:normal}
+small{display:block;font-size:13.5px;color:var(--mute)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* tap cue: a pulsing ring on the next thing to tap */
-.cue{animation:cue 1.5s infinite}
-@keyframes cue{0%{box-shadow:0 0 0 0 #e2b238e0}70%{box-shadow:0 0 0 14px #e2b23800}100%{box-shadow:0 0 0 0 #e2b23800}}
-
-/* ---------- 2. shell ---------- */
-.app{position:relative;display:flex;flex-direction:column;height:100dvh;max-width:460px;margin:0 auto;background:#fff;overflow:hidden}
-.top{flex:none;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px 8px;background:var(--navy);color:#fff}
-.top>button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-content:center;gap:5px;font-size:22px}
-#menu i{display:block;width:22px;height:2px;border-radius:2px;background:#fff}
-.where{flex:1;min-width:0;text-align:center}
-.where b{display:block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.segs{display:flex;gap:6px;margin-top:2px}
-.segs button{flex:1;padding:9px 0}                              /* tall hit area, thin visible bar */
-.segs i{display:block;height:4px;border-radius:2px;background:#ffffff3d;transition:background .3s}
-.segs .seen i{background:#ffffff99}
-.segs .on i{background:var(--gold)}
-#phone{flex:1;min-height:0;position:relative;overflow:hidden}
-.hintbar{flex:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--ivory);border-top:1px solid var(--rule)}
-.hintbar p{flex:1;font-size:15.5px;line-height:1.3;color:var(--navy)}
-.hintbar p:empty::before{content:"Illustrative demo";color:#8a7f74}
-#next{flex:none;padding:11px 16px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700;white-space:nowrap;animation:cue 1.5s infinite}
-
-.drawer{position:absolute;inset:0;z-index:50;visibility:hidden;transition:visibility 0s .3s}
-.drawer.open{visibility:visible;transition:none}
-.drawer .scrim{position:absolute;inset:0;background:#0f1a40b3;opacity:0;transition:opacity .3s}
-.drawer.open .scrim{opacity:1}
-.drawer aside{position:absolute;left:0;top:0;bottom:0;width:min(86%,360px);padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 20px;background:#fff;display:flex;flex-direction:column;gap:8px;overflow-y:auto;transform:translateX(-102%);transition:transform .3s cubic-bezier(.3,.7,.2,1)}
-.drawer.open aside{transform:none}
-.drawer header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.drawer header b{font:400 26px var(--serif);color:var(--navy)}
-.drawer header button{width:44px;height:44px;font-size:30px;line-height:1;text-align:center;color:var(--mute)}
-.drawer aside>button,.parts button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;background:var(--ivory);color:var(--navy)}
-.drawer aside>button>b,.parts b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff}
-.drawer aside>button span,.parts span{flex:1;font-size:14.5px;line-height:1.25;color:#5f5a55}
-.drawer strong,.parts strong{display:block;font-size:17px;color:var(--navy)}
-.drawer aside>button i,.parts i{font-style:normal;font-weight:700;color:var(--orange)}
-.drawer aside>button.on{box-shadow:inset 0 0 0 2px var(--gold)}
-.drawer aside>button.plain{justify-content:center;margin-top:6px;background:none;border:1.5px solid var(--navy);font-weight:700}
-.drawer aside>p{margin-top:auto;font-size:13px;color:#8a7f74}
-
-/* ---------- 3. phone pages ---------- */
+/* ---------- 2. the phone ---------- */
+#phone{position:relative;width:100%;max-width:460px;height:100dvh;background:#fff;overflow:hidden}
+@media (min-width:600px) and (min-height:700px){#phone{max-width:400px;height:min(100dvh - 48px,860px);border-radius:36px;box-shadow:0 30px 80px #0009,0 0 0 10px #17191d}}
 .pages{position:absolute;inset:0}
-.page{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;transition:transform .32s cubic-bezier(.3,.7,.2,1),opacity .32s}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:var(--top);background:#fff;transition:transform .32s cubic-bezier(.3,.7,.2,1),opacity .32s}
 .page.in,.page.out{transform:translateX(100%)}
 .page.under{transform:translateX(-24%);opacity:.6}
-.scroll{flex:1;min-height:0;overflow-y:auto;padding-bottom:16px;scrollbar-width:none}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;position:relative}
 .scroll::-webkit-scrollbar{display:none}
-.pad{flex:none;padding:10px 16px 14px}
-.banner{position:absolute;left:10px;right:10px;top:8px;z-index:20;transform:translateY(-160%);transition:transform .45s cubic-bezier(.3,.9,.3,1)}
+.pad{padding:12px 22px calc(var(--bottom) + 24px)}
+.pad-x{padding-left:22px;padding-right:22px}
+
+.sheet-wrap{position:absolute;inset:0;z-index:30;visibility:hidden;transition:visibility 0s .34s}
+.sheet-wrap.open{visibility:visible;transition:none}
+.scrim{position:absolute;inset:0;background:#0f1a4099;opacity:0;transition:opacity .25s}
+.open .scrim{opacity:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;padding:10px 22px calc(var(--bottom) + 26px);border-radius:26px 26px 0 0;background:#fff;transform:translateY(105%);transition:transform .34s cubic-bezier(.3,.7,.2,1)}
+.open .sheet{transform:none}
+.grab{display:block;width:42px;height:5px;margin:0 auto 14px;border-radius:3px;background:#d4d8e8}
+.sheet h2{margin-bottom:6px;font:400 27px/1.15 var(--serif);color:var(--navy)}
+.sheet>p{color:#555;line-height:1.45}
+.li{display:flex;justify-content:space-between;gap:10px;width:100%;padding:12px 0;border-bottom:1px solid #eee}
+.li span{color:var(--mute);text-align:right}
+.eyebrow{margin-bottom:6px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--orange)}
+
+.banner{position:absolute;left:10px;right:10px;top:calc(var(--top) + 8px);z-index:40;transform:translateY(-200%);transition:transform .45s cubic-bezier(.3,.9,.3,1)}
 .banner.show{transform:none}
-.notice{display:block;width:100%;padding:12px 14px;border-radius:18px;background:#f2f2f4f2;backdrop-filter:blur(12px);box-shadow:0 10px 30px #0006;color:var(--ink);font-size:16px;line-height:1.35}
-.notice small{display:flex;justify-content:space-between;margin-bottom:3px;font-size:12px;letter-spacing:.08em;color:#6b6b6b}
-.flash{position:absolute;left:20px;right:20px;bottom:18px;z-index:30;padding:11px 14px;border-radius:12px;background:var(--navy);color:#fff;text-align:center;opacity:0;transform:translateY(10px);transition:.25s}
+.notice{display:flex;gap:12px;width:100%;padding:12px 14px;border-radius:20px;background:#fffffff2;backdrop-filter:blur(14px);box-shadow:0 12px 30px #0006;font-size:15.5px;line-height:1.3;color:var(--ink)}
+.notice>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--navy);color:var(--gold);font-size:13px;font-weight:700}
+.notice>span{flex:1}
+.notice small{display:flex;justify-content:space-between;margin-bottom:1px;font-size:12.5px}
+.notice small b{letter-spacing:.06em;color:var(--ink)}
+.flash{position:absolute;left:24px;right:24px;bottom:calc(var(--bottom) + 96px);z-index:35;padding:12px 16px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 .flash.on{opacity:1;transform:none}
 
-/* buttons and small text used on every page */
-.cta{display:block;width:100%;margin-top:14px;padding:15px;border-radius:6px;background:var(--orange);color:#fff;font-weight:700;font-size:17px;text-align:center}
-.cta.blue{margin-top:0;background:var(--blue)}
-.cta.outline{background:#fff;color:var(--link);border:1.5px solid var(--link)}
-.link{color:var(--link);font-size:14.5px;text-decoration:underline}
-.muted{color:var(--mute)}
+/* tap cue: a pulsing ring on the next thing to tap; rows pulse their background because a ring would be clipped */
+.cue{animation:cue 1.5s infinite}
+.item.cue,.visit .cue,.orderbar.cue{animation:cue-row 1.6s infinite}
+@keyframes cue{0%{box-shadow:0 0 0 0 #e2b238e0}70%{box-shadow:0 0 0 14px #e2b23800}100%{box-shadow:0 0 0 0 #e2b23800}}
+@keyframes cue-row{50%{background-color:#fdf1cf;color:var(--ink)}}
+
+/* ---------- 3. shared pieces ---------- */
+.center{text-align:center}
+.left{text-align:left}
+.mute{color:var(--mute)}
+.lead{margin:8px 0 4px;font-size:16px;line-height:1.45;color:#666}
 .fine{margin-top:14px;font-size:13px;color:#8a8a8a;text-align:center}
+.title{margin:8px 0 4px;font:400 32px/1.1 var(--serif);color:var(--navy)}
+.big{font-size:84px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--navy)}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 4px}
+.label{padding:14px 22px 4px;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.label.flush{padding-left:0}
+.empty{padding:40px 22px;color:var(--mute);text-align:center}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- 4. lock screen and messages ---------- */
-.lock{flex:1;display:flex;flex-direction:column;align-items:center;padding:13vh 14px 20px;background:linear-gradient(180deg,#2b2f36,var(--navy));color:#fff}
-.lock time{font-size:84px;font-weight:400;line-height:1}
-.lock>span{opacity:.75}
-.lock .slot{width:100%;margin-top:9vh}
-.lock .notice{animation:drop .5s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes drop{from{opacity:0;transform:translateY(-24px) scale(.96)}}
-.thread{flex:1;display:flex;flex-direction:column;background:#fff}
-.thread header{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 10px;border-bottom:1px solid #ddd;font-size:12px;letter-spacing:.06em;color:#444}
-.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e6e6ea;font-weight:700;letter-spacing:0;color:var(--navy)}
-.bubbles{padding:18px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.bubbles p{max-width:86%;padding:11px 14px;border-radius:18px;background:var(--orange);color:#fff;font-size:17px;line-height:1.35}
-.bubbles button{margin-top:4px;border-radius:6px;color:#fff;font-weight:700;text-decoration:underline}
-.bubbles small{margin-left:4px;font-size:12px;color:#8a8a8a}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:16px;border-radius:8px;background:var(--orange);color:#fff;font-weight:700;font-size:18px;transition:transform .12s}
+.cta:active{transform:scale(.98)}
+.cta.outline{margin-top:10px;background:#fff;color:var(--link);box-shadow:inset 0 0 0 1.5px var(--link)}
+.cta.outline.cue{animation-name:cue-row}
+.cta:disabled{background:#cfd3d9;color:#707780}
+.cta:disabled:has(.spin){background:var(--orange);color:#fff;opacity:.85}
+.spin{width:18px;height:18px;border:3px solid #fff6;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.link{color:var(--link);font-size:15px;text-decoration:underline}
 
-/* ---------- 5. lounge web pages ---------- */
-.web-addr{flex:none;margin:8px 14px 6px;padding:7px 0;border-radius:10px;background:#efefef;color:#4a4a4a;font-size:13.5px;text-align:center}
-.web-addr::before{content:"🔒 ";font-size:10px}
-.web-banner{flex:none;height:50px;display:grid;place-items:center;background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;font-weight:700;font-size:21px}
-.web-row{flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:15px;color:#444}
-.web-ok{margin:12px 16px 4px;padding:10px 12px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:700}
-.scroll>h3,.scroll>h4{padding:14px 16px 4px;font-size:19px;font-weight:700}
-.scroll>h4{font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.nav{flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 14px 8px}
+.round{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f0f1f4;color:#444;font-size:28px;line-height:1}
+.round.cart{background:none;box-shadow:inset 0 0 0 2px var(--link);color:var(--link)}
+.round.plain{background:none}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#c0262d;color:#fff;font-size:12px}
+.cart .badge{position:absolute;top:-5px;right:-5px}
+.brand{flex:none;display:grid;place-items:center;height:54px;background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;font:400 24px var(--serif)}
 
-/* welcome back */
-.web-welcome{flex:1;overflow-y:auto;padding:4px 24px 20px;text-align:center}
-.web-logo{display:grid;place-items:center;width:50px;height:50px;margin:16px auto 6px;border-radius:50%;background:var(--ivory);color:var(--navy);font-weight:700;font-size:15px}
-.web-welcome h2{margin:16px 0 4px;font-size:30px;font-weight:700;letter-spacing:-.02em}
-.web-field{margin:24px 0 14px;padding-bottom:6px;border-bottom:1px solid #999;font-size:19px;text-align:left}
-.web-field small{display:block;font-size:13px;color:var(--mute)}
-.web-seat{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
-.web-seat em{font-style:normal;font-size:14px;color:var(--mute)}
-.web-saved{margin-top:16px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:15px;text-align:left}
-
-/* menu */
-.web-select{flex:none;position:relative;margin:4px 16px 6px;padding:5px 12px;border:1px solid #cfcfcf;border-radius:6px}
-.web-select small{display:block;font-size:12px;color:var(--mute)}
-.web-select b{font-size:15px;letter-spacing:.02em}
-.web-select::after{content:"▾";position:absolute;right:12px;top:14px;color:#555}
-.web-tabs{flex:none;display:flex;gap:20px;padding:0 16px;border-bottom:1px solid #e3e3e3}
-.web-tabs button{padding:11px 0 9px;border-bottom:2px solid transparent;font-size:15.5px;color:#444}
-.web-tabs .on{border-color:var(--orange);color:var(--orange);font-weight:700}
-.web-host{flex:none;display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 16px;border-bottom:1px solid #eee}
-.web-host b{display:block;color:var(--link)}
-.web-host small{font-size:13.5px;color:var(--mute)}
-.web-host .bell{font-size:22px}
-.web-item{display:grid;grid-template-columns:1fr 64px;gap:12px;align-items:center;width:100%;padding:10px 16px;border-bottom:1px solid #efefef}
-.web-item b{display:block;font-size:17px;line-height:1.2;color:var(--link)}
-.web-item em{margin-right:6px;font-style:normal;color:var(--orange)}
-.web-item p{margin-top:2px;font-size:14px;line-height:1.25;color:var(--mute)}
-.web-item span{display:block;margin-top:3px;font-size:14px;color:#444}
-.web-item span.tag{display:inline-block}
-.web-item img,.noimg{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#ecebe6}
-.web-item.avoid p{color:var(--warn)}
-.web-item.sold b{text-decoration:line-through;color:#9a9da3}
-.web-item.sold img{filter:grayscale(1);opacity:.5}
-.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:#ecebe6;color:#33363b;font-size:12.5px;font-weight:700}
+.ok,.warn,.alert{padding:10px 14px;border-radius:10px;font-size:16px}
+.ok{margin-bottom:10px;background:var(--ok-bg);color:var(--ok);font-weight:700;text-align:left}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.alert{margin-top:14px;background:#fde7e7;box-shadow:inset 0 0 0 1px #f0b7b7;color:#8a1f1f;line-height:1.4}
+.note{margin-top:14px;padding:11px 14px;border:1px solid #d9d9d9;border-radius:8px;font-size:15px;line-height:1.4;color:#555}
+.note b{color:var(--ink)}
+.note.warn{border-color:#f0d9a8;color:var(--ink);font-size:17px}
+.note.warn small{font-weight:700;letter-spacing:.06em;color:var(--warn)}
+.note .between{margin:2px 0}
+.tick{display:grid;place-items:center;width:76px;height:76px;margin:6px auto 10px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:40px;animation:pop .45s}
+.tick.warn{padding:0;background:var(--warn-bg);color:var(--warn)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.chips{display:flex;gap:7px;justify-content:center;margin:14px 0}
+.chip,.tag{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--grey);color:#33363b;font-size:13.5px;font-weight:700}
+.chip.ok,.chip.blue,.tag.avoid{margin:0}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.blue{background:#e4ecfb;color:#1e4b9c}
 .tag.avoid{background:var(--warn-bg);color:var(--warn)}
-.web-bar{flex:none;display:flex;justify-content:space-between;width:100%;padding:16px 18px;background:var(--blue);color:#fff;font-weight:700}
 
-/* your order */
-.web-head{flex:none;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 18px 10px}
-.web-head b{font-size:22px}
-.web-head small{display:block;font-size:14px;color:var(--mute)}
-.web-head button{width:44px;height:44px;margin:-6px -10px 0 0;font-size:28px;line-height:1;text-align:center;color:#555}
-.web-line{padding:10px 18px;border-bottom:1px solid #eee}
-.web-line div{display:flex;justify-content:space-between;gap:10px}
-.web-line p{margin-left:24px;font-size:14px;color:var(--mute)}
-.web-line nav{display:flex;gap:18px;margin:6px 0 0 24px}
-.web-note{margin:12px 16px 0;padding:10px 12px;border:1px solid #d6d6d6;border-radius:6px;font-size:14.5px;color:#555}
-.web-note b{color:var(--ink)}
-.web-steps{display:flex;gap:6px;justify-content:center;margin:14px 16px 0}
-.web-steps span{padding:5px 12px;border-radius:99px;background:#ecebe6;color:#777;font-size:14px;font-weight:700;transition:.3s}
-.web-steps .on{background:var(--ok-bg);color:var(--ok)}
+.field{display:block;margin:20px 0 6px;padding-bottom:6px;border-bottom:1.5px solid #9a9a9a;font-size:19px;text-align:left}
+.field input{display:block;width:100%;border:0;outline:0;padding:2px 0;background:none;font-size:19px}
+.error{min-height:18px;font-size:13.5px;color:#b3261e}
+.check{display:flex;gap:10px;margin-top:14px;font-size:14px;line-height:1.35;color:#666}
+.check input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--orange)}
+.stepper{display:inline-flex;align-items:center;gap:6px;padding:3px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #cfcfcf}
+.stepper button{width:38px;height:38px;border-radius:50%;background:#eef1f8;color:var(--link);font-size:22px;font-weight:700;line-height:1;text-align:center}
+.stepper b{min-width:28px;font-size:18px;text-align:center}
+textarea{display:block;width:100%;min-height:78px;padding:12px;border:1.5px solid #cfcfcf;border-radius:10px;outline:0;resize:none;font-size:17px}
+textarea:focus{border-color:var(--blue)}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:14px;padding:14px 16px;border-radius:12px;background:#f6f3ee}
+.toggle i{flex:none;position:relative;width:52px;height:32px;border-radius:99px;background:#cfd3d9;transition:.2s}
+.toggle i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:.2s}
+.toggle[aria-pressed=true] i{background:var(--ok)}
+.toggle[aria-pressed=true] i::after{left:23px}
 
-/* amenity cards and the welcome-back page */
-.web-card{margin:6px 16px 4px;padding:14px 16px;border:1px solid #e3e1db;border-radius:12px}
-.web-card b{font-size:18px}
-.web-card p{margin-top:4px;font-size:15.5px;line-height:1.4;color:#666}
-.web-card .big{margin-top:4px;font-size:52px;font-weight:700;line-height:1.1}
-.web-card nav{display:flex;gap:18px;margin-top:8px}
-.web-card .web-ok{margin:12px 0 0}
-.hello{padding:18px 16px 0;font:400 40px/1.1 var(--serif);color:var(--navy)}
-.pad0{padding:4px 16px 0}
-.web-tags{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 8px}
-.web-tags span{padding:5px 12px;border-radius:99px;background:#ecebe6;font-size:14.5px;font-weight:700}
-.web-tags .blue{background:#eaf0f7;color:var(--link)}
-.web-tags .warn{background:var(--warn-bg);color:var(--warn)}
-.scroll>.fine{padding:0 20px}
+.track{display:flex;margin:20px 0 6px}
+.track div{flex:1;position:relative;font-size:14px;font-weight:700;color:#9aa2be;text-align:center}
+.track i{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:#dce1f0;color:#fff;transition:.3s}
+.track div::before{content:"";position:absolute;top:16px;left:-50%;width:100%;height:3px;background:#dce1f0}
+.track div:first-child::before{display:none}
+.track .done,.track .now{color:var(--ink)}
+.track .done::before,.track .now::before,.track .done i{background:var(--ok)}
+.track .now i{background:var(--blue)}
 
-/* ---------- 6. cards: home, the return title, the end ---------- */
-.card{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:26px 22px 22px}
-.card.navy{background:var(--navy) center/cover;color:#fff}
-.card small{font-size:13.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+/* ---------- 4. at the door and messages ---------- */
+.rows button{display:flex;align-items:center;gap:8px;width:100%;padding:14px 4px;border-bottom:1px solid #eee;color:var(--link);font-weight:700}
+.rows button>i{margin-left:auto;font-size:22px;color:#aaa}
+
+.contact{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 8px;border-bottom:1px solid #ddd;font-size:13px;letter-spacing:.05em;color:#444}
+.contact .round{position:absolute;left:12px;top:6px}
+.contact>i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e6e6ea;color:#8e8e93}
+.bubbles{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 14px 8px;scrollbar-width:none}
+.bubbles p{max-width:82%;padding:11px 15px;border-radius:20px 20px 20px 6px;background:var(--orange);color:#fff;line-height:1.35;animation:pop .3s}
+.bubbles p.mine{align-self:flex-end;border-radius:20px 20px 6px 20px;background:var(--blue)}
+.bubbles button{margin-top:2px;padding:4px 0;border-radius:6px;color:#fff;font-weight:700;text-decoration:underline}
+.bubbles small{margin-left:6px;font-size:12px}
+.compose{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px calc(var(--bottom) + 16px)}
+.compose input{flex:1;min-width:0;padding:10px 16px;border:1px solid #d6d6d6;border-radius:99px;outline:0}
+.compose button{flex:none;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;text-align:center}
+
+.wifi{flex:1;display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--top) * -1);padding:calc(var(--top) + 76px) 24px calc(var(--bottom) + 28px);background:linear-gradient(165deg,var(--navy),var(--blue));color:#fff;text-align:center}
+.wifi h1{font:400 42px/1.05 var(--serif)}
+.wifi>small{margin-top:8px;letter-spacing:.2em;color:#fffd}
+.wifi div{width:100%;margin-top:auto;padding:20px;border-radius:20px;background:#fff;color:var(--ink);text-align:left}
+.wifi div b{font-size:26px}
+.wifi div p{margin-top:6px;line-height:1.4;color:#666}
+.wifi div small{margin-top:12px;font-size:12.5px}
+
+/* ---------- 5. lounge home ---------- */
+.sub{padding:14px 22px 0;font-size:15px;color:var(--mute)}
+.hello{padding:0 22px 10px;font:400 34px/1.15 var(--serif);color:var(--navy)}
+.hello+.ok{margin:0 22px 12px}
+.brand+.scroll>.hello{padding-top:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 22px}
+.tiles button{padding:16px 8px;border:1px solid #e3e1db;border-radius:14px;box-shadow:0 1px 2px #0001;font-size:16px;font-weight:700;text-align:center;transition:transform .12s}
+.tiles button:active{transform:scale(.97)}
+.tiles .ico{display:block;width:30px;height:30px;margin:0 auto 6px;stroke:var(--blue);stroke-width:1.6}
+.visit{margin:14px 22px calc(var(--bottom) + 30px);border:1px solid #e3e1db;border-radius:12px;overflow:hidden}
+.scroll .visit h3{padding:9px 14px;background:#f6f3ee;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.visit button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border-top:1px solid #eee;font-size:16px}
+.visit .more{font-size:20px;color:#aaa}
+
+/* ---------- 6. ordering ---------- */
+.logo{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:var(--ivory);color:var(--navy);font-weight:700;font-size:16px}
+.logo~.title{margin-top:18px;font-size:34px}
+.logo~.field{margin-top:28px}
+.logo~.warn{margin-top:16px}
+
+.picker{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 6px}
+.picker div{flex:1;position:relative;padding:6px 12px;border:1px solid #cfcfcf;border-radius:6px}
+.picker div::after{content:"▾";position:absolute;right:12px;top:14px;font-size:12px;color:#555}
+.picker small{font-size:12px}
+.picker b{font-size:16px;letter-spacing:.02em}
+.search{flex:none;margin:0 16px 8px;padding:10px 16px;border:1.5px solid #cfcfcf;border-radius:99px;outline:0}
+.tabs{flex:none;display:flex;gap:18px;padding:0 16px;border-bottom:1px solid #e3e3e3;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:15.5px;color:#444}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:10px 0 9px;border-bottom:2.5px solid transparent}
+.tabs .on{border-color:var(--orange);color:var(--orange);font-weight:700}
+.scroll h3{padding:14px 16px 4px;font-size:21px}
+.pad h3{padding-left:0}
+.host,.item{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 16px;border-bottom:1px solid #efefef}
+.host b{display:block;color:var(--link)}
+.host .ico{width:28px;height:28px;color:var(--link)}
+.item>span{flex:1;font-size:14px;color:#444}
+.item b{display:block;font-size:17px;line-height:1.2;color:var(--link)}
+.item em{margin-right:6px;color:var(--orange)}
+.item small{margin:2px 0 3px;font-size:14px;line-height:1.25}
+.item img,.noimg{flex:none;width:64px;height:64px;border-radius:9px;object-fit:cover;background:var(--grey)}
+.item.avoid small{color:var(--warn)}
+.item.sold b{text-decoration:line-through;color:#9a9da3}
+.item.sold img{filter:grayscale(1);opacity:.5}
+#rows>.fine{padding:0 20px 20px}
+.orderbar{flex:none;display:flex;justify-content:space-between;align-items:center;width:100%;padding:17px 22px calc(var(--bottom) + 20px);background:var(--blue);color:#fff;font-weight:700}
+.orderbar span:first-child{display:flex;align-items:center;gap:8px}
+.orderbar .ico{width:20px;height:20px}
+
+.hero{display:block;width:100%;height:190px;border-radius:14px;object-fit:cover;background:var(--grey)}
+.allergens{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.allergens i{padding:3px 11px;border-radius:99px;background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:700}
+.qty{margin:16px 0;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.group{margin-top:10px;padding-top:6px;border-top:1px solid var(--rule)}
+.group h4{display:flex;justify-content:space-between;align-items:center;margin:12px 0 2px;font-size:17px}
+.group h4 i{padding:3px 12px;border-radius:99px;background:#ecebf0;font-size:13px;font-weight:400;color:#666}
+.option{display:flex;align-items:center;gap:16px;width:100%;padding:13px 4px;font-size:18px}
+.option i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 2px #7c86aa;color:#fff;font-size:16px;line-height:1}
+.option.on i{background:var(--blue);box-shadow:none}
+.option:disabled{opacity:.4}
+.foot{flex:none;padding:10px 22px calc(var(--bottom) + 20px);border-top:1px solid var(--rule)}
+.foot p{font-size:15px;text-align:right}
+.foot .cta{margin-top:6px}
+
+.head{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 18px}
+.head b{font-size:24px}
+.head button{width:44px;height:44px;font-size:30px;line-height:1;color:#555;text-align:center}
+.line{padding:11px 18px;border-bottom:1px solid #eee}
+.line div{display:flex;justify-content:space-between;gap:10px}
+.line p{margin-left:26px;font-size:14px;color:var(--mute)}
+.line nav{display:flex;gap:18px;margin:5px 0 0 26px}
+.link.add{display:inline-block;margin:12px 18px 2px;font-size:16px}
+#rows>.note{margin:14px 18px 0}
+#rows>.note.warn{margin-bottom:20px;font-size:15px;color:var(--warn)}
+
+/* ---------- 7. reserving and feedback ---------- */
+.signed{margin:12px 0 0;font-size:15px;color:#444}
+.box{margin:8px 18px 4px;padding:16px 18px;border:1px solid #e3e1db;border-radius:14px}
+.box b{font-size:19px}
+.box p{margin-top:4px;font-size:16px;line-height:1.4;color:#666}
+.box b+p{margin-top:4px}
+.slots{display:flex;gap:10px;padding:6px 22px 0}
+.slots button{flex:1;padding:12px 6px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #d6d6d6;font-size:18px;font-weight:700;text-align:center}
+.slots small{font-size:13px;font-weight:400}
+.slots .on{background:#e8eef7;box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--link)}
+.stars{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.stars button{font-size:44px;line-height:1;color:#d6dbea;transition:.15s}
+.stars .on{color:#e0a526;transform:scale(1.08)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.pills button{padding:9px 15px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #d6d6d6;font-size:16px;font-weight:700}
+.pills .on{background:var(--blue);box-shadow:none;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 8px}
+.tags i{padding:5px 12px;border-radius:99px;background:var(--grey);font-size:14.5px;font-weight:700}
+.tags .blue{background:#eaf0f7;color:var(--link)}
+.tags .warn{background:var(--warn-bg);color:var(--warn)}
+
+/* ---------- 8. cards and the lock screen ---------- */
+.card{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;margin-top:calc(var(--top) * -1);padding:calc(var(--top) + 26px) 22px calc(var(--bottom) + 24px);background:var(--navy) center/cover;color:#fff}
+.card small{font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .card h1{font:400 38px/1.08 var(--serif);letter-spacing:-.01em}
 .card>p{font:italic 400 19px/1.35 var(--serif);color:#efe6db}
-.parts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .card .fine{margin-top:4px;font:400 13px var(--sans);color:#c9cfe0}
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--top) * -1);padding:calc(var(--top) + 13vh) 14px 20px;background:linear-gradient(165deg,var(--navy),var(--blue) 60%,var(--orange));color:#fff}
+.lock time{font-size:88px;line-height:1}
+.lock>span{font-size:20px;opacity:.9}
+.lock div{width:100%;margin-top:auto;margin-bottom:12vh}
+.lock .notice{animation:drop .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) scale(.96)}}
 </style>
 </head>
 <body>
@@ -210,9 +302,9 @@ const IMG = {"macbites": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 
 /* =====================================================================
    PHONE · the surface every guest screen runs on
-   A page stack with a notification banner, a short message at the
-   bottom ("flash") and tap cues. Screens only ever talk
-   to the phone they are given; they never touch the rest of the page.
+   A stack of pages, a bottom sheet, a notification banner, a short
+   message at the bottom ("flash"), tap cues and timers. It knows nothing
+   about the lounge: the journey decides what goes on it.
    ===================================================================== */
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -221,396 +313,645 @@ const nextFrame = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
 /**
  * @param {Element} mount  element the phone fills
  * @returns phone API
- *   show(html, 'replace'|'push')  put a page on screen       back()    pop a pushed page
- *   notify(from, text)            banner at the top
- *   flash(text)                   short message at the bottom
- *   cue(selector, hint)           pulse the next thing to tap and set the hint; say(hint) sets the hint only
- *   on(action, fn)                handle taps on [data-act="action"]
- *   every(ms, fn) / after(ms, fn) timers that stop on reset()
- *   reset()                       clear everything before another flow starts
- *   onHint                        set by the shell: receives every hint
+ *   show(name, html, mode)   put a page on screen. mode: 'push' slides over the current page,
+ *                            'replace' swaps the current page, 'root' clears the stack first
+ *   back()                   pop a pushed page; false when there is nothing under it
+ *   top()                    the current page: { name, el }
+ *   sheet(html) / closeSheet()
+ *   notify(from, text, act)  banner at the top; tapping it runs the action `act`
+ *   flash(text)              short message at the bottom
+ *   cue(selector)            pulse the next thing to tap
+ *   on(actions)              handle taps on [data-do="name"] with actions[name](element, event)
+ *   after(ms, fn) / every(ms, fn)   timers that stop on reset(); every() returns a stop function
+ *   reset()                  clear everything
+ *   onNav(mode) / onChange() set by the shell and the journey: a page was shown / the top page changed
  */
 function createPhone(mount) {
-  mount.innerHTML = `<div class="pages"></div><div class="banner" aria-live="polite"></div>`;
-  const pages = $('.pages', mount), banner = $('.banner', mount);
-  const phone = { stack: [], onHint: null };
-  let handlers = {}, timers = [], epoch = 0;
+  mount.innerHTML = `<div class="pages"></div><div class="banner" aria-live="polite"></div>
+    <div class="sheet-wrap"><div class="scrim" data-do="close"></div><div class="sheet" role="dialog"></div></div>
+    <div class="flash" role="status"></div>`;
+  const pages = $('.pages', mount), banner = $('.banner', mount), sheetWrap = $('.sheet-wrap', mount), flash = $('.flash', mount);
+  const phone = { stack: [], onNav: null, onChange: null };
+  let actions = {}, intervals = [], epoch = 0, bannerTimer, flashTimer;
 
-  phone.on = (name, fn) => { handlers[name] = fn; return phone; };
+  phone.on = map => { actions = map; };
   mount.addEventListener('click', e => {
-    const el = e.target.closest('[data-act]'); if (!el) return;
-    if (handlers[el.dataset.act]) { clearCue(); handlers[el.dataset.act](el); }
+    const el = e.target.closest('[data-do]'); if (!el || !actions[el.dataset.do]) return;
+    phone.cue(); actions[el.dataset.do](el, e);
   });
 
-  phone.every = (ms, fn) => { timers.push(setInterval(fn, ms)); };
   phone.after = (ms, fn) => { const e = epoch; setTimeout(() => { if (e === epoch) fn(); }, ms); };
+  phone.every = (ms, fn) => { const id = setInterval(fn, ms), stop = () => clearInterval(id); intervals.push(id); return stop; };
 
-  const clearCue = () => $$('.cue', mount).forEach(el => el.classList.remove('cue'));
-  phone.say = hint => { if (phone.onHint) phone.onHint(hint); };
-  phone.cue = (selector, hint) => { clearCue(); const el = selector && $(selector, mount); if (el) el.classList.add('cue'); phone.say(hint); };
-
-  phone.page = () => phone.stack[phone.stack.length - 1];
-  phone.show = (html, mode = 'replace') => {
-    const page = document.createElement('div'), prev = phone.page();
-    page.className = 'page in'; page.innerHTML = html; pages.append(page);
-    nextFrame(() => { page.classList.remove('in'); if (prev && mode === 'push') prev.classList.add('under'); });
-    if (prev && mode === 'replace') { phone.stack.pop(); setTimeout(() => prev.remove(), 330); }
-    phone.stack.push(page);
-    return page;
+  phone.top = () => phone.stack[phone.stack.length - 1];
+  phone.show = (name, html, mode = 'push') => {
+    const el = document.createElement('div'), prev = phone.top();
+    el.className = 'page'; el.innerHTML = html;
+    if (mode === 'root') { phone.stack.forEach(p => p.el.remove()); phone.stack = []; }
+    else if (mode === 'replace' && prev) { phone.stack.pop(); prev.el.remove(); }
+    else if (prev) { el.classList.add('in'); nextFrame(() => { el.classList.remove('in'); prev.el.classList.add('under'); }); }
+    pages.append(el); phone.stack.push({ name, el }); phone.closeSheet();
+    if (phone.onNav) phone.onNav(prev ? mode : 'root');
+    return el;
   };
   phone.back = () => {
-    if (phone.stack.length < 2) return;
-    const top = phone.stack.pop(); top.classList.add('out'); setTimeout(() => top.remove(), 330);
-    phone.page().classList.remove('under');
+    if (phone.stack.length < 2) return false;
+    const gone = phone.stack.pop().el; gone.classList.add('out'); setTimeout(() => gone.remove(), 330);
+    phone.top().el.classList.remove('under'); phone.closeSheet();
+    if (phone.onChange) phone.onChange();
+    return true;
   };
 
-  phone.notify = (from, text) => {
-    banner.innerHTML = `<div class="notice"><small><span>${from}</span><span>now</span></small>${text}</div>`;
-    banner.classList.add('show'); phone.after(5200, () => banner.classList.remove('show'));
+  phone.sheet = html => { $('.sheet', sheetWrap).innerHTML = `<i class="grab"></i>${html}`; sheetWrap.classList.add('open'); };
+  phone.closeSheet = () => sheetWrap.classList.remove('open');
+  phone.sheetOpen = () => sheetWrap.classList.contains('open');
+
+  phone.notify = (from, text, act) => {
+    banner.innerHTML = `<button class="notice" data-do="${act}"><i></i><span><small><b></b>now</small><span></span></span></button>`;
+    $('i', banner).textContent = from.slice(0, 3); $('b', banner).textContent = from; $('span span', banner).textContent = text;
+    banner.classList.add('show'); clearTimeout(bannerTimer); bannerTimer = setTimeout(phone.hideBanner, 6000);
   };
+  phone.hideBanner = () => banner.classList.remove('show');
   phone.flash = text => {
-    const el = document.createElement('div'); el.className = 'flash'; el.textContent = text; pages.append(el);
-    nextFrame(() => el.classList.add('on')); setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 300); }, 2600);
+    flash.textContent = text; flash.classList.add('on');
+    clearTimeout(flashTimer); flashTimer = setTimeout(() => flash.classList.remove('on'), 2400);
+  };
+  phone.cue = selector => {
+    $$('.cue', mount).forEach(el => el.classList.remove('cue'));
+    const el = selector && ($(selector, sheetWrap) || $(selector, phone.top().el)); if (el) el.classList.add('cue');
   };
 
   phone.reset = () => {
-    epoch++; timers.forEach(clearInterval); timers = []; handlers = {};
-    pages.innerHTML = ''; phone.stack = []; banner.classList.remove('show');
+    epoch++; intervals.forEach(clearInterval); intervals = [];
+    phone.hideBanner(); phone.closeSheet(); flash.classList.remove('on');
   };
   return phone;
 }
 
 /* =====================================================================
-   JOURNEY · Maya's afternoon, as she sees it on her own phone
-   Three guest flows, in the order the presentation tells them:
-     arrive   Arrive · Order   the welcome text, the seat-side menu, the order
-     reserve  Reserve          shower waitlist, chef's tasting, "your shower is ready"
-     return   Return           two weeks later in Honolulu, already known
-   plus the home and end cards.
+   JOURNEY · Maya's afternoon as one continuous visit, on her own phone
+     at the door     the lounge is full: join the virtual line, get the text
+     in the lounge   one tap onto the Wi-Fi opens the lounge home page. From there she
+                     orders to her seat, joins the shower waitlist and reserves the
+                     chef's tasting, in any order. Everything in flight stays on the
+                     "Your visit" card and in one message thread.
+     next time       two weeks later in Honolulu, already known
 
-   A flow is  (phone, ctx) => void.   ctx.go(name) jumps to another flow;
-   ctx.done(line) says the flow has reached its last screen.
+   One state object (S) carries the whole visit. Each screen is a function that
+   returns its HTML; ACTIONS handles every tap; the three "processes" (line,
+   order, shower) keep running whatever screen she is on.
    Everything here is illustrative and vendor-neutral.
    ===================================================================== */
-const FLOWS = {
-  arrive:  { n: 1, title: 'Arrive · Order', line: 'From the seat, without leaving the kids' },
-  reserve: { n: 2, title: 'Reserve',        line: 'No lines. The chef already knows.' },
-  return:  { n: 3, title: 'Return',         line: 'Two weeks later, 4,000 miles away' }
+let phone;                                                    // set by the shell (app.js)
+
+/* ---------- sample data ---------- */
+const LOUNGES = {
+  BNA: { code: 'BNA', city: 'Nashville', hello: 'Good afternoon', taste: 'A taste of Nashville',
+         sections: [['little', 'Little Flyers'], ['small', 'Small plates'], ['drinks', 'Drinks']], sellsOut: ['hc', 'pud'],
+         local: ['Local Layover 4:00 PM', 'Tennessee whiskey discovery, with a local host. Free to join. Seats are first come, first served.'] },
+  HNL: { code: 'HNL', city: 'Honolulu', hello: 'Aloha', taste: 'A taste of Hawai‘i',
+         sections: [['island', 'Island plates'], ['sweet', 'Sweets'], ['drinks', 'Drinks']], sellsOut: [],
+         local: ['Pau hana 4:00 PM', 'A Taste of Hawai‘i: the story behind one local ingredient. Free to join.'] }
 };
+const opt = (title, max, choices) => ({ title, max, choices });
+/* One sample menu per lounge. Item ids are unique across lounges; `sec` is a key from that lounge's sections. */
+const MENUS = { BNA: [
+  { id: 'mac',   sec: 'little', name: 'Little Flyers mac & cheese bites', note: 'Nut-free · contains dairy, wheat', allergens: ['Dairy', 'Wheat'], img: 'macbites',
+    opts: [opt('Dip', 1, ['Mild cheddar dip', 'Ranch', 'No dip'])] },
+  { id: 'par',   sec: 'little', name: 'Berry yogurt parfait', note: 'Nut-free · contains dairy, oats', allergens: ['Dairy', 'Oats'], img: 'parfait',
+    opts: [opt('Toppings', 2, ['Granola (oats)', 'Honey', 'Extra berries'])] },
+  { id: 'pud',   sec: 'little', name: 'Banana pudding', note: 'Contains wheat, dairy, egg', allergens: ['Wheat', 'Dairy', 'Egg'], img: 'pudding',
+    opts: [opt('Crumble', 1, ['Vanilla wafer crumble', 'No crumble'])] },
+  { id: 'hc',    sec: 'small',  name: 'Nashville hot chicken biscuit', note: 'Contains wheat, egg, dairy', allergens: ['Wheat', 'Egg', 'Dairy'], img: 'hotchicken',
+    opts: [opt('Heat level', 1, ['Mild', 'No heat']), opt('Pickles', 1, ['Pickle chip', 'No pickle'])] },
+  { id: 'pecan', sec: 'small',  name: 'Pecan praline French toast', note: 'Contains tree nut', allergens: ['Tree nut', 'Wheat', 'Egg', 'Dairy'], avoid: true, opts: [] },
+  { id: 'latte', sec: 'drinks', name: 'Oat-milk latte', note: 'Your usual · dairy-free, nut-free', allergens: ['Oats'],
+    opts: [opt('Size', 1, ['Regular', 'Small']), opt('Temperature', 1, ['Hot', 'Iced'])] }
+], HNL: [
+  { id: 'musubi',    sec: 'island', name: 'Spam musubi', note: 'Contains soy, wheat', allergens: ['Soy', 'Wheat'],
+    opts: [opt('Glaze', 1, ['Teriyaki glaze', 'No glaze'])] },
+  { id: 'poke',      sec: 'island', name: 'Ahi poke cucumber cups', note: 'Contains fish, soy, sesame', allergens: ['Fish', 'Soy', 'Sesame'],
+    opts: [opt('Heat level', 1, ['Mild', 'Spicy'])] },
+  { id: 'malasada',  sec: 'sweet',  name: 'Malasadas', note: 'Contains wheat, egg, dairy', allergens: ['Wheat', 'Egg', 'Dairy'],
+    opts: [opt('Finish', 1, ['Plain sugar', 'Cinnamon sugar'])] },
+  { id: 'refresher', sec: 'drinks', name: 'Guava and passionfruit refresher', note: 'Dairy-free · no caffeine', allergens: [],
+    opts: [opt('Size', 1, ['Regular', 'Small']), opt('Ice', 1, ['Regular ice', 'Light ice'])] },
+  { id: 'latte-hnl', sec: 'drinks', name: 'Oat-milk latte', note: 'Your usual · dairy-free, nut-free', allergens: ['Oats'],
+    opts: [opt('Size', 1, ['Regular', 'Small']), opt('Temperature', 1, ['Hot', 'Iced'])] }
+] };
+const SEATS = [['Seat 24', 'Family Zone'], ['Seat 12', 'Living room'], ['Seat 31', 'Dining'], ['Seat 8', 'Bar']];
+const ORDER_STEPS = ['Received', 'Preparing', 'On the way', 'Delivered'];
+const ALLERGY = 'Tree-nut allergy (child)';
+const LINK = 'order.bnalounge.example';
 
-/* ---------- shared pieces of the lounge's web pages ---------- */
-const ADDRESS = `<div class="web-addr">order.bnalounge.example</div>`;
-const lockScreen = (time, day) => `<div class="lock"><time>${time}</time><span>${day}</span><div class="slot"></div></div>`;
-const notification = (from, text) => `<button class="notice" data-act="open"><small><span>${from}</span><span>now</span></small>${text}</button>`;
-const okLine = text => `<div class="web-ok">✓ ${text}</div>`;
+/* ---------- state ---------- */
+const fresh = () => ({
+  name: 'Maya R.', first: 'Maya', mobile: '(615) 555-0121', party: 3, lounge: LOUNGES.BNA, seat: SEATS[0], connected: false,
+  line: null,                         // { pos, wait, turn } while she is in the virtual line
+  cart: [], orders: [], orderNo: 213, soldOut: null,
+  pick: { qty: 1, sel: [], edit: null },                      // the item page being filled in
+  bookings: {},                       // shower: { status, stage, pos }   tasting: { time, party, note, consent }
+  tasting: { time: '3:30 PM', party: 2, consent: true },      // the reservation form
+  secs: 600,                          // time left to reach the shower once it is ready
+  thread: [], unread: 0, feedback: { stars: 0, tags: new Set() }, rated: false
+});
+let S = fresh();
 
-/* ---------- sample menu ---------- */
-const MENU = [
-  { id: 'macbites',   section: 'Little Flyers', name: 'Little Flyers mac & cheese bites', note: 'Nut-free · contains dairy, wheat', extra: 'Mild cheddar dip' },
-  { id: 'parfait',    section: 'Little Flyers', name: 'Berry yogurt parfait',             note: 'Nut-free · contains dairy, oats' },
-  { id: 'pudding',    section: 'Little Flyers', name: 'Banana pudding',                   note: 'Contains wheat, dairy, egg' },
-  { id: 'hotchicken', section: 'Small plates',  name: 'Nashville hot chicken biscuit',    note: 'Contains wheat, egg, dairy' },
-  { id: 'pecan',      section: 'Small plates',  name: 'Pecan praline French toast',       note: 'Contains tree nut', avoid: true },
-  { id: 'latte',      section: 'Drinks',        name: 'Oat-milk latte',                   note: 'Your usual · made at the bar' }
-];
-const SECTIONS = ['Little Flyers', 'Small plates', 'Drinks'];
+/* ---------- small helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const menu = () => MENUS[S.lounge.code];                       // the menu of the lounge she is in
+const item = id => Object.values(MENUS).flat().find(m => m.id === id);
+const seatLow = () => S.seat[0].toLowerCase();
+const cartCount = () => S.cart.reduce((n, c) => n + c.qty, 0);
+const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const at = name => phone.top().name === name;
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-const GUEST = {};
+const ICONS = {
+  fork: '<path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v6M13 3v8M17 3c-2 2-3 5-3 8h3v10"/>', menu: '<path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h2"/>',
+  tub: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>', chef: '<path d="M7 13a4 4 0 1 1 1-7.7 4 4 0 0 1 8 0A4 4 0 1 1 17 13v6H7z"/>',
+  family: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-4 2.5-6 5-6s5 2 5 6M14 20c0-3 1.5-5 3.5-5s3.5 2 3.5 5"/>',
+  note: '<path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3M19 16a3 3 0 1 1-3-3"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  bell: '<path d="M6 17h12l-1.5-2V11a4.5 4.5 0 0 0-9 0v4zM10 20a2 2 0 0 0 4 0"/>', basket: '<path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  person: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.4"/><path d="M5.5 18c2-2.6 4-3.2 6.5-3.2s4.5.6 6.5 3.2"/>'
+};
+const icon = name => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
-/* =====================================================================
-   1 · Arrive · Order
-   ===================================================================== */
-GUEST.arrive = (phone, ctx) => {
-  const cart = {};                                   // item id -> quantity
-  let soldOut = null;                                // an item the chef marks sold out after the order is sent
-  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
-  const lines = () => MENU.filter(m => cart[m.id]);
+/* ---------- pieces shared by several screens ---------- */
+const backBtn = () => `<button class="round" data-do="back" aria-label="Back">${icon('back')}</button>`;
+const cartBtn = () => `<button class="round cart" data-do="cart" aria-label="Your order">${icon('basket')}${cartCount() ? `<b class="badge">${cartCount()}</b>` : ''}</button>`;
+const nav = (cart = false) => `<div class="nav">${backBtn()}${cart ? cartBtn() : ''}</div>`;
+const brand = () => `<div class="brand">${S.lounge.code} Lounge</div>`;
+const ok = text => `<div class="ok">✓ ${text}</div>`;
+const tick = () => `<div class="tick">✓</div>`;
+const stepper = (key, value) => `<span class="stepper" data-k="${key}"><button data-do="step" data-d="-1" aria-label="Fewer">−</button><b>${value}</b><button data-do="step" data-d="1" aria-label="More">+</button></span>`;
+const track = (steps, at) => `<div class="track">${steps.map((s, i) => `<div class="${i < at || at === steps.length - 1 ? 'done' : i === at ? 'now' : ''}"><i>${i < at || at === steps.length - 1 ? '✓' : i + 1}</i>${s}</div>`).join('')}</div>`;
 
-  /* the welcome text on the lock screen, then the message thread */
-  phone.show(lockScreen('2:14', 'Tuesday'));
-  phone.say('Maya has just walked in.');
-  phone.after(900, () => {
-    $('.lock .slot', phone.page()).innerHTML = notification('BNA LOUNGE', 'Welcome to the lounge, Maya. Your table near the play area is ready.');
-    phone.cue('[data-act=open]', 'Tap the message');
-  });
-  phone.on('open', () => {
-    phone.show(`<div class="thread"><header><span class="avatar">BNA</span>BNA LOUNGE</header>
-      <div class="bubbles"><p>Welcome to the lounge, Maya. Your table near the play area is ready.</p>
-        <p>Order from your seat, book a shower or find family tips. No app, no card:<br><button data-act="link">order.bnalounge.example</button></p>
-        <small>Delivered · 2:14 PM</small></div></div>`);
-    phone.cue('[data-act=link]', 'Tap the link. No app, no card.');
-  });
+/** The "Your visit" card: everything in flight, plus messages and feedback. */
+function visitCard() {
+  const row = (k, title, sub, chip) => `<button data-do="visit" data-k="${k}"><span>${esc(title)}<small>${esc(sub)}</small></span>${chip}</button>`;
+  const active = '<i class="chip ok">Active</i>', more = '<i class="more">›</i>';
+  const o = S.orders[0], sh = S.bookings.shower, ta = S.bookings.tasting, last = S.thread[S.thread.length - 1];
+  return `<div class="visit"><h3>Your visit</h3>
+    ${o ? row('order', `Order #${o.no}`, ORDER_STEPS[o.at], o.at < 3 ? active : '<i class="chip">Done</i>') : ''}
+    ${sh ? row('shower', 'Shower', sh.status, active) : ''}
+    ${ta ? row('tasting', `Chef’s tasting · ${ta.time}`, `Party of ${ta.party} · ${ta.note || 'no notes'}`, active) : ''}
+    ${row('messages', 'Messages', last ? last.text.slice(0, 44) + '…' : 'No messages yet', S.unread ? `<b class="badge">${S.unread}</b>` : more)}
+    ${row('rate', 'Rate your visit', S.rated ? 'Thank you for your feedback' : 'Takes about 20 seconds', more)}</div>`;
+}
 
-  /* welcome back: the seat comes from the code at the seat, the allergy from her saved profile */
-  phone.on('link', () => {
-    phone.show(`${ADDRESS}<div class="web-welcome"><span class="web-logo">BNA</span><div class="muted">BNA Lounge</div>
-      <h2>Welcome back, Maya</h2><p class="muted">This helps us bring your order to you.</p>
-      <div class="web-field"><small>First name</small>Maya</div>
-      <div class="web-seat"><span>Sitting at seat 24<br><em>Family Zone</em></span><button class="link" data-act="seat">This isn’t my seat</button></div>
-      <div class="web-saved">Saved for your party: tree-nut allergy (child)</div>
-      <button class="cta" data-act="start">Start ordering</button><p class="fine">No app. No card.</p></div>`);
-    phone.cue('[data-act=start]', 'Tap “Start ordering”');
-  });
-  phone.on('seat', () => phone.flash('The seat comes from the code you scanned.'));
-  phone.on('start', () => { showMenu(); phone.cue('.web-item[data-id=macbites]', 'Her allergy is checked against every item. Tap one to add it.'); });
-
-  /* the menu */
-  const itemRow = m => {
-    const sold = m.id === soldOut, qty = cart[m.id];
-    const status = sold ? '<span class="tag">Sold out</span>' : m.avoid ? '<span class="tag avoid">Avoid</span>' : '$0.00';
-    return `<button class="web-item ${sold ? 'sold' : ''} ${m.avoid ? 'avoid' : ''}" data-act="item" data-id="${m.id}">
-      <div><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><p>${sold ? 'Sold out just now' : m.avoid ? 'Contains tree nut · not for your party' : m.note}</p><span>${status}</span></div>
-      ${IMG[m.id] ? `<img src="${IMG[m.id]}" alt="">` : '<i class="noimg"></i>'}</button>`;
+function menuRows(query) {
+  const photos = menu().some(m => m.img);                     // a menu without photos shows no empty thumbnails
+  const hit = m => !query || `${m.name} ${m.note}`.toLowerCase().includes(query);
+  const row = m => {
+    const sold = m.id === S.soldOut, qty = S.cart.filter(c => c.id === m.id).reduce((n, c) => n + c.qty, 0);
+    const price = sold ? '<i class="tag">Sold out</i>' : m.avoid ? '<i class="tag avoid">Avoid</i>' : '$0.00';
+    return `<button class="item ${m.avoid ? 'avoid' : ''} ${sold ? 'sold' : ''}" data-do="item" data-id="${m.id}">
+      <span><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><small>${sold ? 'Sold out just now' : m.avoid ? 'Contains tree nut · not for your party' : m.note}</small>${price}</span>
+      ${m.img ? `<img src="${IMG[m.img]}" alt="">` : photos ? '<i class="noimg"></i>' : ''}</button>`;
   };
-  const menuBody = () => SECTIONS.map(s => `<h3 data-section="${s}">${s}</h3>${MENU.filter(m => m.section === s).map(itemRow).join('')}`).join('')
-    + `<p class="fine">Complimentary with your lounge access. Sample menu.</p>`;
-  const cartBar = () => count() ? `<button class="web-bar" data-act="review"><span>Review &amp; place order (${count()})</span><span>Included</span></button>` : '';
-  function showMenu() {
-    phone.show(`${ADDRESS}<div class="web-select"><small>Choose a menu</small><b>FAMILY MENU</b></div>
-      <nav class="web-tabs">${SECTIONS.map((s, i) => `<button class="${i ? '' : 'on'}" data-act="tab" data-section="${s}">${s}</button>`).join('')}</nav>
-      <button class="web-host" data-act="host"><span><b>Notify a host</b><small>We’ll come to seat 24</small></span><span class="bell">🔔</span></button>
-      <div class="scroll" id="menu">${menuBody()}</div><div id="bar">${cartBar()}</div>`);
-  }
-  const redrawMenu = () => { const el = $('#menu', phone.page()); if (el) { el.innerHTML = menuBody(); $('#bar', phone.page()).innerHTML = cartBar(); } };
-  phone.on('tab', el => {
-    $$('.web-tabs button', phone.page()).forEach(b => b.classList.toggle('on', b === el));
-    $(`h3[data-section="${el.dataset.section}"]`, phone.page()).scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  phone.on('host', () => phone.flash('A host is on the way to seat 24.'));
-  phone.on('item', el => {
-    const item = MENU.find(m => m.id === el.dataset.id);
-    if (item.avoid) return phone.flash('Contains tree nut. Flagged for your party.');
-    if (item.id === soldOut) return phone.flash('Sold out just now.');
-    cart[item.id] = (cart[item.id] || 0) + 1; redrawMenu();
-    phone.cue('[data-act=review]', 'Add more, or tap “Review & place order”');
-  });
+  const host = `<button class="host" id="sec-host" data-do="host"><span><b>Notify a host</b><small>We’ll come to ${esc(seatLow())}</small></span>${icon('bell')}</button>`;
+  const sections = S.lounge.sections.map(([key, title]) => {
+    const rows = menu().filter(m => m.sec === key && hit(m));
+    return rows.length ? `<section id="sec-${key}"><h3>${title}</h3>${rows.map(row).join('')}</section>` : '';
+  }).join('');
+  return (query ? '' : host) + (sections || '<p class="empty">Nothing matches that search.</p>') + '<p class="fine">Complimentary with your lounge access. Sample menu.</p>';
+}
+const menuBar = () => cartCount() ? `<button class="orderbar" data-do="cart"><span>${icon('basket')} Review &amp; place order (${cartCount()})</span><span>Included</span></button>` : '';
 
-  /* review, then place */
-  const orderLines = editable => lines().map(m => `<div class="web-line"><div><b>${cart[m.id]}&nbsp; ${m.name}</b><span>$0.00</span></div>
-      ${m.extra ? `<p>${m.extra}</p>` : ''}<p>${m.note}</p>
-      ${editable ? `<nav><button class="link" data-act="plus" data-id="${m.id}">Add one</button><button class="link" data-act="remove" data-id="${m.id}">Remove</button></nav>` : ''}</div>`).join('');
-  const reviewBody = () => `${orderLines(true)}<div class="web-note"><b>Complimentary with your lounge access</b><br>Payment method: not required</div>`;
-  phone.on('review', () => {
-    phone.show(`${ADDRESS}<header class="web-head"><div><b>Your order</b><small>Seat 24 · Family Zone</small></div><button data-act="back" aria-label="Back to menu">×</button></header>
-      <div class="scroll" id="review">${reviewBody()}</div><div class="pad"><button class="cta" data-act="place">Place order</button></div>`, 'push');
-    phone.cue('[data-act=place]', 'The code knows the seat. Tap “Place order”.');
-  });
-  phone.on('back', () => { phone.back(); redrawMenu(); });
-  phone.on('plus', el => { cart[el.dataset.id]++; $('#review', phone.page()).innerHTML = reviewBody(); });
-  phone.on('remove', el => {
-    delete cart[el.dataset.id];
-    if (count()) $('#review', phone.page()).innerHTML = reviewBody(); else { phone.back(); redrawMenu(); }
-  });
+const optionGroups = m => m.opts.map((g, gi) => {
+  const sel = S.pick.sel[gi], full = sel.length >= g.max;
+  return `<div class="group"><h4>${g.title} – choose up to ${g.max}<i>Optional</i></h4>${g.choices.map((c, ci) => {
+    const on = sel.includes(ci);
+    return `<button class="option ${on ? 'on' : ''}" data-do="option" data-g="${gi}" data-c="${ci}" ${!on && full ? 'disabled' : ''}><i>${on ? '✓' : ''}</i>${c}</button>`;
+  }).join('')}</div>`;
+}).join('');
 
-  phone.on('place', () => {
-    const STEPS = ['Received', 'Preparing', 'On the way'];
-    const chips = n => STEPS.map((s, i) => `<span class="${i <= n ? 'on' : ''}">${s}</span>`).join('');
-    phone.stack.splice(0, phone.stack.length - 1).forEach(p => p.remove());            // the menu under the review page
-    phone.show(`${ADDRESS}<header class="web-head"><div><b>Your order</b><small>Seat 24 · Family Zone</small></div></header>
-      <div class="scroll">${okLine('Order sent to the kitchen')}<h4>First round</h4>${orderLines(false)}
-        <div class="web-note"><b>Complimentary with your lounge access</b><br>Payment method: not required</div>
-        <div class="web-steps" id="steps">${chips(0)}</div></div>
-      <div class="pad"><button class="cta blue" data-act="more">Order more</button></div>`);
-    phone.say('The ticket reaches the kitchen with the seat and the allergy.');
-    phone.after(2600, () => { $('#steps', phone.page()).innerHTML = chips(1); });
-    phone.after(4200, () => {                                                          // the chef marks one item sold out; it disappears everywhere
-      soldOut = ['hotchicken', 'pudding'].find(id => !cart[id]) || null;
-      if (soldOut) phone.flash(`${MENU.find(m => m.id === soldOut).name}: sold out just now.`);
-    });
-    phone.after(6400, () => { const el = $('#steps', phone.page()); if (el) el.innerHTML = chips(2); });
-    phone.after(9200, () => {
-      phone.notify('BNA LOUNGE', 'Your order is delivered to seat 24, Family Zone. Enjoy, Maya!');
-      ctx.done('Delivered to seat 24. Nobody had to ask where she was sitting.');
-    });
-  });
-  phone.on('more', () => { Object.keys(cart).forEach(k => delete cart[k]); showMenu(); phone.say('Sold-out items disappear from every menu at once.'); });
-};
+function cartRows() {
+  if (!S.cart.length) return `<p class="empty">Your order is empty.<br><button class="link" data-do="back">Browse the menu</button></p>`;
+  return `<h4 class="label">${S.orders.length ? 'Next round' : 'First round'}</h4>${S.cart.map((c, i) => `<div class="line"><div><b>${c.qty}&nbsp; ${item(c.id).name}</b><span>$0.00</span></div>
+      ${c.mods.map(x => `<p>${x}</p>`).join('')}<nav><button class="link" data-do="edit" data-i="${i}">Edit</button><button class="link" data-do="remove" data-i="${i}">Remove</button></nav></div>`).join('')}
+    <button class="link add" data-do="back">＋ Add new item</button>
+    <div class="note"><b>Complimentary with your lounge access</b><br>Payment method: not required</div>
+    <div class="note warn">Saved for your party: ${ALLERGY.toLowerCase()}. Shown to the chef on your ticket.</div>`;
+}
 
-/* =====================================================================
-   2 · Reserve
-   ===================================================================== */
-GUEST.reserve = (phone, ctx) => {
-  const booked = { shower: false, tasting: false };
-  const body = () => `${booked.shower || booked.tasting ? okLine('You’re all set') : ''}
-    <h3>Showers</h3>${booked.shower
-      ? `<div class="web-card"><b>Shower waitlist</b><div class="big">#2</div><p>About 20 minutes · we’ll text you</p></div>`
-      : `<div class="web-card"><b>All four showers are in use</b><p>Join the list and relax. We’ll text you when one is cleaned and ready.</p><button class="cta" data-act="shower">Join the waitlist</button></div>`}
-    <h3>Chef’s tasting · 3:30 PM</h3>${booked.tasting
-      ? `<div class="web-card"><b>2 seats reserved</b><p>The chef has your allergy note: a nut-free plate for your child.</p><nav><button class="link" data-act="edit">Edit</button><button class="link" data-act="edit">Cancel</button></nav></div>`
-      : `<div class="web-card"><p>Local pairings · about 10 guests · complimentary</p><button class="cta outline" data-act="tasting">Reserve 2 seats</button></div>`}`;
-  const redraw = () => { $('#amenities', phone.page()).innerHTML = body(); };
+function drawThread(el) {
+  const box = $('.bubbles', el); S.unread = 0;
+  box.innerHTML = S.thread.map(m => `<p class="${m.mine ? 'mine' : ''}">${esc(m.text)}${m.link ? `<br><button data-do="follow" data-to="${m.link}">${LINK}</button>` : ''}</p>`).join('') + '<small>Delivered</small>';
+  box.scrollTop = box.scrollHeight;
+}
 
-  phone.show(`${ADDRESS}<div class="web-banner">BNA Lounge</div>
-    <div class="web-row"><span>Signed in as <b>Maya</b></span><button class="link" data-act="edit">Not you?</button></div>
-    <div class="scroll" id="amenities">${body()}</div>`);
-  phone.cue('[data-act=shower]', 'All four showers are busy. Tap “Join the waitlist”.');
-  phone.on('edit', () => phone.flash('Illustrative demo.'));
-  phone.on('shower', () => {
-    booked.shower = true; redraw();
-    booked.tasting ? finish() : phone.cue('[data-act=tasting]', 'She waits at her seat, not at a desk. Now tap “Reserve 2 seats”.');
-  });
-  phone.on('tasting', () => {
-    booked.tasting = true; redraw();
-    booked.shower ? finish() : phone.cue('[data-act=shower]', 'The chef plans a nut-free plate. Now tap “Join the waitlist”.');
-  });
+/* ---------- screens: name -> params -> { html, mount?(el) } ---------- */
+const SCREENS = {
+  cover: () => ({ html: `<div class="card photo"><small>Today’s guest</small><h1>Maya. Nashville. Two kids. One nut allergy.</h1>
+      <p>Follow her afternoon on her own phone. Tap each screen as she would.</p>
+      <button class="cta" data-do="begin">Begin at the lounge door</button>
+      <p class="fine">Illustrative demo · FLIK Hospitality with Compass Digital</p></div>`,
+    /* set through the DOM, not a style attribute, so the content security policy can forbid inline styles */
+    mount: el => { $('.photo', el).style.backgroundImage = `linear-gradient(0deg,#0f1a40 30%,#0f1a4099 70%,#0f1a40cc),url(${IMG.lounge})`; } }),
 
-  /* a little later: the shower is cleaned and checked, and her phone tells her */
-  function finish() {
-    phone.say('The chef plans a nut-free plate before she sits down.');
-    phone.after(3200, () => {
-      phone.show(lockScreen('2:58', 'Tuesday'));
-      phone.after(700, () => {
-        $('.lock .slot', phone.page()).innerHTML = notification('BNA LOUNGE', '<b>Your shower is ready, Maya.</b> Shower 3 has been cleaned and checked.');
-        phone.cue('[data-act=open]', 'Later that afternoon. Tap the message.');
+  /* --- at the door --- */
+  landing: () => ({ html: `${brand()}<div class="scroll pad"><div class="warn">Lounge is full · est. wait <b>12 min</b></div>
+      <p class="lead">A full lounge never means a crowded doorway. Join the virtual line and wait where the kids are comfortable.</p>
+      <label class="field"><small>Name</small><input id="name" value="${esc(S.name)}" autocomplete="name"></label>
+      <label class="field"><small>Mobile number (for your text)</small><input id="mobile" type="tel" value="${esc(S.mobile)}" autocomplete="tel"></label>
+      <p class="error" id="error"></p>
+      <div class="between">Party size ${stepper('party', S.party)}</div>
+      <label class="check"><input type="checkbox" checked> Text me updates. Message and data rates may apply. Reply STOP to opt out.</label>
+      <button class="cta" data-do="join">Join the virtual line</button><p class="fine">No app. No card.</p></div>` }),
+
+  line: () => ({ html: `<div class="nav"><button class="round" data-do="leave" aria-label="Leave the line">${icon('back')}</button></div>${brand()}<div class="scroll pad center" id="live"></div>`,
+    mount: el => SCREENS.line.update(el) }),
+
+  thread: () => ({ html: `<header class="contact">${backBtn()}<i>${icon('person')}</i>${S.lounge.code} LOUNGE</header><div class="bubbles"></div>
+      <form class="compose"><input placeholder="Text message" aria-label="Message" autocomplete="off"><button aria-label="Send">↑</button></form>`,
+    mount: el => {
+      drawThread(el);
+      $('form', el).addEventListener('submit', e => {
+        e.preventDefault(); const input = $('input', el), text = input.value.trim(); if (!text) return;
+        input.value = ''; S.thread.push({ text, mine: true }); drawThread(el);
+        phone.after(900, () => say('Thanks. A host will see this and follow up.'));
       });
-    });
-  }
-  phone.on('open', () => {
-    phone.show(`${ADDRESS}<div class="web-banner">BNA Lounge</div><div class="scroll">${okLine('Shower 3 is ready')}
-      <div class="web-card"><b>Cleaned and checked</b><p>Head to the Refresh desk within 10 minutes. Fresh towels are inside.</p>
-        <button class="cta" data-act="coming">On my way</button></div>
-      <div class="web-card"><b>Chef’s tasting · 3:30 PM</b><p>2 seats · the chef has your allergy note</p></div></div>`);
-    phone.cue('[data-act=coming]', 'Tap “On my way”');
-  });
-  phone.on('coming', () => { phone.flash('See you at the Refresh desk.'); ctx.done('No lines. The chef already knows.'); });
+    } }),
+
+  wifi: () => ({ html: `<div class="wifi"><h1>${S.lounge.code} Lounge</h1><small>${S.lounge.city.toUpperCase()} · ${S.lounge.code}</small>
+      <div><b>Free Wi-Fi</b><p>Welcome, ${esc(S.first)}. One tap connects you and opens everything the lounge offers.</p>
+        <button class="cta" data-do="connect">Tap to connect</button><small>By connecting you accept the lounge terms and privacy policy.</small></div></div>` }),
+
+  /* --- the lounge home page: the hub of the visit --- */
+  home: () => ({ html: `${brand()}<div class="scroll"><p class="sub">${S.lounge.city} · ${S.lounge.code} · open until 11 PM</p>
+      <h1 class="hello">${S.lounge.hello}, ${esc(S.first)}</h1>${ok('Free Wi-Fi connected')}
+      <div class="tiles">${[['order', 'fork', 'Order a meal'], ['menu', 'menu', 'Today’s menu'], ['shower', 'tub', 'Book a shower'], ['tasting', 'chef', 'Chef’s tasting 3:30'],
+        ['family', 'family', 'Family spaces'], ['local', 'note', S.lounge.local[0]]].map(([k, i, t]) => `<button data-do="tile" data-k="${k}">${icon(i)}${t}</button>`).join('')}</div>
+      <div id="live">${visitCard()}</div></div>` }),
+
+  /* --- order to the seat --- */
+  seat: () => ({ html: `${nav()}<div class="scroll pad center"><span class="logo">${S.lounge.code}</span><p class="mute">${S.lounge.code} Lounge</p>
+      <h1 class="title">Welcome back, ${esc(S.first)}</h1><p class="mute">This helps us bring your order to you.</p>
+      <label class="field"><small>First name</small><input id="first" value="${esc(S.first)}"></label>
+      <div class="between left"><span>Sitting at ${esc(seatLow())}<small>${esc(S.seat[1])}</small></span><button class="link" data-do="seats">This isn’t my seat</button></div>
+      <div class="warn left">Saved for your party: ${ALLERGY.toLowerCase()}</div>
+      <button class="cta" data-do="start">Start ordering</button><p class="fine">No app. No card.</p></div>` }),
+
+  menu: () => ({ html: `<div class="picker">${backBtn()}<div><small>Choose a menu</small><b>FAMILY MENU</b></div><button class="round plain" data-do="search" aria-label="Search">${icon('search')}</button></div>
+      <input class="search" placeholder="Search the menu" aria-label="Search the menu" hidden>
+      <nav class="tabs"><button class="on" data-do="tab" data-k="host">Notify a host</button>${S.lounge.sections.map(([k, t]) => `<button data-do="tab" data-k="${k}">${t}</button>`).join('')}</nav>
+      <div class="scroll" id="rows"></div><div id="bar"></div>`,
+    mount: el => {
+      SCREENS.menu.update(el);
+      $('.search', el).addEventListener('input', () => SCREENS.menu.update(el));
+      $('#rows', el).addEventListener('scroll', e => {                                // highlight the tab for the section in view
+        let cur = 'host'; S.lounge.sections.forEach(([k]) => { const s = $('#sec-' + k, el); if (s && s.offsetTop - e.target.scrollTop < 90) cur = k; });
+        $$('.tabs button', el).forEach(b => b.classList.toggle('on', b.dataset.k === cur));
+      });
+    } }),
+
+  item: ({ id }) => {
+    const m = item(id);
+    return { html: `${nav(true)}<div class="scroll pad center">${m.img ? `<img class="hero" src="${IMG[m.img]}" alt="">` : ''}
+      <h2 class="title">${m.name}</h2><p class="mute">${m.avoid ? m.note : m.note.replace('Your usual · ', '')}</p>
+      <div class="allergens">${m.allergens.map(a => `<i>${a}</i>`).join('')}</div><p class="fine">Allergens are set per item. Tell a host about any dietary needs.</p>
+      ${m.avoid ? `<div class="alert left"><b>Not for your party.</b> This item contains tree nut, and your saved allergy is tree nut (child). We’ve left it off your order.</div>`
+        : `<div class="qty">${stepper('qty', S.pick.qty)}</div><div class="left"><h3>Make it to your taste</h3><p class="mute">Choose what to include</p><div id="groups">${optionGroups(m)}</div></div>`}</div>
+      <div class="foot"><p>Item total: <b>$0.00</b></p><button class="cta" data-do="add" data-id="${m.id}" ${m.avoid ? 'disabled' : ''}>${m.avoid ? 'Not available for your party' : S.pick.edit !== null ? 'Update order' : 'Add to order'}</button></div>` };
+  },
+
+  cart: () => ({ html: `<header class="head"><div><b>Your order</b><small>${esc(S.seat.join(' · '))}</small></div><button data-do="back" aria-label="Close">×</button></header>
+      <div class="scroll" id="rows">${cartRows()}</div><div class="foot"><button class="cta" data-do="place" ${S.cart.length ? '' : 'disabled'}>Place order</button></div>` }),
+
+  placed: () => ({ html: `${nav()}<div class="scroll pad center">${tick()}<h1 class="title">Order placed</h1><div id="live"></div>
+      <div class="note left">${S.orders[0].lines.map(l => `<div class="between"><span>${l.qty} × ${l.name}</span><span>$0.00</span></div>`).join('')}</div>
+      <button class="cta" data-do="home">Back to the lounge</button><button class="cta outline" data-do="more">Order more</button><button class="cta outline" data-do="host">Call a host</button></div>`,
+    mount: el => SCREENS.placed.update(el) }),
+
+  /* --- reserve: showers and the chef's tasting --- */
+  shower: () => ({ html: `${nav()}${brand()}<div class="scroll"><div class="between pad-x signed"><span>Signed in as <b>${esc(S.first)}</b></span></div>
+      <h3>Showers</h3><div class="box"><b>All four showers are in use</b><p>Join the list and relax. We’ll text you when one is cleaned and ready.</p><button class="cta" data-do="waitlist">Join the waitlist</button></div>
+      <h3>Chef’s tasting · 3:30 PM</h3><div class="box">${S.bookings.tasting ? `<b>${S.bookings.tasting.party} seats reserved</b><p>The chef has your note.</p>`
+        : `<p>Local pairings · about 10 guests · complimentary</p><button class="cta outline" data-do="tasting">Reserve 2 seats</button>`}</div></div>` }),
+
+  showerStatus: () => ({ html: `${nav()}${brand()}<div class="scroll pad center">${ok('You’re all set')}<b>Shower waitlist</b><div id="live"></div>
+      ${track(['On the list', 'Waiting', 'Ready'], 1)}<div class="note left">Stay with the kids. We’ll text you the moment it’s ready.</div>
+      <button class="cta" data-do="home">Back to the lounge</button><button class="cta outline" data-do="unlist">Leave the waitlist</button></div>`,
+    mount: el => SCREENS.showerStatus.update(el) }),
+
+  showerReady: () => ({ html: `${nav()}${brand()}<div class="scroll pad center">${tick()}<h1 class="title">Shower 3 is ready</h1><p class="lead">Cleaned, restocked and checked. Head to the Refresh desk.</p>
+      <div class="big" id="live">${clock(S.secs)}</div><p class="mute">to arrive</p>
+      <button class="cta" data-do="coming">On my way</button><button class="cta outline" data-do="plus5">5 more minutes</button><button class="cta outline" data-do="home">Back to the lounge</button></div>` }),
+
+  tasting: () => ({ html: `${nav()}${brand()}<div class="scroll"><h3>Chef’s tasting</h3><p class="mute pad-x">${S.lounge.taste} · 30 minutes · complimentary</p>
+      <h4 class="label">Choose a time</h4><div class="slots"><button class="on" data-do="slot" data-t="3:30 PM">3:30 PM<small>6 of 12 left</small></button><button data-do="slot" data-t="4:00 PM">4:00 PM<small>11 left</small></button></div>
+      <div class="pad"><div class="between">Party size ${stepper('tasting', S.tasting.party)}</div>
+        <h4 class="label flush">Allergies or notes</h4><textarea id="notes" aria-label="Allergies or notes">${ALLERGY}</textarea>
+        <button class="toggle" data-do="consent" aria-pressed="true"><span><b>Save for all four lounges</b><small>Only with your consent. Change it any time.</small></span><i></i></button>
+        <button class="cta" data-do="reserve">Reserve</button></div></div>` }),
+
+  booked: () => { const b = S.bookings.tasting; return { html: `${nav()}${brand()}<div class="scroll pad center">${tick()}<h1 class="title">See you at ${b.time}</h1><p class="lead">Chef’s tasting · party of ${b.party}</p>
+      <div class="note warn left"><small>THE CHEF HAS BEEN TOLD</small>${esc(b.note || 'No notes')}</div>
+      <div class="note left">Preferences ${b.consent ? 'saved for all four lounges' : 'kept for this visit only'}.</div>
+      <button class="cta" data-do="home">Back to the lounge</button></div>` }; },
+
+  /* --- feedback --- */
+  feedback: () => ({ html: `${nav()}<div class="scroll pad center"><h1 class="title">How was your visit?</h1><p class="lead">It takes about 20 seconds.</p>
+      <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button data-do="star" data-n="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
+      <div class="pills">${['Quick service', 'Great food', 'Friendly host', 'Spotless', 'Order was wrong'].map(t => `<button data-do="pill">${t}</button>`).join('')}</div>
+      <textarea placeholder="Anything else?" aria-label="Comments"></textarea><button class="cta" data-do="send">Send feedback</button></div>` }),
+
+  recovery: () => ({ html: `${nav()}<div class="scroll pad center"><div class="tick warn">!</div><h1 class="title">A host is on the way</h1><p class="lead">We got that one wrong. Your order is being remade right away.</p>
+      <div id="live">${track(['Reported', 'Remake started', 'On the way'], 1)}</div>
+      <div class="note left">Fixed in about 4 min. Your note is logged with its cause so it can’t happen at the next lounge.</div>
+      <button class="cta" data-do="later">Next time I come</button><button class="cta outline" data-do="home">Back to the lounge</button></div>`,
+    mount: el => phone.after(3200, () => { $('#live', el).innerHTML = track(['Reported', 'Remake started', 'On the way'], 2); say('Your remade order is on the way. Sorry about that.', null, true); }) }),
+
+  thanks: () => ({ html: `${nav()}<div class="scroll pad center"><div class="tick">♥</div><h1 class="title">Thank you, ${esc(S.first)}</h1><p class="lead">Your feedback helps make the next visit better.</p>
+      <button class="cta" data-do="later">Next time I come</button><button class="cta outline" data-do="home">Back to the lounge</button></div>` }),
+
+  /* --- next time: Honolulu --- */
+  later: () => ({ html: `<div class="card"><small>Next time</small><h1>Two weeks later, 4,000 miles away</h1>
+      <p>Same family, different lounge. One profile, shared only with Maya’s consent.</p><button class="cta" data-do="fly">Arrive in Honolulu</button></div>` }),
+
+  lock: () => ({ html: `<div class="lock"><time>10:42</time><span>Tuesday · Honolulu</span><div></div></div>`,
+    mount: el => phone.after(800, () => {
+      $('.lock div', el).innerHTML = `<button class="notice" data-do="unlock"><i>HNL</i><span><small><b>HNL LOUNGE</b>now</small><b>Aloha, ${esc(S.first)}.</b> Welcome back. Your table near the family room is ready.</span></button>`;
+      phone.cue('[data-do=unlock]');
+    }) }),
+
+  welcome: () => ({ html: `${brand()}<div class="scroll"><h1 class="hello">Aloha, ${esc(S.first)}</h1><p class="sub">Welcomed by name. Here is what we remembered.</p>
+      <div class="tags"><i class="blue">Returning · BNA</i><i class="warn">Tree-nut allergy · child</i><i>Usual · oat-milk latte</i><i>Party of ${S.party}</i></div>
+      <div class="box"><b>Your usual?</b><p>Oat-milk latte, brought to your seat near the family room.</p><button class="cta" data-do="usual">Order my usual</button></div>
+      <div class="box"><b>Showers at this lounge</b><p>A host escorts you to the shower here. We’ll explain it when you book.</p></div>
+      <p class="fine pad-x">Your preferences are shared across lounges only with your consent. Change or delete them anytime.</p>
+      <div class="pad"><button class="cta outline" data-do="enter">Continue to the lounge</button></div></div>` })
 };
 
-/* =====================================================================
-   3 · Return
-   ===================================================================== */
-GUEST.return = (phone, ctx) => {
-  phone.show(`<div class="card navy"><small>Return</small><h1>Two weeks later, 4,000 miles away</h1>
-    <p>Same family, different lounge. One profile, shared only with Maya’s consent.</p>
-    <button class="cta" data-act="arrive">Arrive in Honolulu</button></div>`);
-  phone.cue('[data-act=arrive]', 'Tap “Arrive in Honolulu”');
-  phone.on('arrive', () => {
-    phone.show(lockScreen('10:42', 'Tuesday · Honolulu'));
-    phone.after(800, () => {
-      $('.lock .slot', phone.page()).innerHTML = notification('HNL LOUNGE', '<b>Aloha, Maya.</b> Welcome back. Your table near the family room is ready.');
-      phone.cue('[data-act=open]', 'Tap the message');
-    });
+/* Screens that change while they are on screen redraw their live part here. */
+SCREENS.line.update = el => {
+  const l = S.line; if (!l) return;
+  $('#live', el).innerHTML = `${ok(l.turn ? 'It’s your turn' : 'You’re in line')}<div class="big">${l.turn ? 'Now' : '#' + l.pos}</div>
+    <p class="lead">${l.turn ? 'Head to the e-gate and show your pass' : `Est. wait <b>${l.wait}</b> min · we’ll text you`}</p>
+    <div class="chips"><i class="chip ok">Joined</i><i class="chip ${l.turn ? 'ok' : 'blue'}">Waiting</i><i class="chip ${l.turn ? 'blue' : ''}">Your turn</i></div>
+    <div class="rows"><button data-do="peek" data-k="menu">See today’s menu<i>›</i></button><button data-do="peek" data-k="family">Find the family room<i>›</i></button>
+      <button data-do="messages">Messages${S.unread ? `<b class="badge">${S.unread}</b>` : ''}<i>›</i></button></div>
+    <div class="note left">Keep this page open, or just wait for the text.</div><button class="cta outline" data-do="leave">Leave the line</button>`;
+};
+SCREENS.thread.update = drawThread;
+SCREENS.home.update = el => { $('#live', el).innerHTML = visitCard(); };
+SCREENS.menu.update = el => {
+  const rows = $('#rows', el), y = rows.scrollTop;
+  rows.innerHTML = menuRows($('.search', el).value.trim().toLowerCase()); rows.scrollTop = y; $('#bar', el).innerHTML = menuBar();
+};
+SCREENS.cart.update = el => { $('#rows', el).innerHTML = cartRows(); $('.foot .cta', el).disabled = !S.cart.length; };
+SCREENS.placed.update = el => {
+  const o = S.orders[0];
+  $('#live', el).innerHTML = `<p class="lead">Order #${o.no} · ${esc(S.seat[0])} · ${o.at < 3 ? 'about 6 min' : 'delivered'}</p>${track(ORDER_STEPS, o.at)}`;
+};
+SCREENS.showerStatus.update = el => {
+  const b = S.bookings.shower; if (!b) return;
+  $('#live', el).innerHTML = `<div class="big">#${b.pos}</div><p class="lead">About <b>${b.pos > 1 ? 20 : 8}</b> minutes · we’ll text you</p>`;
+};
+SCREENS.showerReady.update = el => { $('#live', el).textContent = clock(S.secs); };
+
+/* ---------- moving between screens ---------- */
+function go(name, params = {}, mode = 'push') {
+  const screen = SCREENS[name](params), el = phone.show(name, screen.html, mode);
+  if (screen.mount) screen.mount(el);
+  setCue();
+}
+const goHome = () => go('home', {}, 'root');
+/** Redraw the live part of the screen she is looking at. */
+function refresh() { const top = phone.top(), update = top && SCREENS[top.name].update; if (update) update(top.el); }
+
+/** What the lounge suggests next. After ordering it is never "order again". */
+const nextStep = () => S.lounge.code !== 'BNA' ? null : !S.orders.length ? 'order' : !S.bookings.shower ? 'shower' : !S.bookings.tasting ? 'tasting' : !S.rated ? 'rate' : null;
+const CUES = {
+  cover: '[data-do=begin]', landing: '[data-do=join]', thread: '.bubbles p:last-of-type button', wifi: '[data-do=connect]',
+  home: () => { const k = nextStep(); return k === 'rate' ? '[data-do=visit][data-k=rate]' : k && `[data-do=tile][data-k=${k}]`; },
+  seat: '[data-do=start]', menu: () => cartCount() ? '.orderbar' : '.item:not(.avoid)', cart: '[data-do=place]', placed: '[data-do=home]',
+  shower: () => S.bookings.shower ? '[data-do=tasting]' : '[data-do=waitlist]', showerStatus: '[data-do=home]', showerReady: '[data-do=coming]',
+  tasting: '[data-do=reserve]', booked: '[data-do=home]', later: '[data-do=fly]', welcome: '[data-do=usual]'
+};
+function setCue() {
+  const name = phone.top().name, cue = CUES[name];
+  phone.after(450, () => { if (at(name) && !phone.sheetOpen()) phone.cue(typeof cue === 'function' ? cue() : cue); });
+}
+
+/* ---------- messages from the lounge ---------- */
+/** Add a text to the one thread; `banner` also drops it from the top of the screen. */
+function say(text, link, banner) {
+  S.thread.push({ text, link }); if (!at('thread')) S.unread++;
+  if (banner) phone.notify(`${S.lounge.code} LOUNGE`, text, banner === true ? 'messages' : banner);
+  refresh();
+}
+
+/* ---------- processes that keep running whatever screen she is on ---------- */
+function startLine() {
+  const line = S.line = { pos: 4, wait: 12, turn: false };
+  say('You’re in line at the BNA Lounge. We’ll text you when it’s your turn. Est. wait 12 min.');
+  const stop = phone.every(2700, () => {
+    if (S.line !== line) return stop();
+    line.pos--; line.wait = Math.max(1, line.wait - 3);
+    if (line.pos > 0) return refresh();
+    stop(); line.turn = true;
+    say(`${S.first}, it’s your family’s turn! Please head to the e-gate within 10 minutes and show your pass.`, null, true);
+    say('When you’re through, tap to connect to the lounge Wi-Fi:', 'wifi');
+    phone.after(2600, () => { if (at('line')) go('thread'); });
   });
-  phone.on('open', () => {
-    phone.show(`${ADDRESS.replace('bna', 'hnl')}<div class="web-banner">HNL Lounge</div>
-      <div class="scroll"><h2 class="hello">Aloha, Maya</h2><p class="muted pad0">Welcomed by name. Here is what we remembered.</p>
-        <div class="web-tags"><span class="blue">Returning · BNA, BWI</span><span class="warn">Tree-nut allergy · child</span><span>Usual · oat-milk latte</span><span>Party of 3</span></div>
-        <div class="web-card"><b>Your usual?</b><p>Oat-milk latte, brought to your seat. Last time the milk was wrong, so we’ll confirm oat milk.</p>
-          <button class="cta" data-act="usual">Order my usual</button></div>
-        <div class="web-card"><b>Showers at this lounge</b><p>A host escorts you to the shower here. We’ll explain it when you book.</p></div>
-        <p class="fine">Your preferences are shared across lounges only with your consent. Change or delete them anytime.</p></div>`);
-    phone.cue('[data-act=usual]', 'The allergy is known before she says a word. Tap “Order my usual”.');
+}
+function startOrder(order) {
+  const advance = () => {
+    order.at++;
+    if (order.at === 1 && !S.soldOut) {                        // the chef marks one item sold out; it changes on every menu at once
+      S.soldOut = S.lounge.sellsOut.find(id => !order.lines.some(l => l.id === id)) || null;
+      if (S.soldOut && at('placed')) phone.flash(`${item(S.soldOut).name}: sold out just now.`);
+    }
+    if (order.at === 2 && !at('placed')) phone.notify(`${S.lounge.code} LOUNGE`, `Your order is on the way to ${seatLow()}.`, 'order');
+    if (order.at === 3) say(`Your order is delivered to ${seatLow()}, ${S.seat[1]}. Enjoy, ${S.first}!`, null, 'order');
+    refresh();
+  };
+  [2600, 6400, 10200].forEach(ms => phone.after(ms, advance));
+}
+function startShower() {
+  const b = S.bookings.shower = { status: '#2 on the waitlist · about 20 min', stage: 'wait', pos: 2 };
+  phone.after(7000, () => { if (S.bookings.shower === b) { b.pos = 1; b.status = '#1 on the waitlist · about 8 min'; refresh(); } });
+  phone.after(14000, () => {
+    if (S.bookings.shower !== b) return;
+    b.stage = 'ready'; b.status = 'Ready now · Refresh desk'; S.secs = 600;
+    const stop = phone.every(1000, () => { if (S.bookings.shower !== b || b.stage !== 'ready' || !S.secs) return stop(); S.secs--; if (at('showerReady')) refresh(); });
+    say(`Your shower is ready, ${S.first}. Shower 3 has been cleaned and checked. Please come to the Refresh desk within 10 minutes.`, null, 'shower');
+    if (at('showerStatus')) go('showerReady', {}, 'replace');
   });
-  phone.on('usual', el => {
-    el.outerHTML = okLine('Oat-milk latte on its way to your seat');
-    ctx.done('Same family, different lounge. One consented profile.');
-  });
+}
+/** Honolulu: after a moment the lounge home page closes the story. */
+function closeStory(ms) {
+  phone.after(ms, () => { if (!at('home') || phone.sheetOpen()) return closeStory(2500);
+    phone.sheet(`<small class="eyebrow">Better with every journey</small><h2>One team. The complete lounge experience.</h2>
+      <p>Technology in the background. Hospitality in front. In all four lounges and the seven to come.</p>
+      <button class="cta" data-do="restart">Start over</button><button class="cta outline" data-do="close">Keep exploring</button>
+      <p class="fine">Thank you · FLIK Hospitality with Compass Digital</p>`); });
+}
+
+/* ---------- sheets ---------- */
+const list = rows => rows.map(([a, b]) => `<div class="li"><b>${a}</b><span>${b}</span></div>`).join('');
+const SHEETS = {
+  menu: () => `<h2>Today on the menu</h2>${list(menu().filter(m => !m.avoid).map(m => [m.name, S.lounge.sections.find(s => s[0] === m.sec)[1]]))}<p class="fine">Allergens are listed on every item when you order.</p>`,
+  family: () => `<h2>Family spaces</h2>${list([['Park-themed family room', 'Past the bar'], ['Family restroom', 'Next to the play area'], ['Mother’s room', 'Open now']])}
+    <p class="fine">Little Explorers, a journey card for young travellers, is something we’d like to build with you.</p>`,
+  local: () => `<h2>${S.lounge.local[0]}</h2><p>${S.lounge.local[1]}</p><button class="cta outline" data-do="close">Got it</button>`,
+  seats: () => `<h2>Where are you sitting?</h2>${SEATS.map((s, i) => `<button class="li" data-do="seat" data-i="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}`,
+  leave: () => `<h2>Leave the line?</h2><p>You’ll lose your place.</p><button class="cta" data-do="close">Stay in line</button><button class="cta outline" data-do="quit">Leave</button>`,
+  waitlist: () => `<h2>Join the waitlist</h2><div class="field"><small>Name</small>${esc(S.name)}</div><div class="field"><small>Mobile number (for your text)</small>${esc(S.mobile)}</div>
+    <div class="between">Party size ${stepper('party', S.party)}</div>
+    <button class="toggle" data-do="switch" aria-pressed="true"><span><b>Text me when it’s ready</b></span><i></i></button><button class="cta" data-do="enlist">Get on the list</button>`
 };
 
-/* =====================================================================
-   Home and end cards
-   ===================================================================== */
-GUEST.home = (phone, ctx) => {
-  const page = phone.show(`<div class="card navy photo">
-    <small>Today’s guest</small><h1>Maya. Nashville. Two kids. One nut allergy.</h1>
-    <p>Follow her afternoon on her own phone. Tap each screen as she would.</p>
-    <nav class="parts">${Object.entries(FLOWS).map(([key, f]) => `<button data-act="part" data-flow="${key}"><b>${f.n}</b><span><strong>${f.title}</strong>${f.line}</span>${ctx.isDone(key) ? '<i>✓</i>' : '<i>›</i>'}</button>`).join('')}</nav>
-    <button class="cta" data-act="begin">Start at the beginning</button>
-    <p class="fine">Illustrative demo · FLIK Hospitality with Compass Digital</p></div>`);
-  /* set through the DOM, not a style attribute, so the page's content security policy can forbid inline styles */
-  $('.photo', page).style.backgroundImage = `linear-gradient(0deg,#0f1a40 30%,#0f1a4099 70%,#0f1a40cc),url(${IMG.lounge})`;
-  phone.say('');
-  phone.on('part', el => ctx.go(el.dataset.flow)).on('begin', () => ctx.go('arrive'));
-};
-GUEST.end = (phone, ctx) => {
-  phone.show(`<div class="card navy"><small>Better with every journey</small><h1>One team. The complete lounge experience.</h1>
-    <p>Technology in the background. Hospitality in front. In all four lounges and the seven to come.</p>
-    <nav class="parts">${Object.entries(FLOWS).map(([key, f]) => `<button data-act="part" data-flow="${key}"><b>${f.n}</b><span><strong>${f.title}</strong>See it again</span><i>›</i></button>`).join('')}</nav>
-    <p class="fine">Thank you · FLIK Hospitality with Compass Digital</p></div>`);
-  phone.say('');
-  phone.on('part', el => ctx.go(el.dataset.flow));
+/* ---------- every tap ---------- */
+const STEPPERS = { party: [S => S, 'party', 8], qty: [S => S.pick, 'qty', 9], tasting: [S => S.tasting, 'party', 8] };   // key -> [owner, field, max]
+/** Show a spinner on a button, then carry on: the short pause a real request would take. */
+function busy(button, label, then) { button.disabled = true; button.innerHTML = `${label} <i class="spin"></i>`; phone.after(700, then); }
+
+const ACTIONS = {
+  close: () => phone.closeSheet(),
+  home: goHome,
+  begin: () => go('landing', {}, 'root'),
+  restart: () => jump('home'),
+  step: el => { const [owner, field, max] = STEPPERS[el.parentNode.dataset.k], o = owner(S); o[field] = Math.min(max, Math.max(1, o[field] + +el.dataset.d)); $('b', el.parentNode).textContent = o[field]; },
+  peek: el => phone.sheet(SHEETS[el.dataset.k]()),
+  switch: el => el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') !== 'true'),
+
+  /* at the door */
+  join: el => {
+    const page = phone.top().el, name = $('#name', page).value.trim(), digits = $('#mobile', page).value.replace(/\D/g, '');
+    if (!name || digits.length < 10) { $('#error', page).textContent = !name ? 'Please enter your name.' : 'Please enter a mobile number so we can text you.'; return; }
+    S.name = name; S.first = name.split(' ')[0]; S.mobile = $('#mobile', page).value;
+    busy(el, 'Joining', () => { startLine(); go('line', {}, 'replace'); });
+  },
+  leave: () => phone.sheet(SHEETS.leave()),
+  quit: () => { S.line = null; S.thread = []; S.unread = 0; go('landing', {}, 'root'); phone.flash('You’ve left the line.'); },
+  messages: () => { phone.hideBanner(); if (!at('thread')) go('thread'); },
+  follow: el => { if (el.dataset.to === 'wifi') S.connected ? goHome() : go('wifi', {}, 'root'); },
+  connect: el => busy(el, 'Connecting', () => { S.connected = true; S.line = null; goHome(); phone.flash('Connected to the lounge Wi-Fi'); }),
+
+  /* the lounge home page */
+  tile: el => { const k = el.dataset.k; k === 'order' ? go('seat') : k === 'menu' ? go('menu') : k === 'shower' ? ACTIONS.shower() : k === 'tasting' ? ACTIONS.tasting() : phone.sheet(SHEETS[k]()); },
+  visit: el => ({ order: ACTIONS.order, shower: ACTIONS.shower, tasting: ACTIONS.tasting, messages: ACTIONS.messages, rate: () => go('feedback') })[el.dataset.k](),
+  order: () => { phone.hideBanner(); if (!at('placed')) go('placed'); },
+  shower: () => { phone.hideBanner(); const b = S.bookings.shower, name = !b ? 'shower' : b.stage === 'wait' ? 'showerStatus' : 'showerReady'; if (!at(name)) go(name); },
+  tasting: () => { if (S.bookings.tasting) return go('booked'); S.tasting = fresh().tasting; go('tasting'); },
+
+  /* ordering */
+  seats: () => phone.sheet(SHEETS.seats()),
+  seat: el => { S.seat = SEATS[+el.dataset.i]; go('seat', {}, 'replace'); phone.flash(`Delivering to ${seatLow()}`); },
+  start: () => { const first = $('#first', phone.top().el).value.trim(); if (first) S.first = first; go('menu', {}, 'replace'); },
+  search: () => { const box = $('.search', phone.top().el); box.hidden = !box.hidden; if (!box.hidden) box.focus(); },
+  tab: el => {
+    const page = phone.top().el, rows = $('#rows', page), sec = $('#sec-' + el.dataset.k, page);
+    if (sec) rows.scrollTo({ top: sec.offsetTop - rows.offsetTop - 6, behavior: smooth() });
+  },
+  host: () => phone.flash(`A host is on the way to ${seatLow()}.`),
+  item: el => {
+    const m = item(el.dataset.id); if (m.id === S.soldOut) return phone.flash('Sold out just now.');
+    S.pick = { qty: 1, sel: m.opts.map(() => []), edit: null }; go('item', { id: m.id });
+  },
+  option: el => {
+    const sel = S.pick.sel[+el.dataset.g], c = +el.dataset.c, i = sel.indexOf(c), page = phone.top().el;
+    i >= 0 ? sel.splice(i, 1) : sel.push(c); $('#groups', page).innerHTML = optionGroups(item($('[data-do=add]', page).dataset.id));
+  },
+  add: el => busy(el, S.pick.edit !== null ? 'Updating' : 'Adding', () => {
+    const m = item(el.dataset.id), mods = m.opts.flatMap((g, gi) => S.pick.sel[gi].map(c => g.choices[c])), line = { id: m.id, qty: S.pick.qty, mods };
+    const same = S.cart.find(c => c.id === m.id && c.mods.join() === mods.join());
+    if (S.pick.edit !== null) S.cart[S.pick.edit] = line; else if (same) same.qty += line.qty; else S.cart.push(line);
+    ACTIONS.back(); phone.flash(`${m.name} ${S.pick.edit !== null ? 'updated' : 'added to your order'}`);
+  }),
+  cart: () => { if (!at('cart')) go('cart'); },
+  edit: el => { const i = +el.dataset.i, c = S.cart[i], m = item(c.id); S.pick = { qty: c.qty, sel: m.opts.map(g => c.mods.map(x => g.choices.indexOf(x)).filter(k => k >= 0)), edit: i }; go('item', { id: c.id }); },
+  remove: el => { S.cart.splice(+el.dataset.i, 1); refresh(); },
+  place: el => busy(el, 'Placing order', () => {
+    const order = { no: ++S.orderNo, at: 0, lines: S.cart.map(c => ({ id: c.id, qty: c.qty, name: item(c.id).name })) };
+    S.orders.unshift(order); S.cart = []; startOrder(order); go('placed', {}, 'root');
+  }),
+  more: () => go('menu', {}, 'root'),
+
+  /* reserving */
+  waitlist: () => phone.sheet(SHEETS.waitlist()),
+  enlist: el => busy(el, 'Adding you', () => { startShower(); go('showerStatus', {}, 'replace'); }),
+  unlist: () => { delete S.bookings.shower; goHome(); phone.flash('You’ve left the shower waitlist.'); },
+  coming: () => { const b = S.bookings.shower; b.stage = 'going'; b.status = 'On your way · Shower 3'; goHome(); phone.flash('See you at the Refresh desk.'); },
+  plus5: () => { S.secs += 300; refresh(); phone.flash('Added 5 minutes'); },
+  slot: el => { S.tasting.time = el.dataset.t; $$('.slots button', phone.top().el).forEach(b => b.classList.toggle('on', b === el)); },
+  consent: el => { S.tasting.consent = !S.tasting.consent; el.setAttribute('aria-pressed', S.tasting.consent); },
+  reserve: el => busy(el, 'Reserving', () => { S.bookings.tasting = { ...S.tasting, note: $('#notes', phone.top().el).value.trim() }; go('booked', {}, 'replace'); }),
+
+  /* feedback */
+  star: el => { S.feedback.stars = +el.dataset.n; $$('.stars button', phone.top().el).forEach((b, i) => b.classList.toggle('on', i < S.feedback.stars)); },
+  pill: el => { const t = el.textContent, tags = S.feedback.tags; tags.has(t) ? tags.delete(t) : tags.add(t); el.classList.toggle('on'); },
+  send: el => {
+    const { stars, tags } = S.feedback; if (!stars && !tags.size) return phone.flash('Tap a star or a tag first.');
+    busy(el, 'Sending', () => { S.rated = true; go(tags.has('Order was wrong') || (stars && stars <= 2) ? 'recovery' : 'thanks', {}, 'replace'); });
+  },
+
+  /* next time */
+  later: () => { phone.reset(); go('later', {}, 'root'); },
+  fly: () => { Object.assign(S, { lounge: LOUNGES.HNL, seat: ['Seat 18', 'Near the family room'], cart: [], orders: [], bookings: {}, thread: [], unread: 0, soldOut: null, rated: false }); go('lock', {}, 'root'); },
+  unlock: () => go('welcome', {}, 'root'),
+  usual: () => {
+    const order = { no: ++S.orderNo, at: 0, lines: [{ id: 'latte-hnl', qty: 1, name: 'Oat-milk latte' }] };
+    S.orders.unshift(order); startOrder(order); goHome(); phone.flash('Oat-milk latte on its way to your seat'); closeStory(12500);
+  },
+  enter: () => { goHome(); phone.flash('Enjoy the Gathering Place.'); closeStory(3500); }
 };
 
+/* ---------- places a link can open the journey at (index.html#reserve) ---------- */
+const delivered = () => ({ no: 214, at: 3, lines: [{ id: 'mac', qty: 1, name: item('mac').name }, { id: 'par', qty: 1, name: item('par').name }] });
+const STARTS = {
+  home:    () => go('cover', {}, 'root'),
+  arrive:  () => go('landing', {}, 'root'),
+  lounge:  () => { S.connected = true; goHome(); },
+  order:   () => { S.connected = true; goHome(); go('seat'); },
+  reserve: () => { S.connected = true; S.orders = [delivered()]; S.orderNo = 214; goHome(); go('shower'); },
+  return:  () => { S.connected = true; ACTIONS.later(); }
+};
+/** Start the journey again at one of the places above. Unknown names open the cover. */
+function jump(name) {
+  phone.reset(); S = fresh();
+  STARTS[Object.hasOwn(STARTS, name) ? name : 'home']();
+}
+
 /* =====================================================================
-   APP · the leave-behind shell, built for a phone held in one hand
-   Three ways to move between the three guest flows:
-     1. the bar under the title: three segments, tap one to jump (filled when seen)
-     2. the menu button: a drawer listing Home, the three flows and "Start over"
-     3. the phone's own Back button (or a browser's): each flow is a history entry,
-        so Back returns to the flow you came from. Links like index.html#reserve open a flow directly.
-   When a flow reaches its last screen a "Next" button appears in the hint bar.
+   APP · starts the journey and ties it to the browser
+   There is no demo chrome: the page is the guest's phone and nothing else.
+     - The phone's own Back button (or a browser's) goes back one screen, because every
+       screen that slides in adds a history entry. From a first-level screen, Back
+       returns to the lounge home page.
+     - A link such as index.html#reserve opens the journey at that moment. The name is
+       checked against the known starting places; anything else opens the cover.
    ===================================================================== */
 function startJourney() {
-  const ORDER = Object.keys(FLOWS);                       // arrive, reserve, return
-  const seen = new Set();
-  let flow = 'home';
+  document.body.innerHTML = '<main id="phone"></main>';
+  phone = createPhone($('#phone'));
 
-  document.body.innerHTML = `<div class="app">
-    <header class="top"><button id="menu" aria-label="Open the journey menu"><i></i><i></i><i></i></button>
-      <div class="where"><b id="title"></b><nav class="segs" aria-label="Jump to a part">${ORDER.map(k => `<button data-flow="${k}" aria-label="${FLOWS[k].title}"><i></i></button>`).join('')}</nav></div>
-      <button id="redo" aria-label="Restart this part">↻</button></header>
-    <main id="phone"></main>
-    <footer class="hintbar"><p id="hint"></p><button id="next" hidden></button></footer>
-    <div class="drawer" id="drawer"><div class="scrim" data-close></div><aside role="dialog" aria-label="Journey menu"></aside></div></div>`;
+  let depth = 0;          // history entries added by pushed screens
+  let skip = 0;           // popstate events caused by our own history.go(), to be ignored
+  let hash = location.hash;
 
-  const phone = createPhone($('#phone'));
-  phone.onHint = text => { $('#hint').textContent = text; };
-  const ctx = {
-    go: name => open(name, true),
-    isDone: name => seen.has(name),
-    done: line => {                                       // last screen of a flow: offer the next one
-      seen.add(flow); sync();
-      const next = ORDER[ORDER.indexOf(flow) + 1];
-      $('#hint').textContent = line;
-      $('#next').textContent = next ? `Next: ${FLOWS[next].title} ›` : 'Finish ›';
-      $('#next').dataset.flow = next || 'end'; $('#next').hidden = false;
-    }
+  phone.onNav = mode => {
+    if (mode === 'push') { history.pushState(null, ''); depth++; }
+    else if (mode === 'root' && depth) { skip++; history.go(-depth); depth = 0; }   // a fresh start: drop the entries of the screens it replaced
   };
+  phone.onChange = () => { refresh(); setCue(); };
 
-  /** Show a flow. `record` adds a history entry so the Back button returns here. */
-  function open(name, record) {
-    flow = Object.hasOwn(GUEST, name) ? name : 'home';      // the name can come from the address bar: accept known flows only
-    if (record) history.pushState(null, '', '#' + flow);
-    closeDrawer(); $('#next').hidden = true; $('#hint').textContent = '';
-    phone.reset(); GUEST[flow](phone, ctx); sync();
-  }
-  function sync() {
-    const f = FLOWS[flow];
-    $('#title').textContent = f ? `${f.n} of 3 · ${f.title}` : flow === 'end' ? 'The whole journey' : 'The guest journey';
-    $$('.segs button').forEach(b => { b.classList.toggle('on', b.dataset.flow === flow); b.classList.toggle('seen', seen.has(b.dataset.flow)); });
-    $('#redo').hidden = !f;
-  }
+  ACTIONS.back = () => depth ? history.back() : S.connected ? goHome() : null;
+  phone.on(ACTIONS);
 
-  /* the drawer */
-  const drawerItem = (key, n, title, line) => `<button data-flow="${key}" class="${key === flow ? 'on' : ''}"><b>${n}</b><span><strong>${title}</strong>${line}</span>${seen.has(key) ? '<i>✓</i>' : ''}</button>`;
-  function openDrawer() {
-    $('#drawer aside').innerHTML = `<header><b>Maya’s afternoon</b><button data-close aria-label="Close menu">×</button></header>
-      ${drawerItem('home', '⌂', 'Home', 'Meet Maya')}${ORDER.map(k => drawerItem(k, FLOWS[k].n, FLOWS[k].title, FLOWS[k].line)).join('')}
-      <button data-flow="home" data-reset class="plain">Start over</button>
-      <p>Illustrative demo. FLIK Hospitality with Compass Digital.</p>`;
-    $('#drawer').classList.add('open');
-  }
-  function closeDrawer() { $('#drawer').classList.remove('open'); }
-
-  /* taps outside the phone screens */
-  $('#menu').onclick = openDrawer;
-  $('#redo').onclick = () => open(flow, false);
-  $('#next').onclick = e => open(e.target.dataset.flow, true);
-  $('.segs').onclick = e => { const b = e.target.closest('[data-flow]'); if (b && b.dataset.flow !== flow) open(b.dataset.flow, true); };
-  $('#drawer').onclick = e => {
-    if (e.target.closest('[data-close]')) return closeDrawer();
-    const b = e.target.closest('[data-flow]'); if (!b) return;
-    if ('reset' in b.dataset) seen.clear();
-    open(b.dataset.flow, true);
-  };
-  addEventListener('popstate', () => open(location.hash.slice(1), false));
-  addEventListener('keydown', e => {                      // laptops: arrow keys move between flows
-    if (e.key === 'Escape') return closeDrawer();
-    const i = ORDER.indexOf(flow), next = e.key === 'ArrowRight' ? ORDER[i + 1] || (i < 0 ? ORDER[0] : 'end') : e.key === 'ArrowLeft' ? ORDER[i - 1] || 'home' : null;
-    if (next && next !== flow) open(next, true);
+  const start = () => { depth = 0; hash = location.hash; jump(hash.slice(1)); };
+  addEventListener('popstate', () => {
+    if (skip) return void skip--;
+    if (location.hash !== hash) return start();             // the address was changed by hand or by a link
+    if (depth) { depth--; phone.back(); } else if (S.connected && !at('home')) goHome();
   });
-
-  history.replaceState(null, '', location.hash || '#home');
-  open(location.hash.slice(1), false);
+  addEventListener('keydown', e => { if (e.key === 'Escape') phone.closeSheet(); });
+  start();
 }
 
 startJourney();
