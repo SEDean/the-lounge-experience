@@ -1,0 +1,9 @@
+# This repository publishes four files and nothing else.
+# Everything in this folder is ignored unless it is listed below, so the source,
+# working files and anything dropped here by mistake can never be committed.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/404.html
+!/robots.txt

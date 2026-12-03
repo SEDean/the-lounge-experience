@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-nA9ipkJ1jS7bxO1m6+pcsmjWtqwlCNhr5rbJEeaW6To='; script-src 'sha256-GMu5A5xV/9TmstoGgnx7BGfr9xDQPaFDahp9+ALUoJE='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0f1a40">
+<title>Page not found</title>
+<style>
+/* 404 page · an airport departures board that flips to send the visitor back to the lounge */
+:root{--navy:#0f1a40;--gold:#e2b238;--ivory:#f4ece4;--cell:min(6.2vw,40px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;overflow:hidden;background:var(--navy);color:#fff;font:400 18px/1.4 Calibri,"Segoe UI",Arial,sans-serif;text-align:center}
+.sky{position:fixed;left:0;right:0;top:12vh;height:40px;pointer-events:none}
+.plane{position:absolute;left:-60px;font-size:30px;color:var(--gold);animation:fly 9s linear infinite}
+.plane::after{content:"";position:absolute;right:100%;top:50%;width:22vw;height:2px;background:linear-gradient(90deg,transparent,#e2b23880)}
+@keyframes fly{to{transform:translateX(calc(100vw + 120px))}}
+.board{display:grid;gap:calc(var(--cell)*.16);padding:calc(var(--cell)*.4);border-radius:12px;background:#080f2b;box-shadow:0 20px 60px #0008,inset 0 0 0 1px #ffffff14}
+.row{display:grid;grid-auto-flow:column;gap:calc(var(--cell)*.1)}
+.row span{position:relative;width:var(--cell);height:calc(var(--cell)*1.4);display:grid;place-items:center;border-radius:4px;background:linear-gradient(#1b2752 49%,#0c1436 50%,#16214a 51%);color:var(--ivory);font:700 calc(var(--cell)*.86)/1 "Courier New",ui-monospace,monospace}
+.row:first-child span{color:var(--gold)}
+.row span.flip{animation:flip .09s linear}
+@keyframes flip{50%{transform:scaleY(.2)}}
+p{margin:0;max-width:26em;color:#c9cfe0}
+a{display:inline-block;padding:14px 26px;border-radius:99px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;transition:transform .15s}
+a:hover,a:focus-visible{transform:scale(1.05);outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.plane,.row span.flip{animation:none}.plane{left:50%}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="plane">✈</span></div>
+<div class="board" role="img" aria-label="Page not found"></div>
+<p>That page isn’t on today’s board. The lounge is this way.</p>
+<a href="./">Back to the lounge</a>
+<script>
+/* The board shows "page not found", then flips to point back to the lounge, and keeps alternating.
+   Each tile spins through random glyphs before settling, left to right, like a split-flap display.
+   With reduced motion the first message is shown once, with no spinning. */
+const COLS = 14, GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const MESSAGES = [['FLIGHT 404', 'PAGE NOT FOUND', 'GATE CHANGED'], ['NOW BOARDING', 'THE LOUNGE', 'TAP TO RETURN']];
+const board = document.querySelector('.board');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+board.innerHTML = MESSAGES[0].map(() => `<div class="row">${'<span> </span>'.repeat(COLS)}</div>`).join('');
+const tiles = [...board.querySelectorAll('span')];
+const centred = line => line.padStart(Math.floor((COLS + line.length) / 2)).padEnd(COLS);
+
+function flipTo(lines) {
+  const target = lines.map(centred).join('');
+  tiles.forEach((tile, i) => {
+    if (calm || tile.textContent === target[i]) { tile.textContent = target[i]; return; }
+    let spins = 5 + (i % COLS);                                   // later columns settle later
+    const timer = setInterval(() => {
+      tile.textContent = --spins > 0 ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : target[i];
+      tile.classList.remove('flip'); void tile.offsetWidth; tile.classList.add('flip');
+      if (spins <= 0) clearInterval(timer);
+    }, 55);
+  });
+}
+
+let shown = 0;
+flipTo(MESSAGES[0]);
+if (!calm) setInterval(() => flipTo(MESSAGES[shown = 1 - shown]), 4200);
+</script>
+</body>
+</html>
