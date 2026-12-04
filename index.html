@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RY8YizF+v54OKs8231VmgsVxMkihtkNLf8b4dwGlzQg='; script-src 'sha256-MONUc2AIYhdiRoJvTZHVbwGJ2RZOKavkoeS2GYjX9fI='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RY8YizF+v54OKs8231VmgsVxMkihtkNLf8b4dwGlzQg='; script-src 'sha256-fWACRQrJCKXCcd5XmCBq3ThGV/kk3LsMA3S6dniMk2Q='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -396,7 +396,15 @@ function createPhone(mount) {
     watcher.observe(el);
   };
 
-  pill.addEventListener('click', () => cued && cued.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  /* Scroll only the page's own scroller. scrollIntoView() would also shift the phone itself, which clips content
+     (the closed sheet sits below its edge) and cannot be scrolled back by hand. */
+  pill.addEventListener('click', () => {
+    const scroller = cued && cued.closest('.scroll'); if (!scroller) return;
+    const top = cued.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - (scroller.clientHeight - cued.offsetHeight) / 2;
+    scroller.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  /* The phone and its page stack never scroll; if a browser moves them (for example to reveal a focused field), put them back. */
+  [mount, pages].forEach(box => box.addEventListener('scroll', () => { box.scrollTop = box.scrollLeft = 0; }));
 
   phone.reset = () => {
     epoch++; intervals.forEach(clearInterval); intervals = [];
