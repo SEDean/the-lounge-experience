@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qtVeuxRkhnsFvvdGN6Kb73AP473O1MC1rhNntbJqdlo='; script-src 'sha256-qnE9qYyGTWnxwJER1JWyKj5k1V0rS492Oo75FtHSD7w='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RY8YizF+v54OKs8231VmgsVxMkihtkNLf8b4dwGlzQg='; script-src 'sha256-MONUc2AIYhdiRoJvTZHVbwGJ2RZOKavkoeS2GYjX9fI='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -81,6 +81,8 @@ small{display:block;font-size:13.5px;color:var(--mute)}
 
 /* tap cue: a pulsing ring on the next thing to tap; rows pulse their background because a ring would be clipped */
 .cue{animation:cue 1.5s infinite}
+.pill{position:absolute;left:50%;bottom:calc(var(--bottom) + 18px);z-index:25;max-width:80%;padding:11px 20px;border-radius:99px;background:var(--gold);color:var(--navy);font-weight:700;white-space:nowrap;box-shadow:0 8px 24px #0f1a4059;transform:translateX(-50%);animation:nudge 1.5s infinite}
+@keyframes nudge{50%{transform:translate(-50%,-5px)}}
 .item.cue,.visit .cue,.orderbar.cue{animation:cue-row 1.6s infinite}
 @keyframes cue{0%{box-shadow:0 0 0 0 #e2b238e0}70%{box-shadow:0 0 0 14px #e2b23800}100%{box-shadow:0 0 0 0 #e2b23800}}
 @keyframes cue-row{50%{background-color:#fdf1cf;color:var(--ink)}}
@@ -126,15 +128,14 @@ small{display:block;font-size:13.5px;color:var(--mute)}
 .note.warn{border-color:#f0d9a8;color:var(--ink);font-size:17px}
 .note.warn small{font-weight:700;letter-spacing:.06em;color:var(--warn)}
 .note .between{margin:2px 0}
+.note+.ok{margin:10px 0 0}
 .tick{display:grid;place-items:center;width:76px;height:76px;margin:6px auto 10px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:40px;animation:pop .45s}
 .tick.warn{padding:0;background:var(--warn-bg);color:var(--warn)}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 .chips{display:flex;gap:7px;justify-content:center;margin:14px 0}
 .chip,.tag{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--grey);color:#33363b;font-size:13.5px;font-weight:700}
-.chip.ok,.chip.blue,.tag.avoid{margin:0}
 .chip.ok{background:var(--ok-bg);color:var(--ok)}
 .chip.blue{background:#e4ecfb;color:#1e4b9c}
-.tag.avoid{background:var(--warn-bg);color:var(--warn)}
 
 .field{display:block;margin:20px 0 6px;padding-bottom:6px;border-bottom:1.5px solid #9a9a9a;font-size:19px;text-align:left}
 .field input{display:block;width:100%;border:0;outline:0;padding:2px 0;background:none;font-size:19px}
@@ -194,6 +195,11 @@ textarea:focus{border-color:var(--blue)}
 .tiles button{padding:16px 8px;border:1px solid #e3e1db;border-radius:14px;box-shadow:0 1px 2px #0001;font-size:16px;font-weight:700;text-align:center;transition:transform .12s}
 .tiles button:active{transform:scale(.97)}
 .tiles .ico{display:block;width:30px;height:30px;margin:0 auto 6px;stroke:var(--blue);stroke-width:1.6}
+.tiles .ready{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);animation:cue-ok 1.5s infinite}   /* green: waiting for her answer (gold is a suggestion) */
+.tiles .ready{padding-top:8px;padding-bottom:5px}                       /* the second line fits without the tile growing */
+.tiles .ready .ico{margin-bottom:2px;stroke:var(--ok)}
+.tiles .ready small{font-weight:400;color:var(--ok)}
+@keyframes cue-ok{0%{box-shadow:0 0 0 0 #1f6046cc}70%{box-shadow:0 0 0 14px #1f604600}100%{box-shadow:0 0 0 0 #1f604600}}
 .visit{margin:14px 22px calc(var(--bottom) + 30px);border:1px solid #e3e1db;border-radius:12px;overflow:hidden}
 .scroll .visit h3{padding:9px 14px;background:#f6f3ee;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .visit button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border-top:1px solid #eee;font-size:16px}
@@ -220,11 +226,11 @@ textarea:focus{border-color:var(--blue)}
 .host,.item{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 16px;border-bottom:1px solid #efefef}
 .host b{display:block;color:var(--link)}
 .host .ico{width:28px;height:28px;color:var(--link)}
-.item>span{flex:1;font-size:14px;color:#444}
+.item>span{flex:1;min-height:44px}
 .item b{display:block;font-size:17px;line-height:1.2;color:var(--link)}
 .item em{margin-right:6px;color:var(--orange)}
 .item small{margin:2px 0 3px;font-size:14px;line-height:1.25}
-.item img,.noimg{flex:none;width:64px;height:64px;border-radius:9px;object-fit:cover;background:var(--grey)}
+.item img{flex:none;width:64px;height:64px;border-radius:9px;object-fit:cover;background:var(--grey)}
 .item.avoid small{color:var(--warn)}
 .item.sold b{text-decoration:line-through;color:#9a9da3}
 .item.sold img{filter:grayscale(1);opacity:.5}
@@ -245,8 +251,7 @@ textarea:focus{border-color:var(--blue)}
 .option.on i{background:var(--blue);box-shadow:none}
 .option:disabled{opacity:.4}
 .foot{flex:none;padding:10px 22px calc(var(--bottom) + 20px);border-top:1px solid var(--rule)}
-.foot p{font-size:15px;text-align:right}
-.foot .cta{margin-top:6px}
+.foot .cta{margin-top:0}
 
 .head{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 18px}
 .head b{font-size:24px}
@@ -320,7 +325,8 @@ const nextFrame = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
  *   sheet(html) / closeSheet()
  *   notify(from, text, act)  banner at the top; tapping it runs the action `act`
  *   flash(text)              short message at the bottom
- *   cue(selector)            pulse the next thing to tap
+ *   cue(selector)            pulse the next thing to tap. If it is scrolled out of view, a pill at the bottom
+ *                            names it (its data-label) and scrolls to it when tapped
  *   on(actions)              handle taps on [data-do="name"] with actions[name](element, event)
  *   after(ms, fn) / every(ms, fn)   timers that stop on reset(); every() returns a stop function
  *   reset()                  clear everything
@@ -329,10 +335,10 @@ const nextFrame = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
 function createPhone(mount) {
   mount.innerHTML = `<div class="pages"></div><div class="banner" aria-live="polite"></div>
     <div class="sheet-wrap"><div class="scrim" data-do="close"></div><div class="sheet" role="dialog"></div></div>
-    <div class="flash" role="status"></div>`;
-  const pages = $('.pages', mount), banner = $('.banner', mount), sheetWrap = $('.sheet-wrap', mount), flash = $('.flash', mount);
+    <div class="flash" role="status"></div><button class="pill" hidden></button>`;
+  const pages = $('.pages', mount), banner = $('.banner', mount), sheetWrap = $('.sheet-wrap', mount), flash = $('.flash', mount), pill = $('.pill', mount);
   const phone = { stack: [], onNav: null, onChange: null };
-  let actions = {}, intervals = [], epoch = 0, bannerTimer, flashTimer;
+  let actions = {}, intervals = [], epoch = 0, bannerTimer, flashTimer, cued = null, watcher = new IntersectionObserver(() => {});
 
   phone.on = map => { actions = map; };
   mount.addEventListener('click', e => {
@@ -378,8 +384,19 @@ function createPhone(mount) {
   };
   phone.cue = selector => {
     $$('.cue', mount).forEach(el => el.classList.remove('cue'));
-    const el = selector && ($(selector, sheetWrap) || $(selector, phone.top().el)); if (el) el.classList.add('cue');
+    const el = selector && ($(selector, sheetWrap) || $(selector, phone.top().el));
+    watcher.disconnect(); pill.hidden = true; cued = el;
+    if (!el) return;
+    el.classList.add('cue');
+    const scroller = el.closest('.scroll'); if (!scroller) return;
+    watcher = new IntersectionObserver(([entry]) => {          // out of view: say what is waiting and which way
+      const below = entry.boundingClientRect.top > entry.rootBounds.top;
+      pill.hidden = entry.isIntersecting; pill.textContent = `${el.dataset.label || 'Next step'} ${below ? '↓' : '↑'}`;
+    }, { root: scroller, threshold: .6 });
+    watcher.observe(el);
   };
+
+  pill.addEventListener('click', () => cued && cued.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 
   phone.reset = () => {
     epoch++; intervals.forEach(clearInterval); intervals = [];
@@ -450,8 +467,9 @@ const fresh = () => ({
   line: null,                         // { pos, wait, turn } while she is in the virtual line
   cart: [], orders: [], orderNo: 213, soldOut: null,
   pick: { qty: 1, sel: [], edit: null },                      // the item page being filled in
-  bookings: {},                       // shower: { status, stage, pos }   tasting: { time, party, note, consent }
-  tasting: { time: '3:30 PM', party: 2, consent: true },      // the reservation form
+  bookings: {},                       // shower: { status, stage, pos }   tasting: { time, party, note, calendar }
+  tasting: { time: '3:30 PM', party: 2 },                     // the reservation form
+  consent: true,                      // save preferences for all four lounges
   secs: 600,                          // time left to reach the shower once it is ready
   thread: [], unread: 0, feedback: { stars: 0, tags: new Set() }, rated: false
 });
@@ -484,13 +502,18 @@ const cartBtn = () => `<button class="round cart" data-do="cart" aria-label="You
 const nav = (cart = false) => `<div class="nav">${backBtn()}${cart ? cartBtn() : ''}</div>`;
 const brand = () => `<div class="brand">${S.lounge.code} Lounge</div>`;
 const ok = text => `<div class="ok">✓ ${text}</div>`;
+const consentToggle = () => `<button class="toggle" data-do="consent" aria-pressed="${S.consent}"><span><b>Save preferences for all four lounges</b><small>Only with your consent. Change it any time.</small></span><i></i></button>`;
 const tick = () => `<div class="tick">✓</div>`;
 const stepper = (key, value) => `<span class="stepper" data-k="${key}"><button data-do="step" data-d="-1" aria-label="Fewer">−</button><b>${value}</b><button data-do="step" data-d="1" aria-label="More">+</button></span>`;
 const track = (steps, at) => `<div class="track">${steps.map((s, i) => `<div class="${i < at || at === steps.length - 1 ? 'done' : i === at ? 'now' : ''}"><i>${i < at || at === steps.length - 1 ? '✓' : i + 1}</i>${s}</div>`).join('')}</div>`;
 
+/** A ready shower waits for her answer: the home tile turns green and counts down, unlike the gold "book a shower" suggestion. */
+const showerReady = () => !!S.bookings.shower && S.bookings.shower.stage === 'ready';
+const showerTile = () => showerReady() ? `Shower ready<small>${clock(S.secs)} to arrive</small>` : 'Book a shower';
+
 /** The "Your visit" card: everything in flight, plus messages and feedback. */
 function visitCard() {
-  const row = (k, title, sub, chip) => `<button data-do="visit" data-k="${k}"><span>${esc(title)}<small>${esc(sub)}</small></span>${chip}</button>`;
+  const row = (k, title, sub, chip) => `<button data-do="visit" data-k="${k}" data-label="${esc(title)}"><span>${esc(title)}<small>${esc(sub)}</small></span>${chip}</button>`;
   const active = '<i class="chip ok">Active</i>', more = '<i class="more">›</i>';
   const o = S.orders[0], sh = S.bookings.shower, ta = S.bookings.tasting, last = S.thread[S.thread.length - 1];
   return `<div class="visit"><h3>Your visit</h3>
@@ -498,18 +521,17 @@ function visitCard() {
     ${sh ? row('shower', 'Shower', sh.status, active) : ''}
     ${ta ? row('tasting', `Chef’s tasting · ${ta.time}`, `Party of ${ta.party} · ${ta.note || 'no notes'}`, active) : ''}
     ${row('messages', 'Messages', last ? last.text.slice(0, 44) + '…' : 'No messages yet', S.unread ? `<b class="badge">${S.unread}</b>` : more)}
+    ${row('prefs', 'Preferences', S.consent ? 'Saved for all four lounges' : 'Kept for this visit only', more)}
     ${row('rate', 'Rate your visit', S.rated ? 'Thank you for your feedback' : 'Takes about 20 seconds', more)}</div>`;
 }
 
 function menuRows(query) {
-  const photos = menu().some(m => m.img);                     // a menu without photos shows no empty thumbnails
   const hit = m => !query || `${m.name} ${m.note}`.toLowerCase().includes(query);
   const row = m => {
     const sold = m.id === S.soldOut, qty = S.cart.filter(c => c.id === m.id).reduce((n, c) => n + c.qty, 0);
-    const price = sold ? '<i class="tag">Sold out</i>' : m.avoid ? '<i class="tag avoid">Avoid</i>' : '$0.00';
     return `<button class="item ${m.avoid ? 'avoid' : ''} ${sold ? 'sold' : ''}" data-do="item" data-id="${m.id}">
-      <span><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><small>${sold ? 'Sold out just now' : m.avoid ? 'Contains tree nut · not for your party' : m.note}</small>${price}</span>
-      ${m.img ? `<img src="${IMG[m.img]}" alt="">` : photos ? '<i class="noimg"></i>' : ''}</button>`;
+      <span><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><small>${sold ? 'Sold out just now' : m.avoid ? 'Contains tree nut · not for your party' : m.note}</small>${sold ? '<i class="tag">Sold out</i>' : ''}</span>
+      ${m.img ? `<img src="${IMG[m.img]}" alt="">` : ''}</button>`;
   };
   const host = `<button class="host" id="sec-host" data-do="host"><span><b>Notify a host</b><small>We’ll come to ${esc(seatLow())}</small></span>${icon('bell')}</button>`;
   const sections = S.lounge.sections.map(([key, title]) => {
@@ -518,7 +540,7 @@ function menuRows(query) {
   }).join('');
   return (query ? '' : host) + (sections || '<p class="empty">Nothing matches that search.</p>') + '<p class="fine">Complimentary with your lounge access. Sample menu.</p>';
 }
-const menuBar = () => cartCount() ? `<button class="orderbar" data-do="cart"><span>${icon('basket')} Review &amp; place order (${cartCount()})</span><span>Included</span></button>` : '';
+const menuBar = () => cartCount() ? `<button class="orderbar" data-do="cart"><span>${icon('basket')} Review &amp; place order (${cartCount()})</span></button>` : '';
 
 const optionGroups = m => m.opts.map((g, gi) => {
   const sel = S.pick.sel[gi], full = sel.length >= g.max;
@@ -530,7 +552,7 @@ const optionGroups = m => m.opts.map((g, gi) => {
 
 function cartRows() {
   if (!S.cart.length) return `<p class="empty">Your order is empty.<br><button class="link" data-do="back">Browse the menu</button></p>`;
-  return `<h4 class="label">${S.orders.length ? 'Next round' : 'First round'}</h4>${S.cart.map((c, i) => `<div class="line"><div><b>${c.qty}&nbsp; ${item(c.id).name}</b><span>$0.00</span></div>
+  return `<h4 class="label">${S.orders.length ? 'Next round' : 'First round'}</h4>${S.cart.map((c, i) => `<div class="line"><div><b>${c.qty}&nbsp; ${item(c.id).name}</b></div>
       ${c.mods.map(x => `<p>${x}</p>`).join('')}<nav><button class="link" data-do="edit" data-i="${i}">Edit</button><button class="link" data-do="remove" data-i="${i}">Remove</button></nav></div>`).join('')}
     <button class="link add" data-do="back">＋ Add new item</button>
     <div class="note"><b>Complimentary with your lounge access</b><br>Payment method: not required</div>
@@ -560,7 +582,7 @@ const SCREENS = {
       <p class="error" id="error"></p>
       <div class="between">Party size ${stepper('party', S.party)}</div>
       <label class="check"><input type="checkbox" checked> Text me updates. Message and data rates may apply. Reply STOP to opt out.</label>
-      <button class="cta" data-do="join">Join the virtual line</button><p class="fine">No app. No card.</p></div>` }),
+      <button class="cta" data-do="join">Join the virtual line</button></div>` }),
 
   line: () => ({ html: `<div class="nav"><button class="round" data-do="leave" aria-label="Leave the line">${icon('back')}</button></div>${brand()}<div class="scroll pad center" id="live"></div>`,
     mount: el => SCREENS.line.update(el) }),
@@ -583,9 +605,10 @@ const SCREENS = {
   /* --- the lounge home page: the hub of the visit --- */
   home: () => ({ html: `${brand()}<div class="scroll"><p class="sub">${S.lounge.city} · ${S.lounge.code} · open until 11 PM</p>
       <h1 class="hello">${S.lounge.hello}, ${esc(S.first)}</h1>${ok('Free Wi-Fi connected')}
-      <div class="tiles">${[['order', 'fork', 'Order a meal'], ['menu', 'menu', 'Today’s menu'], ['shower', 'tub', 'Book a shower'], ['tasting', 'chef', 'Chef’s tasting 3:30'],
-        ['family', 'family', 'Family spaces'], ['local', 'note', S.lounge.local[0]]].map(([k, i, t]) => `<button data-do="tile" data-k="${k}">${icon(i)}${t}</button>`).join('')}</div>
-      <div id="live">${visitCard()}</div></div>` }),
+      <div class="tiles">${[['order', 'fork', 'Order a meal'], ['menu', 'menu', 'Today’s menu'], ['shower', 'tub', showerTile()], ['tasting', 'chef', 'Chef’s tasting 3:30'],
+        ['family', 'family', 'Family spaces'], ['local', 'note', S.lounge.local[0]]].map(([k, i, t]) => `<button data-do="tile" data-k="${k}">${icon(i)}<span>${t}</span></button>`).join('')}</div>
+      <div id="live"></div></div>`,
+    mount: el => SCREENS.home.update(el) }),
 
   /* --- order to the seat --- */
   seat: () => ({ html: `${nav()}<div class="scroll pad center"><span class="logo">${S.lounge.code}</span><p class="mute">${S.lounge.code} Lounge</p>
@@ -593,7 +616,7 @@ const SCREENS = {
       <label class="field"><small>First name</small><input id="first" value="${esc(S.first)}"></label>
       <div class="between left"><span>Sitting at ${esc(seatLow())}<small>${esc(S.seat[1])}</small></span><button class="link" data-do="seats">This isn’t my seat</button></div>
       <div class="warn left">Saved for your party: ${ALLERGY.toLowerCase()}</div>
-      <button class="cta" data-do="start">Start ordering</button><p class="fine">No app. No card.</p></div>` }),
+      <button class="cta" data-do="start">Start ordering</button></div>` }),
 
   menu: () => ({ html: `<div class="picker">${backBtn()}<div><small>Choose a menu</small><b>FAMILY MENU</b></div><button class="round plain" data-do="search" aria-label="Search">${icon('search')}</button></div>
       <input class="search" placeholder="Search the menu" aria-label="Search the menu" hidden>
@@ -615,21 +638,21 @@ const SCREENS = {
       <div class="allergens">${m.allergens.map(a => `<i>${a}</i>`).join('')}</div><p class="fine">Allergens are set per item. Tell a host about any dietary needs.</p>
       ${m.avoid ? `<div class="alert left"><b>Not for your party.</b> This item contains tree nut, and your saved allergy is tree nut (child). We’ve left it off your order.</div>`
         : `<div class="qty">${stepper('qty', S.pick.qty)}</div><div class="left"><h3>Make it to your taste</h3><p class="mute">Choose what to include</p><div id="groups">${optionGroups(m)}</div></div>`}</div>
-      <div class="foot"><p>Item total: <b>$0.00</b></p><button class="cta" data-do="add" data-id="${m.id}" ${m.avoid ? 'disabled' : ''}>${m.avoid ? 'Not available for your party' : S.pick.edit !== null ? 'Update order' : 'Add to order'}</button></div>` };
+      <div class="foot"><button class="cta" data-do="add" data-id="${m.id}" ${m.avoid ? 'disabled' : ''}>${m.avoid ? 'Not available for your party' : S.pick.edit !== null ? 'Update order' : 'Add to order'}</button></div>` };
   },
 
   cart: () => ({ html: `<header class="head"><div><b>Your order</b><small>${esc(S.seat.join(' · '))}</small></div><button data-do="back" aria-label="Close">×</button></header>
       <div class="scroll" id="rows">${cartRows()}</div><div class="foot"><button class="cta" data-do="place" ${S.cart.length ? '' : 'disabled'}>Place order</button></div>` }),
 
   placed: () => ({ html: `${nav()}<div class="scroll pad center">${tick()}<h1 class="title">Order placed</h1><div id="live"></div>
-      <div class="note left">${S.orders[0].lines.map(l => `<div class="between"><span>${l.qty} × ${l.name}</span><span>$0.00</span></div>`).join('')}</div>
+      <div class="note left">${S.orders[0].lines.map(l => `<div class="between"><span>${l.qty} × ${l.name}</span></div>`).join('')}</div>
       <button class="cta" data-do="home">Back to the lounge</button><button class="cta outline" data-do="more">Order more</button><button class="cta outline" data-do="host">Call a host</button></div>`,
     mount: el => SCREENS.placed.update(el) }),
 
   /* --- reserve: showers and the chef's tasting --- */
   shower: () => ({ html: `${nav()}${brand()}<div class="scroll"><div class="between pad-x signed"><span>Signed in as <b>${esc(S.first)}</b></span></div>
       <h3>Showers</h3><div class="box"><b>All four showers are in use</b><p>Join the list and relax. We’ll text you when one is cleaned and ready.</p><button class="cta" data-do="waitlist">Join the waitlist</button></div>
-      <h3>Chef’s tasting · 3:30 PM</h3><div class="box">${S.bookings.tasting ? `<b>${S.bookings.tasting.party} seats reserved</b><p>The chef has your note.</p>`
+      <h3>Chef’s tasting · 3:30 PM</h3><div class="box">${S.bookings.tasting ? `<b>${S.bookings.tasting.party} seats reserved · ${S.bookings.tasting.time}</b><p>The chef has your note.</p><button class="cta outline" data-do="tasting">View or change booking</button>`
         : `<p>Local pairings · about 10 guests · complimentary</p><button class="cta outline" data-do="tasting">Reserve 2 seats</button>`}</div></div>` }),
 
   showerStatus: () => ({ html: `${nav()}${brand()}<div class="scroll pad center">${ok('You’re all set')}<b>Shower waitlist</b><div id="live"></div>
@@ -642,16 +665,16 @@ const SCREENS = {
       <button class="cta" data-do="coming">On my way</button><button class="cta outline" data-do="plus5">5 more minutes</button><button class="cta outline" data-do="home">Back to the lounge</button></div>` }),
 
   tasting: () => ({ html: `${nav()}${brand()}<div class="scroll"><h3>Chef’s tasting</h3><p class="mute pad-x">${S.lounge.taste} · 30 minutes · complimentary</p>
-      <h4 class="label">Choose a time</h4><div class="slots"><button class="on" data-do="slot" data-t="3:30 PM">3:30 PM<small>6 of 12 left</small></button><button data-do="slot" data-t="4:00 PM">4:00 PM<small>11 left</small></button></div>
+      <h4 class="label">Choose a time</h4><div class="slots">${[['3:30 PM', '6 of 12 left'], ['4:00 PM', '11 left']].map(([t, left]) => `<button class="${t === S.tasting.time ? 'on' : ''}" data-do="slot" data-t="${t}">${t}<small>${left}</small></button>`).join('')}</div>
       <div class="pad"><div class="between">Party size ${stepper('tasting', S.tasting.party)}</div>
-        <h4 class="label flush">Allergies or notes</h4><textarea id="notes" aria-label="Allergies or notes">${ALLERGY}</textarea>
-        <button class="toggle" data-do="consent" aria-pressed="true"><span><b>Save for all four lounges</b><small>Only with your consent. Change it any time.</small></span><i></i></button>
-        <button class="cta" data-do="reserve">Reserve</button></div></div>` }),
+        <h4 class="label flush">Allergies or notes</h4><textarea id="notes" aria-label="Allergies or notes">${esc(S.bookings.tasting ? S.bookings.tasting.note : ALLERGY)}</textarea>
+        ${consentToggle()}
+        <button class="cta" data-do="reserve">${S.bookings.tasting ? 'Update booking' : 'Reserve'}</button></div></div>` }),
 
-  booked: () => { const b = S.bookings.tasting; return { html: `${nav()}${brand()}<div class="scroll pad center">${tick()}<h1 class="title">See you at ${b.time}</h1><p class="lead">Chef’s tasting · party of ${b.party}</p>
-      <div class="note warn left"><small>THE CHEF HAS BEEN TOLD</small>${esc(b.note || 'No notes')}</div>
-      <div class="note left">Preferences ${b.consent ? 'saved for all four lounges' : 'kept for this visit only'}.</div>
-      <button class="cta" data-do="home">Back to the lounge</button></div>` }; },
+  booked: () => ({ html: `${nav()}${brand()}<div class="scroll pad center">${tick()}<div id="live"></div>
+      <button class="cta" data-do="home">Back to the lounge</button><button class="cta outline" data-do="rebook">Change booking</button>
+      <p class="fine"><button class="link" data-do="unbook">Cancel booking</button></p></div>`,
+    mount: el => SCREENS.booked.update(el) }),
 
   /* --- feedback --- */
   feedback: () => ({ html: `${nav()}<div class="scroll pad center"><h1 class="title">How was your visit?</h1><p class="lead">It takes about 20 seconds.</p>
@@ -697,7 +720,13 @@ SCREENS.line.update = el => {
     <div class="note left">Keep this page open, or just wait for the text.</div><button class="cta outline" data-do="leave">Leave the line</button>`;
 };
 SCREENS.thread.update = drawThread;
-SCREENS.home.update = el => { $('#live', el).innerHTML = visitCard(); };
+SCREENS.home.update = el => {
+  const tile = $('[data-do=tile][data-k=shower]', el), live = $('#live', el), html = visitCard(), cued = $('.cue', live);
+  tile.classList.toggle('ready', showerReady()); $('span', tile).innerHTML = showerTile();
+  if (live.dataset.html === html) return;                    // redraw the card only when it has changed, and keep its cue
+  live.dataset.html = html; live.innerHTML = html;
+  if (cued) phone.cue(`[data-do=visit][data-k=${cued.dataset.k}]`);
+};
 SCREENS.menu.update = el => {
   const rows = $('#rows', el), y = rows.scrollTop;
   rows.innerHTML = menuRows($('.search', el).value.trim().toLowerCase()); rows.scrollTop = y; $('#bar', el).innerHTML = menuBar();
@@ -710,6 +739,13 @@ SCREENS.placed.update = el => {
 SCREENS.showerStatus.update = el => {
   const b = S.bookings.shower; if (!b) return;
   $('#live', el).innerHTML = `<div class="big">#${b.pos}</div><p class="lead">About <b>${b.pos > 1 ? 20 : 8}</b> minutes · we’ll text you</p>`;
+};
+SCREENS.booked.update = el => {
+  const b = S.bookings.tasting; if (!b) return;
+  $('#live', el).innerHTML = `<h1 class="title">See you at ${b.time}</h1><p class="lead">Chef’s tasting · party of ${b.party}</p>
+    <div class="note warn left"><small>THE CHEF HAS BEEN TOLD</small>${esc(b.note || 'No notes')}</div>
+    <div class="note left">Preferences ${S.consent ? 'saved for all four lounges' : 'kept for this visit only'}.</div>
+    ${b.calendar ? ok('In your calendar') : '<button class="cta outline" data-do="calendar">Add to calendar</button>'}`;
 };
 SCREENS.showerReady.update = el => { $('#live', el).textContent = clock(S.secs); };
 
@@ -727,10 +763,10 @@ function refresh() { const top = phone.top(), update = top && SCREENS[top.name].
 const nextStep = () => S.lounge.code !== 'BNA' ? null : !S.orders.length ? 'order' : !S.bookings.shower ? 'shower' : !S.bookings.tasting ? 'tasting' : !S.rated ? 'rate' : null;
 const CUES = {
   cover: '[data-do=begin]', landing: '[data-do=join]', thread: '.bubbles p:last-of-type button', wifi: '[data-do=connect]',
-  home: () => { const k = nextStep(); return k === 'rate' ? '[data-do=visit][data-k=rate]' : k && `[data-do=tile][data-k=${k}]`; },
+  home: () => { const k = showerReady() ? null : nextStep(); return k === 'rate' ? '[data-do=visit][data-k=rate]' : k && `[data-do=tile][data-k=${k}]`; },
   seat: '[data-do=start]', menu: () => cartCount() ? '.orderbar' : '.item:not(.avoid)', cart: '[data-do=place]', placed: '[data-do=home]',
   shower: () => S.bookings.shower ? '[data-do=tasting]' : '[data-do=waitlist]', showerStatus: '[data-do=home]', showerReady: '[data-do=coming]',
-  tasting: '[data-do=reserve]', booked: '[data-do=home]', later: '[data-do=fly]', welcome: '[data-do=usual]'
+  tasting: () => S.bookings.tasting ? null : '[data-do=reserve]', booked: '[data-do=home]', later: '[data-do=fly]', welcome: '[data-do=usual]'
 };
 function setCue() {
   const name = phone.top().name, cue = CUES[name];
@@ -778,8 +814,9 @@ function startShower() {
   phone.after(14000, () => {
     if (S.bookings.shower !== b) return;
     b.stage = 'ready'; b.status = 'Ready now · Refresh desk'; S.secs = 600;
-    const stop = phone.every(1000, () => { if (S.bookings.shower !== b || b.stage !== 'ready' || !S.secs) return stop(); S.secs--; if (at('showerReady')) refresh(); });
+    const stop = phone.every(1000, () => { if (S.bookings.shower !== b || b.stage !== 'ready' || !S.secs) return stop(); S.secs--; if (at('showerReady') || at('home')) refresh(); });
     say(`Your shower is ready, ${S.first}. Shower 3 has been cleaned and checked. Please come to the Refresh desk within 10 minutes.`, null, 'shower');
+    if (at('home')) phone.cue();                             // the green tile now asks for her answer; drop the gold suggestion
     if (at('showerStatus')) go('showerReady', {}, 'replace');
   });
 }
@@ -800,6 +837,8 @@ const SHEETS = {
     <p class="fine">Little Explorers, a journey card for young travellers, is something we’d like to build with you.</p>`,
   local: () => `<h2>${S.lounge.local[0]}</h2><p>${S.lounge.local[1]}</p><button class="cta outline" data-do="close">Got it</button>`,
   seats: () => `<h2>Where are you sitting?</h2>${SEATS.map((s, i) => `<button class="li" data-do="seat" data-i="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}`,
+  prefs: () => `<h2>Your preferences</h2>${list([[ALLERGY, 'Shown to the chef'], ['Seat near the family room', 'When available'], ['Usual drink', 'Oat-milk latte']])}${consentToggle()}
+    <p class="fine">Shared across lounges only with your consent. Change or delete them anytime.</p>`,
   leave: () => `<h2>Leave the line?</h2><p>You’ll lose your place.</p><button class="cta" data-do="close">Stay in line</button><button class="cta outline" data-do="quit">Leave</button>`,
   waitlist: () => `<h2>Join the waitlist</h2><div class="field"><small>Name</small>${esc(S.name)}</div><div class="field"><small>Mobile number (for your text)</small>${esc(S.mobile)}</div>
     <div class="between">Party size ${stepper('party', S.party)}</div>
@@ -835,7 +874,7 @@ const ACTIONS = {
 
   /* the lounge home page */
   tile: el => { const k = el.dataset.k; k === 'order' ? go('seat') : k === 'menu' ? go('menu') : k === 'shower' ? ACTIONS.shower() : k === 'tasting' ? ACTIONS.tasting() : phone.sheet(SHEETS[k]()); },
-  visit: el => ({ order: ACTIONS.order, shower: ACTIONS.shower, tasting: ACTIONS.tasting, messages: ACTIONS.messages, rate: () => go('feedback') })[el.dataset.k](),
+  visit: el => ({ order: ACTIONS.order, shower: ACTIONS.shower, tasting: ACTIONS.tasting, messages: ACTIONS.messages, prefs: () => phone.sheet(SHEETS.prefs()), rate: () => go('feedback') })[el.dataset.k](),
   order: () => { phone.hideBanner(); if (!at('placed')) go('placed'); },
   shower: () => { phone.hideBanner(); const b = S.bookings.shower, name = !b ? 'shower' : b.stage === 'wait' ? 'showerStatus' : 'showerReady'; if (!at(name)) go(name); },
   tasting: () => { if (S.bookings.tasting) return go('booked'); S.tasting = fresh().tasting; go('tasting'); },
@@ -880,8 +919,18 @@ const ACTIONS = {
   coming: () => { const b = S.bookings.shower; b.stage = 'going'; b.status = 'On your way · Shower 3'; goHome(); phone.flash('See you at the Refresh desk.'); },
   plus5: () => { S.secs += 300; refresh(); phone.flash('Added 5 minutes'); },
   slot: el => { S.tasting.time = el.dataset.t; $$('.slots button', phone.top().el).forEach(b => b.classList.toggle('on', b === el)); },
-  consent: el => { S.tasting.consent = !S.tasting.consent; el.setAttribute('aria-pressed', S.tasting.consent); },
-  reserve: el => busy(el, 'Reserving', () => { S.bookings.tasting = { ...S.tasting, note: $('#notes', phone.top().el).value.trim() }; go('booked', {}, 'replace'); }),
+  consent: el => { S.consent = !S.consent; el.setAttribute('aria-pressed', S.consent); if (at('home')) refresh(); },
+  reserve: el => {
+    const old = S.bookings.tasting, note = $('#notes', phone.top().el).value.trim();
+    busy(el, old ? 'Updating' : 'Reserving', () => {
+      S.bookings.tasting = { ...S.tasting, note, calendar: old && old.calendar };
+      if (!old) return go('booked', {}, 'replace');
+      ACTIONS.back(); phone.flash(old.calendar ? 'Booking and calendar updated' : 'Booking updated');      // back to the booking page, which redraws
+    });
+  },
+  rebook: () => { const b = S.bookings.tasting; S.tasting = { time: b.time, party: b.party }; go('tasting'); },
+  unbook: () => { delete S.bookings.tasting; goHome(); phone.flash('Your tasting booking is cancelled.'); },
+  calendar: () => { S.bookings.tasting.calendar = true; refresh(); phone.flash('Added to your calendar'); },
 
   /* feedback */
   star: el => { S.feedback.stars = +el.dataset.n; $$('.stars button', phone.top().el).forEach((b, i) => b.classList.toggle('on', i < S.feedback.stars)); },
