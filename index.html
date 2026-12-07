@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IqKCyv5hLyAl4Gb/PYP4H/bLZtYKa/5x3ET3eALiWvg='; script-src 'sha256-PsCQwAupWbVrfWITckcJJ/KWW13nDWuPg1jWuRlyK/4='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-MZ31e9cEBpMUPPDO+vFibd0ESn32OQNCgruKkLFvOnY='; script-src 'sha256-LrHpvlM3vWDM25te36xKOeaNZSuI5d4qKKvkprNZpo8='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -123,6 +123,16 @@ small{display:block;font-size:13.5px;color:var(--mute)}
 .ok{margin-bottom:10px;background:var(--ok-bg);color:var(--ok);font-weight:700;text-align:left}
 .warn{background:var(--warn-bg);color:var(--warn)}
 .alert{margin-top:14px;background:#fde7e7;box-shadow:inset 0 0 0 1px #f0b7b7;color:#8a1f1f;line-height:1.4}
+.warn.saved{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;text-align:left}   /* the saved-allergies line, with its Edit link */
+.saved .link{flex:none;color:var(--warn);font-weight:700}
+#rows>.saved{margin:10px 16px 4px}
+#rows>textarea{width:calc(100% - 36px);margin:0 18px}
+#rows>.saved+.fine{margin-top:8px;padding-bottom:16px}
+.ok.clear{margin:14px 0 0;font-weight:400}
+.alert .link{color:inherit;font-weight:700}
+.sheet .pills{justify-content:flex-start;margin-bottom:6px}
+.sheet .label{padding-top:12px}
+.fine.left{margin-top:4px;text-align:left}
 .note{margin-top:14px;padding:11px 14px;border:1px solid #d9d9d9;border-radius:8px;font-size:15px;line-height:1.4;color:#555}
 .note b{color:var(--ink)}
 .note.warn{border-color:#f0d9a8;color:var(--ink);font-size:17px}
@@ -429,56 +439,57 @@ function createPhone(mount) {
         sec        a section key from above
         name       as printed on the menu
         note       one short line under the name (ingredients or allergen summary); optional
-        allergens  list shown as tags on the item page; optional
+        allergens  what the dish contains, from the list in ALLERGENS below; optional. The guest's saved allergies
+                   (Preferences) are checked against this: a dish that contains one is shown but blocked.
         opts       choices on the item page, each [title, how many may be picked, [choices]]; optional
-        avoid      true for the dish that contains the party's saved allergen (tree nut): it is shown but blocked.
-                   The story needs exactly one such dish on the first lounge's menu.
    Only lounges that the journey visits (see LOUNGES in journey.js) appear on screen; the others are kept
    here so every lounge's menu is in one place.
    `python3 build.py` lists dishes without a photo and photos without a dish.
    ===================================================================== */
 /* The source menu gives names only. The notes on the two lounges the journey visits are short illustrative
-   descriptions (the hot chicken one is the proposal's own wording). Options are not set, so none are shown. */
+   descriptions (the hot chicken one is the proposal's own wording), and the allergens are illustrative too:
+   reasonable for each dish as named and described, not taken from a recipe. Options are not set, so none are shown. */
+const ALLERGENS = ['Tree nut', 'Peanut', 'Dairy', 'Egg', 'Wheat', 'Soy', 'Fish', 'Shellfish', 'Sesame'];   // the choices in Preferences
 const MENUS = {
   AUS: {
     sections: [['table', 'The Table'], ['glass', 'The Glass']],
     items: [
-      { id: 'tacos',             sec: 'table', name: 'Austin breakfast tacos' },
-      { id: 'migas',             sec: 'table', name: 'Migas cups' },
-      { id: 'kolache',           sec: 'table', name: 'Kolache bites' },
-      { id: 'brisket-cornbread', sec: 'table', name: 'Brisket cornbread bites' },
-      { id: 'queso-tartlets',    sec: 'table', name: 'Green chile queso tartlets' },
-      { id: 'sheet-cake',        sec: 'table', name: 'Texas sheet cake' },
+      { id: 'tacos',             sec: 'table', name: 'Austin breakfast tacos', allergens: ['Wheat', 'Egg', 'Dairy'] },
+      { id: 'migas',             sec: 'table', name: 'Migas cups', allergens: ['Egg', 'Dairy'] },
+      { id: 'kolache',           sec: 'table', name: 'Kolache bites', allergens: ['Wheat', 'Dairy', 'Egg'] },
+      { id: 'brisket-cornbread', sec: 'table', name: 'Brisket cornbread bites', allergens: ['Wheat', 'Dairy', 'Egg'] },
+      { id: 'queso-tartlets',    sec: 'table', name: 'Green chile queso tartlets', allergens: ['Wheat', 'Dairy', 'Egg'] },
+      { id: 'sheet-cake',        sec: 'table', name: 'Texas sheet cake', allergens: ['Tree nut', 'Wheat', 'Dairy', 'Egg'] },
       { id: 'ranch-water',       sec: 'glass', name: 'Ranch Water' },
       { id: 'pear-spritz',       sec: 'glass', name: 'Prickly pear spritz', note: 'With a zero-proof twin' },
-      { id: 'texas-beer',        sec: 'glass', name: 'Texas beer' },
+      { id: 'texas-beer',        sec: 'glass', name: 'Texas beer', allergens: ['Wheat'] },
       { id: 'coffee-aus',        sec: 'glass', name: 'Austin-roasted coffee' }
     ]
   },
   BNA: {
     sections: [['table', 'The Table'], ['glass', 'The Glass']], usual: 'peach-spritz', sellsOut: true,
     items: [
-      { id: 'hc',             sec: 'table', name: 'Hot chicken biscuit bites', note: 'Mini biscuit, mild hot chicken, pickle' },
-      { id: 'grit-cakes',     sec: 'table', name: 'Country ham and red-eye grit cakes', note: 'Crisp grit cake, country ham, red-eye gravy' },
-      { id: 'deviled-eggs',   sec: 'table', name: 'Pimento cheese deviled eggs', note: 'Pimento cheese filling, a pinch of paprika' },
-      { id: 'pork-cornbread', sec: 'table', name: 'BBQ pork cornbread bites', note: 'Cornbread bite, pulled BBQ pork, slaw' },
-      { id: 'pud',            sec: 'table', name: 'Banana pudding', note: 'Vanilla custard, banana, toasted walnuts, wafer crumble', allergens: ['Tree nut'], avoid: true },
+      { id: 'hc',             sec: 'table', name: 'Hot chicken biscuit bites', note: 'Mini biscuit, mild hot chicken, pickle', allergens: ['Wheat', 'Dairy', 'Egg'] },
+      { id: 'grit-cakes',     sec: 'table', name: 'Country ham and red-eye grit cakes', note: 'Crisp grit cake, country ham, red-eye gravy', allergens: ['Dairy'] },
+      { id: 'deviled-eggs',   sec: 'table', name: 'Pimento cheese deviled eggs', note: 'Pimento cheese filling, a pinch of paprika', allergens: ['Egg', 'Dairy'] },
+      { id: 'pork-cornbread', sec: 'table', name: 'BBQ pork cornbread bites', note: 'Cornbread bite, pulled BBQ pork, slaw', allergens: ['Wheat', 'Dairy', 'Egg'] },
+      { id: 'pud',            sec: 'table', name: 'Banana pudding', note: 'Vanilla custard, banana, toasted walnuts, wafer crumble', allergens: ['Tree nut', 'Wheat', 'Dairy', 'Egg'] },
       { id: 'whiskey',        sec: 'glass', name: 'Tennessee whiskey', note: 'A Tennessee pour, neat or on the rocks' },
       { id: 'peach-highball', sec: 'glass', name: 'Peach-tea highball', note: 'Peach tea and a local spirit over ice, topped with soda' },
       { id: 'peach-spritz',   sec: 'glass', name: 'Zero-proof peach tea spritz', note: 'Peach tea, citrus and bubbles, no alcohol' },
-      { id: 'local-beer',     sec: 'glass', name: 'Local beer', note: 'A Nashville craft pour that changes each quarter' }
+      { id: 'local-beer',     sec: 'glass', name: 'Local beer', note: 'A Nashville craft pour that changes each quarter', allergens: ['Wheat'] }
     ]
   },
   BWI: {
     sections: [['table', 'The Table'], ['glass', 'The Glass']],
     items: [
-      { id: 'crab-benedict', sec: 'table', name: 'Crab Benedict bites' },
-      { id: 'scrapple',      sec: 'table', name: 'Scrapple and apple butter toast' },
-      { id: 'coddie',        sec: 'table', name: 'Coddie croquettes' },
-      { id: 'pit-beef',      sec: 'table', name: 'Pit beef sliders' },
-      { id: 'smith-cake',    sec: 'table', name: 'Smith Island-style cake' },
+      { id: 'crab-benedict', sec: 'table', name: 'Crab Benedict bites', allergens: ['Shellfish', 'Egg', 'Wheat', 'Dairy'] },
+      { id: 'scrapple',      sec: 'table', name: 'Scrapple and apple butter toast', allergens: ['Wheat'] },
+      { id: 'coddie',        sec: 'table', name: 'Coddie croquettes', allergens: ['Fish', 'Wheat', 'Egg'] },
+      { id: 'pit-beef',      sec: 'table', name: 'Pit beef sliders', allergens: ['Wheat'] },
+      { id: 'smith-cake',    sec: 'table', name: 'Smith Island-style cake', allergens: ['Wheat', 'Dairy', 'Egg'] },
       { id: 'orange-crush',  sec: 'glass', name: 'Orange crush-style cocktail' },
-      { id: 'bloody-mary',   sec: 'glass', name: 'Chesapeake Bloody Mary' },
+      { id: 'bloody-mary',   sec: 'glass', name: 'Chesapeake Bloody Mary', allergens: ['Fish'] },
       { id: 'citrus-crush',  sec: 'glass', name: 'Zero-proof citrus crush' },
       { id: 'rye',           sec: 'glass', name: 'Maryland rye' }
     ]
@@ -486,12 +497,12 @@ const MENUS = {
   HNL: {
     sections: [['table', 'The Table'], ['glass', 'The Glass']], usual: 'refresher',
     items: [
-      { id: 'loco-moco',        sec: 'table', name: 'Portuguese sausage loco moco bites', note: 'Rice, Portuguese sausage, egg, brown gravy' },
-      { id: 'musubi',           sec: 'table', name: 'Spam musubi', note: 'Seared Spam, rice, nori, teriyaki glaze' },
-      { id: 'haupia-french',    sec: 'table', name: 'Haupia French toast', note: 'French toast with coconut haupia cream' },
-      { id: 'poke',             sec: 'table', name: 'Ahi poke cucumber cups', note: 'Ahi poke in a crisp cucumber cup, sesame, scallion' },
-      { id: 'taro-sliders',     sec: 'table', name: 'Kalua pork taro sliders', note: 'Slow-roasted kalua pork on a taro roll' },
-      { id: 'malasada',         sec: 'table', name: 'Malasadas', note: 'Warm Portuguese-style doughnuts rolled in sugar' },
+      { id: 'loco-moco',        sec: 'table', name: 'Portuguese sausage loco moco bites', note: 'Rice, Portuguese sausage, egg, brown gravy', allergens: ['Egg', 'Soy', 'Wheat'] },
+      { id: 'musubi',           sec: 'table', name: 'Spam musubi', note: 'Seared Spam, rice, nori, teriyaki glaze', allergens: ['Soy', 'Wheat'] },
+      { id: 'haupia-french',    sec: 'table', name: 'Haupia French toast', note: 'French toast with coconut haupia cream', allergens: ['Wheat', 'Egg', 'Dairy'] },
+      { id: 'poke',             sec: 'table', name: 'Ahi poke cucumber cups', note: 'Ahi poke in a crisp cucumber cup, sesame, scallion', allergens: ['Fish', 'Soy', 'Sesame', 'Wheat'] },
+      { id: 'taro-sliders',     sec: 'table', name: 'Kalua pork taro sliders', note: 'Slow-roasted kalua pork on a taro roll', allergens: ['Wheat', 'Dairy'] },
+      { id: 'malasada',         sec: 'table', name: 'Malasadas', note: 'Warm Portuguese-style doughnuts rolled in sugar', allergens: ['Wheat', 'Egg', 'Dairy'] },
       { id: 'coffee-hnl',       sec: 'glass', name: 'Hawai‘i-grown coffee', note: 'Island-grown beans, brewed fresh, hot or iced' },
       { id: 'refresher',        sec: 'glass', name: 'Guava and passionfruit refresher', note: 'Guava and passionfruit over ice' },
       { id: 'pineapple-spritz', sec: 'glass', name: 'Pineapple-ginger spritz', note: 'Pineapple, ginger and bubbles' }
@@ -529,8 +540,6 @@ const LOUNGES = {
 };
 const SEATS = [['Seat 24', 'Family Zone'], ['Seat 12', 'Living room'], ['Seat 31', 'Dining'], ['Seat 8', 'Bar']];
 const ORDER_STEPS = ['Received', 'Preparing', 'On the way', 'Delivered'];
-const ALLERGEN = 'tree nut';                                   // the saved allergy; the dish marked `avoid` in menu.js contains it
-const ALLERGY = 'Tree-nut allergy (child)';
 const LINK = 'order.bnalounge.example';
 
 /* ---------- state ---------- */
@@ -542,6 +551,9 @@ const fresh = () => ({
   bookings: {},                       // shower: { status, stage, pos }   tasting: { time, party, note, calendar }
   tasting: { time: '3:30 PM', party: 2 },                     // the reservation form
   consent: true,                      // save preferences for all four lounges
+  allergies: { 'Tree nut': 'child' }, // saved on an earlier visit: allergen -> who it is for ('' when not said). Edited in Preferences.
+  seatPref: true, usual: {},          // seat near the family room; usual drink per lounge when she changes it (code -> dish id)
+  cartNote: '',                       // one-off note for the kitchen on the order being built
   secs: 600,                          // time left to reach the shower once it is ready
   thread: [], unread: 0, feedback: { stars: 0, tags: new Set() }, rated: false
 });
@@ -552,8 +564,24 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const card = () => MENUS[S.lounge.code];                       // the menu card of the lounge she is in: sections, items, usual
 const menu = () => card().items;
 const item = id => Object.values(MENUS).flatMap(m => m.items).find(m => m.id === id);
-const usual = () => item(card().usual);                       // the drink the lounge remembers, if its menu names one
-const isUsual = m => Object.values(MENUS).some(c => c.usual === m.id);
+const usual = () => item(S.usual[S.lounge.code] || card().usual);   // the drink this lounge remembers: her own choice, else the menu's
+const isUsual = m => usual() === m;
+
+/* ---------- allergies: saved once in Preferences, checked against every dish ---------- */
+const saved = () => Object.keys(S.allergies);
+const lower = a => a.toLowerCase();
+/** The saved allergies this dish contains; empty when she can order it. */
+const blocked = m => m.allergens.filter(a => a in S.allergies);
+/** "Tree-nut allergy (child)", "Allergies: tree nut (child), dairy" or "No allergies saved". */
+function allergySummary() {
+  const each = saved().map(a => lower(a) + (S.allergies[a] ? ` (${S.allergies[a]})` : ''));
+  if (!each.length) return 'No allergies saved';
+  if (each.length > 1) return `Allergies: ${each.join(', ')}`;
+  const a = saved()[0], who = S.allergies[a];
+  return `${a.replace(' ', '-')} allergy${who ? ` (${who})` : ''}`;
+}
+/** The one line every ordering and booking screen shows, with the way to change it. */
+const allergyLine = () => `<div class="warn saved"><span>${saved().length > 1 ? `Saved ${lower(allergySummary())}` : saved().length ? `Saved for your party: ${lower(allergySummary())}` : 'No allergies saved for your party'}</span><button class="link" data-do="prefs">Edit</button></div>`;
 const seatLow = () => S.seat[0].toLowerCase();
 const cartCount = () => S.cart.reduce((n, c) => n + c.qty, 0);
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -594,9 +622,9 @@ function visitCard() {
   return `<div class="visit"><h3>Your visit</h3>
     ${o ? row('order', `Order #${o.no}`, ORDER_STEPS[o.at], o.at < 3 ? active : '<i class="chip">Done</i>') : ''}
     ${sh ? row('shower', 'Shower', sh.status, active) : ''}
-    ${ta ? row('tasting', `Chef’s tasting · ${ta.time}`, `Party of ${ta.party} · ${ta.note || 'no notes'}`, active) : ''}
+    ${ta ? row('tasting', `Chef’s tasting · ${ta.time}`, `Party of ${ta.party}${ta.note ? ' · ' + ta.note : ''}`, active) : ''}
     ${row('messages', 'Messages', last ? last.text.slice(0, 44) + '…' : 'No messages yet', S.unread ? `<b class="badge">${S.unread}</b>` : more)}
-    ${row('prefs', 'Preferences', S.consent ? 'Saved for all four lounges' : 'Kept for this visit only', more)}
+    ${row('prefs', 'Preferences', `${allergySummary()} · ${S.consent ? 'saved for all four lounges' : 'this visit only'}`, more)}
     ${row('rate', 'Rate your visit', S.rated ? 'Thank you for your feedback' : 'Takes about 20 seconds', more)}</div>`;
 }
 
@@ -604,8 +632,9 @@ function menuRows(query) {
   const hit = m => !query || `${m.name} ${m.note}`.toLowerCase().includes(query);
   const row = m => {
     const sold = m.id === S.soldOut, qty = S.cart.filter(c => c.id === m.id).reduce((n, c) => n + c.qty, 0);
-    return `<button class="item ${m.avoid ? 'avoid' : ''} ${sold ? 'sold' : ''}" data-do="item" data-id="${m.id}">
-      <span><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><small>${sold ? 'Sold out just now' : m.avoid ? `Contains ${ALLERGEN} · not for your party` : (isUsual(m) ? 'Your usual · ' : '') + m.note}</small>${sold ? '<i class="tag">Sold out</i>' : ''}</span>
+    const no = blocked(m);
+    return `<button class="item ${no.length ? 'avoid' : ''} ${sold ? 'sold' : ''}" data-do="item" data-id="${m.id}">
+      <span><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><small>${sold ? 'Sold out just now' : no.length ? `Contains ${lower(no.join(', '))} · not for your party` : (isUsual(m) ? 'Your usual · ' : '') + m.note}</small>${sold ? '<i class="tag">Sold out</i>' : ''}</span>
       ${IMG[m.id] ? `<img src="${IMG[m.id]}" alt="">` : ''}</button>`;
   };
   const host = `<button class="host" id="sec-host" data-do="host"><span><b>Notify a host</b><small>We’ll come to ${esc(seatLow())}</small></span>${icon('bell')}</button>`;
@@ -613,7 +642,7 @@ function menuRows(query) {
     const rows = menu().filter(m => m.sec === key && hit(m));
     return rows.length ? `<section id="sec-${key}"><h3>${title}</h3>${rows.map(row).join('')}</section>` : '';
   }).join('');
-  return (query ? '' : host) + (sections || '<p class="empty">Nothing matches that search.</p>') + '<p class="fine">Complimentary with your lounge access. Sample menu.</p>';
+  return allergyLine() + (query ? '' : host) + (sections || '<p class="empty">Nothing matches that search.</p>') + '<p class="fine">Complimentary with your lounge access. Sample menu and allergen information.</p>';
 }
 const menuBar = () => cartCount() ? `<button class="orderbar" data-do="cart"><span>${icon('basket')} Review &amp; place order (${cartCount()})</span></button>` : '';
 
@@ -631,7 +660,8 @@ function cartRows() {
       ${c.mods.map(x => `<p>${x}</p>`).join('')}<nav><button class="link" data-do="edit" data-i="${i}">Edit</button><button class="link" data-do="remove" data-i="${i}">Remove</button></nav></div>`).join('')}
     <button class="link add" data-do="back">＋ Add new item</button>
     <div class="note"><b>Complimentary with your lounge access</b><br>Payment method: not required</div>
-    <div class="note warn">Saved for your party: ${ALLERGY.toLowerCase()}. Shown to the chef on your ticket.</div>`;
+    <h4 class="label">Notes for the kitchen</h4><textarea id="cartnote" placeholder="Anything for this order only?" aria-label="Notes for the kitchen">${esc(S.cartNote)}</textarea>
+    ${allergyLine()}<p class="fine">Your saved allergies are shown to the chef on every ticket.</p>`;
 }
 
 function drawThread(el) {
@@ -642,7 +672,7 @@ function drawThread(el) {
 
 /* ---------- screens: name -> params -> { html, mount?(el) } ---------- */
 const SCREENS = {
-  cover: () => ({ html: `<div class="card photo"><small>Today’s guest</small><h1>Maya. Nashville. Two kids. One nut allergy.</h1>
+  cover: () => ({ html: `<div class="card photo"><small>Today’s guest</small><h1>Maya. Nashville. Two kids. One tree-nut allergy.</h1>
       <p>Follow her afternoon on her own phone. Tap each screen as she would.</p>
       <button class="cta" data-do="begin">Begin at the lounge door</button>
       <p class="fine">Illustrative demo · FLIK Hospitality with Compass Digital</p></div>`,
@@ -690,7 +720,7 @@ const SCREENS = {
       <h1 class="title">Welcome back, ${esc(S.first)}</h1><p class="mute">This helps us bring your order to you.</p>
       <label class="field"><small>First name</small><input id="first" value="${esc(S.first)}"></label>
       <div class="between left"><span>Sitting at ${esc(seatLow())}<small>${esc(S.seat[1])}</small></span><button class="link" data-do="seats">This isn’t my seat</button></div>
-      <div class="warn left">Saved for your party: ${ALLERGY.toLowerCase()}</div>
+      ${allergyLine()}
       <button class="cta" data-do="start">Start ordering</button></div>` }),
 
   menu: () => ({ html: `<div class="picker">${backBtn()}<div><small>Choose a menu</small><b>LOUNGE MENU</b></div><button class="round plain" data-do="search" aria-label="Search">${icon('search')}</button></div>
@@ -707,20 +737,23 @@ const SCREENS = {
     } }),
 
   item: ({ id }) => {
-    const m = item(id);
+    const m = item(id), no = blocked(m);
     return { html: `${nav(true)}<div class="scroll pad center">${IMG[m.id] ? `<img class="hero" src="${IMG[m.id]}" alt="">` : ''}
       <h2 class="title">${m.name}</h2>${m.note ? `<p class="mute">${m.note}</p>` : ''}
-      ${m.allergens.length ? `<div class="allergens">${m.allergens.map(a => `<i>${a}</i>`).join('')}</div>` : ''}<p class="fine">Tell a host about any allergies or dietary needs.</p>
-      ${m.avoid ? `<div class="alert left"><b>Not for your party.</b> This item contains ${ALLERGEN}, and your saved allergy is ${ALLERGEN} (child). We’ve left it off your order.</div>`
+      ${m.allergens.length ? `<div class="allergens">${m.allergens.map(a => `<i>${a}</i>`).join('')}</div>` : ''}${m.allergens.length ? '' : '<p class="fine">None of the nine major allergens.</p>'}
+      ${no.length ? `<div class="alert left"><b>Not for your party.</b> This dish contains ${lower(no.join(' and '))}. ${no.length > 1 ? 'Those are' : 'That is'} in your saved allergies, so we’ve left it off your order. <button class="link" data-do="prefs">Edit allergies</button></div>`
+        : saved().length ? `<div class="ok clear">Checked against your saved allergies: no ${lower(saved().join(', no '))}</div>` : '<p class="fine">Tell a host about any allergies or dietary needs.</p>'}
+      ${no.length ? ''
         : `<div class="qty">${stepper('qty', S.pick.qty)}</div>${m.opts.length ? `<div class="left"><h3>Make it to your taste</h3><p class="mute">Choose what to include</p><div id="groups">${optionGroups(m)}</div></div>` : ''}`}</div>
-      <div class="foot"><button class="cta" data-do="add" data-id="${m.id}" ${m.avoid ? 'disabled' : ''}>${m.avoid ? 'Not available for your party' : S.pick.edit !== null ? 'Update order' : 'Add to order'}</button></div>` };
+      <div class="foot"><button class="cta" data-do="add" data-id="${m.id}" ${no.length ? 'disabled' : ''}>${no.length ? 'Not available for your party' : S.pick.edit !== null ? 'Update order' : 'Add to order'}</button></div>` };
   },
 
   cart: () => ({ html: `<header class="head"><div><b>Your order</b><small>${esc(S.seat.join(' · '))}</small></div><button data-do="back" aria-label="Close">×</button></header>
-      <div class="scroll" id="rows">${cartRows()}</div><div class="foot"><button class="cta" data-do="place" ${S.cart.length ? '' : 'disabled'}>Place order</button></div>` }),
+      <div class="scroll" id="rows">${cartRows()}</div><div class="foot"><button class="cta" data-do="place" ${S.cart.length ? '' : 'disabled'}>Place order</button></div>`,
+    mount: el => $('#rows', el).addEventListener('input', e => { if (e.target.id === 'cartnote') S.cartNote = e.target.value; }) }),
 
   placed: () => ({ html: `${nav()}<div class="scroll pad center">${tick()}<h1 class="title">Order placed</h1><div id="live"></div>
-      <div class="note left">${S.orders[0].lines.map(l => `<div class="between"><span>${l.qty} × ${l.name}</span></div>`).join('')}</div>
+      <div class="note left">${S.orders[0].lines.map(l => `<div class="between"><span>${l.qty} × ${l.name}</span></div>`).join('')}${S.orders[0].note ? `<p>Note for the kitchen: ${esc(S.orders[0].note)}</p>` : ''}</div>
       <button class="cta" data-do="home">Back to the lounge</button><button class="cta outline" data-do="more">Order more</button><button class="cta outline" data-do="host">Call a host</button></div>`,
     mount: el => SCREENS.placed.update(el) }),
 
@@ -742,8 +775,8 @@ const SCREENS = {
   tasting: () => ({ html: `${nav()}${brand()}<div class="scroll"><h3>Chef’s tasting</h3><p class="mute pad-x">${S.lounge.taste} · 30 minutes · complimentary</p>
       <h4 class="label">Choose a time</h4><div class="slots">${[['3:30 PM', '6 of 12 left'], ['4:00 PM', '11 left']].map(([t, left]) => `<button class="${t === S.tasting.time ? 'on' : ''}" data-do="slot" data-t="${t}">${t}<small>${left}</small></button>`).join('')}</div>
       <div class="pad"><div class="between">Party size ${stepper('tasting', S.tasting.party)}</div>
-        <h4 class="label flush">Allergies or notes</h4><textarea id="notes" aria-label="Allergies or notes">${esc(S.bookings.tasting ? S.bookings.tasting.note : ALLERGY)}</textarea>
-        ${consentToggle()}
+        ${allergyLine()}
+        <h4 class="label flush">Notes for the chef</h4><textarea id="notes" placeholder="Anything else the chef should know?" aria-label="Notes for the chef">${esc(S.bookings.tasting ? S.bookings.tasting.note : '')}</textarea>
         <button class="cta" data-do="reserve">${S.bookings.tasting ? 'Update booking' : 'Reserve'}</button></div></div>` }),
 
   booked: () => ({ html: `${nav()}${brand()}<div class="scroll pad center">${tick()}<div id="live"></div>
@@ -777,7 +810,7 @@ const SCREENS = {
     }) }),
 
   welcome: () => ({ html: `${brand()}<div class="scroll"><h1 class="hello">Aloha, ${esc(S.first)}</h1><p class="sub">Welcomed by name. Here is what we remembered.</p>
-      <div class="tags"><i class="blue">Returning · BNA</i><i class="warn">${ALLERGY.replace(' (', ' · ').replace(')', '')}</i>${usual() ? `<i>Usual · ${usual().name.toLowerCase()}</i>` : ''}<i>Party of ${S.party}</i></div>
+      <div class="tags"><i class="blue">Returning · BNA</i>${saved().length ? `<i class="warn">${allergySummary()}</i>` : ''}${usual() ? `<i>Usual · ${usual().name.toLowerCase()}</i>` : ''}<i>Party of ${S.party}</i></div>
       ${usual() ? `<div class="box"><b>Your usual?</b><p>${usual().name}, brought to your seat near the family room.</p><button class="cta" data-do="usual">Order my usual</button></div>` : ''}
       <div class="box"><b>Showers at this lounge</b><p>A host escorts you to the shower here. We’ll explain it when you book.</p></div>
       <p class="fine pad-x">Your preferences are shared across lounges only with your consent. Change or delete them anytime.</p>
@@ -818,7 +851,7 @@ SCREENS.showerStatus.update = el => {
 SCREENS.booked.update = el => {
   const b = S.bookings.tasting; if (!b) return;
   $('#live', el).innerHTML = `<h1 class="title">See you at ${b.time}</h1><p class="lead">Chef’s tasting · party of ${b.party}</p>
-    <div class="note warn left"><small>THE CHEF HAS BEEN TOLD</small>${esc(b.note || 'No notes')}</div>
+    <div class="note warn left"><small>THE CHEF HAS BEEN TOLD</small>${allergySummary()}${b.note ? `<br>${esc(b.note)}` : ''}</div>
     <div class="note left">Preferences ${S.consent ? 'saved for all four lounges' : 'kept for this visit only'}.</div>
     ${b.calendar ? ok('In your calendar') : '<button class="cta outline" data-do="calendar">Add to calendar</button>'}`;
 };
@@ -874,7 +907,7 @@ function startLine() {
     Dishes she could not have wanted anyway (blocked for her party, or her usual) are used only if nothing else is left. */
 function sellOut(order) {
   if (!card().sellsOut) return null;
-  const left = menu().filter(m => !order.lines.some(l => l.id === m.id)), likely = left.filter(m => !m.avoid && !isUsual(m));
+  const left = menu().filter(m => !order.lines.some(l => l.id === m.id)), likely = left.filter(m => !blocked(m).length && !isUsual(m));
   const pool = likely.length ? likely : left;
   return pool.length ? pool[Math.floor(Math.random() * pool.length)].id : null;
 }
@@ -915,12 +948,17 @@ function closeStory(ms) {
 /* ---------- sheets ---------- */
 const list = rows => rows.map(([a, b]) => `<div class="li"><b>${a}</b><span>${b}</span></div>`).join('');
 const SHEETS = {
-  menu: () => `<h2>Today on the menu</h2>${list(menu().filter(m => !m.avoid).map(m => [m.name, card().sections.find(s => s[0] === m.sec)[1]]))}<p class="fine">Allergens are listed on every item when you order.</p>`,
+  menu: () => `<h2>Today on the menu</h2>${list(menu().filter(m => !blocked(m).length).map(m => [m.name, card().sections.find(s => s[0] === m.sec)[1]]))}<p class="fine">Allergens are listed on every item when you order.</p>`,
   family: () => `<h2>Family spaces</h2>${list([['Park-themed family room', 'Past the bar'], ['Family restroom', 'Next to the play area'], ['Mother’s room', 'Open now']])}
     <p class="fine">Little Explorers, a journey card for young travellers, is something we’d like to build with you.</p>`,
   local: () => `<h2>${S.lounge.local[0]}</h2><p>${S.lounge.local[1]}</p><button class="cta outline" data-do="close">Got it</button>`,
   seats: () => `<h2>Where are you sitting?</h2>${SEATS.map((s, i) => `<button class="li" data-do="seat" data-i="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}`,
-  prefs: () => `<h2>Your preferences</h2>${list([[ALLERGY, 'Shown to the chef'], ['Seat near the family room', 'When available'], ...(usual() ? [['Usual drink', usual().name]] : [])])}${consentToggle()}
+  prefs: () => `<h2>Your preferences</h2>
+    <h4 class="label flush">Allergies in your party</h4><div class="pills">${ALLERGENS.map(a => `<button class="${a in S.allergies ? 'on' : ''}" data-do="allergy" data-a="${a}" aria-pressed="${a in S.allergies}">${a}${S.allergies[a] ? ` · ${S.allergies[a]}` : ''}</button>`).join('')}</div>
+    <p class="fine left">Dishes that contain these are blocked on every menu and flagged to the chef.</p>
+    <h4 class="label flush">Usual drink</h4><div class="pills">${menu().filter(m => m.sec === card().sections[card().sections.length - 1][0]).map(m => `<button class="${isUsual(m) ? 'on' : ''}" data-do="pickusual" data-id="${m.id}">${m.name}</button>`).join('')}</div>
+    <button class="toggle" data-do="seatpref" aria-pressed="${S.seatPref}"><span><b>Seat near the family room</b><small>When one is available</small></span><i></i></button>
+    ${consentToggle()}<button class="cta" data-do="close">Done</button>
     <p class="fine">Shared across lounges only with your consent. Change or delete them anytime.</p>`,
   leave: () => `<h2>Leave the line?</h2><p>You’ll lose your place.</p><button class="cta" data-do="close">Stay in line</button><button class="cta outline" data-do="quit">Leave</button>`,
   waitlist: () => `<h2>Join the waitlist</h2><div class="field"><small>Name</small>${esc(S.name)}</div><div class="field"><small>Mobile number (for your text)</small>${esc(S.mobile)}</div>
@@ -928,13 +966,24 @@ const SHEETS = {
     <button class="toggle" data-do="switch" aria-pressed="true"><span><b>Text me when it’s ready</b></span><i></i></button><button class="cta" data-do="enlist">Get on the list</button>`
 };
 
+/** After a change in Preferences: every screen shows the new allergies at once, and a dish that is now blocked leaves the order. */
+function prefsChanged() {
+  const gone = S.cart.filter(c => blocked(item(c.id)).length);
+  if (gone.length) { S.cart = S.cart.filter(c => !gone.includes(c)); phone.flash(`Removed from your order: ${gone.map(c => item(c.id).name).join(', ')}`); }
+  $$('.saved', phone.top().el).forEach(el => { el.outerHTML = allergyLine(); });
+  refresh();
+}
+
 /* ---------- every tap ---------- */
 const STEPPERS = { party: [S => S, 'party', 8], qty: [S => S.pick, 'qty', 9], tasting: [S => S.tasting, 'party', 8] };   // key -> [owner, field, max]
 /** Show a spinner on a button, then carry on: the short pause a real request would take. */
 function busy(button, label, then) { button.disabled = true; button.innerHTML = `${label} <i class="spin"></i>`; phone.after(700, then); }
 
 const ACTIONS = {
-  close: () => phone.closeSheet(),
+  close: () => {
+    phone.closeSheet();
+    if (at('item')) go('item', { id: $('[data-do=add]', phone.top().el).dataset.id }, 'replace');   // an item page states the allergy check, so redraw it
+  },
   home: goHome,
   begin: () => go('landing', {}, 'root'),
   restart: () => jump('home'),
@@ -957,7 +1006,7 @@ const ACTIONS = {
 
   /* the lounge home page */
   tile: el => { const k = el.dataset.k; k === 'order' ? go('seat') : k === 'menu' ? go('menu') : k === 'shower' ? ACTIONS.shower() : k === 'tasting' ? ACTIONS.tasting() : phone.sheet(SHEETS[k]()); },
-  visit: el => ({ order: ACTIONS.order, shower: ACTIONS.shower, tasting: ACTIONS.tasting, messages: ACTIONS.messages, prefs: () => phone.sheet(SHEETS.prefs()), rate: () => go('feedback') })[el.dataset.k](),
+  visit: el => ({ order: ACTIONS.order, shower: ACTIONS.shower, tasting: ACTIONS.tasting, messages: ACTIONS.messages, prefs: ACTIONS.prefs, rate: () => go('feedback') })[el.dataset.k](),
   order: () => { phone.hideBanner(); if (!at('placed')) go('placed'); },
   shower: () => { phone.hideBanner(); const b = S.bookings.shower, name = !b ? 'shower' : b.stage === 'wait' ? 'showerStatus' : 'showerReady'; if (!at(name)) go(name); },
   tasting: () => { if (S.bookings.tasting) return go('booked'); S.tasting = fresh().tasting; go('tasting'); },
@@ -990,7 +1039,7 @@ const ACTIONS = {
   edit: el => { const i = +el.dataset.i, c = S.cart[i], m = item(c.id); S.pick = { qty: c.qty, sel: m.opts.map(g => c.mods.map(x => g.choices.indexOf(x)).filter(k => k >= 0)), edit: i }; go('item', { id: c.id }); },
   remove: el => { S.cart.splice(+el.dataset.i, 1); refresh(); },
   place: el => busy(el, 'Placing order', () => {
-    const order = { no: ++S.orderNo, at: 0, lines: S.cart.map(c => ({ id: c.id, qty: c.qty, name: item(c.id).name })) };
+    const order = { no: ++S.orderNo, at: 0, note: S.cartNote.trim(), lines: S.cart.map(c => ({ id: c.id, qty: c.qty, name: item(c.id).name })) }; S.cartNote = '';
     S.orders.unshift(order); S.cart = []; startOrder(order); go('placed', {}, 'root');
   }),
   more: () => go('menu', {}, 'root'),
@@ -1002,7 +1051,18 @@ const ACTIONS = {
   coming: () => { const b = S.bookings.shower; b.stage = 'going'; b.status = 'On your way · Shower 3'; goHome(); phone.flash('See you at the Refresh desk.'); },
   plus5: () => { S.secs += 300; refresh(); phone.flash('Added 5 minutes'); },
   slot: el => { S.tasting.time = el.dataset.t; $$('.slots button', phone.top().el).forEach(b => b.classList.toggle('on', b === el)); },
-  consent: el => { S.consent = !S.consent; el.setAttribute('aria-pressed', S.consent); if (at('home')) refresh(); },
+  consent: el => { S.consent = !S.consent; el.setAttribute('aria-pressed', S.consent); refresh(); },
+
+  /* preferences: the one place the saved allergies, usual drink and seat preference are changed */
+  prefs: () => phone.sheet(SHEETS.prefs()),
+  allergy: el => {
+    const a = el.dataset.a, on = !(a in S.allergies);
+    if (on) S.allergies[a] = fresh().allergies[a] || ''; else delete S.allergies[a];        // re-adding the allergy she arrived with keeps who it is for
+    el.classList.toggle('on', on); el.setAttribute('aria-pressed', on);
+    prefsChanged();
+  },
+  pickusual: el => { S.usual[S.lounge.code] = el.dataset.id; $$('button', el.parentNode).forEach(b => b.classList.toggle('on', b === el)); prefsChanged(); },
+  seatpref: el => { S.seatPref = !S.seatPref; el.setAttribute('aria-pressed', S.seatPref); },
   reserve: el => {
     const old = S.bookings.tasting, note = $('#notes', phone.top().el).value.trim();
     busy(el, old ? 'Updating' : 'Reserving', () => {
@@ -1035,7 +1095,7 @@ const ACTIONS = {
 };
 
 /* ---------- places a link can open the journey at (index.html#reserve) ---------- */
-const delivered = () => ({ no: 214, at: 3, lines: menu().filter(m => !m.avoid).slice(0, 2).map(m => ({ id: m.id, qty: 1, name: m.name })) });   // an earlier order: the first two dishes
+const delivered = () => ({ no: 214, at: 3, lines: menu().filter(m => !blocked(m).length).slice(0, 2).map(m => ({ id: m.id, qty: 1, name: m.name })) });   // an earlier order: the first two dishes
 const STARTS = {
   home:    () => go('cover', {}, 'root'),
   arrive:  () => go('landing', {}, 'root'),
