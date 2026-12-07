@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IqKCyv5hLyAl4Gb/PYP4H/bLZtYKa/5x3ET3eALiWvg='; script-src 'sha256-+zReKzs6SXjWpaP9ChCRaEi9XU4lvJn44UaJ5VQBQvo='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IqKCyv5hLyAl4Gb/PYP4H/bLZtYKa/5x3ET3eALiWvg='; script-src 'sha256-PsCQwAupWbVrfWITckcJJ/KWW13nDWuPg1jWuRlyK/4='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -420,8 +420,8 @@ function createPhone(mount) {
 
    Per lounge:
      sections   [key, title] in the order the tabs show them
-     usual      id of the drink the lounge remembers for the returning guest (may be omitted)
-     sellsOut   ids that may sell out after the first order; the first one not in that order is used
+     usual      id of the drink this lounge remembers for the guest (may be omitted)
+     sellsOut   true where one dish sells out after an order is placed (the dish is picked at random; see journey.js)
      items      one entry per dish, in menu order:
         id         short, unique across all lounges, lower-case letters, digits and hyphens.
                    The photo is found by this id: source/photos/<id>.jpg (or .jpeg, .png, .webp).
@@ -431,18 +431,17 @@ function createPhone(mount) {
         note       one short line under the name (ingredients or allergen summary); optional
         allergens  list shown as tags on the item page; optional
         opts       choices on the item page, each [title, how many may be picked, [choices]]; optional
-        avoid      true for the dish that contains tree nut: it is shown but blocked for this party.
+        avoid      true for the dish that contains the party's saved allergen (tree nut): it is shown but blocked.
                    The story needs exactly one such dish on the first lounge's menu.
    Only lounges that the journey visits (see LOUNGES in journey.js) appear on screen; the others are kept
    here so every lounge's menu is in one place.
    `python3 build.py` lists dishes without a photo and photos without a dish.
    ===================================================================== */
-/* Not yet set, pending review: which dish is blocked for the party (`avoid`), the remembered drink (`usual`)
-   and what may sell out (`sellsOut`). The source menu gives names only. The notes on the two lounges the journey visits are short illustrative
-   descriptions (the hot chicken one is the proposal's own wording); allergens and options are not set, so none are shown. */
+/* The source menu gives names only. The notes on the two lounges the journey visits are short illustrative
+   descriptions (the hot chicken one is the proposal's own wording). Options are not set, so none are shown. */
 const MENUS = {
   AUS: {
-    sections: [['table', 'The Table'], ['glass', 'The Glass']], sellsOut: [],
+    sections: [['table', 'The Table'], ['glass', 'The Glass']],
     items: [
       { id: 'tacos',             sec: 'table', name: 'Austin breakfast tacos' },
       { id: 'migas',             sec: 'table', name: 'Migas cups' },
@@ -457,13 +456,13 @@ const MENUS = {
     ]
   },
   BNA: {
-    sections: [['table', 'The Table'], ['glass', 'The Glass']], sellsOut: [],
+    sections: [['table', 'The Table'], ['glass', 'The Glass']], usual: 'peach-spritz', sellsOut: true,
     items: [
       { id: 'hc',             sec: 'table', name: 'Hot chicken biscuit bites', note: 'Mini biscuit, mild hot chicken, pickle' },
       { id: 'grit-cakes',     sec: 'table', name: 'Country ham and red-eye grit cakes', note: 'Crisp grit cake, country ham, red-eye gravy' },
       { id: 'deviled-eggs',   sec: 'table', name: 'Pimento cheese deviled eggs', note: 'Pimento cheese filling, a pinch of paprika' },
       { id: 'pork-cornbread', sec: 'table', name: 'BBQ pork cornbread bites', note: 'Cornbread bite, pulled BBQ pork, slaw' },
-      { id: 'pud',            sec: 'table', name: 'Banana pudding', note: 'Vanilla custard, banana, wafer crumble' },
+      { id: 'pud',            sec: 'table', name: 'Banana pudding', note: 'Vanilla custard, banana, toasted walnuts, wafer crumble', allergens: ['Tree nut'], avoid: true },
       { id: 'whiskey',        sec: 'glass', name: 'Tennessee whiskey', note: 'A Tennessee pour, neat or on the rocks' },
       { id: 'peach-highball', sec: 'glass', name: 'Peach-tea highball', note: 'Peach tea and a local spirit over ice, topped with soda' },
       { id: 'peach-spritz',   sec: 'glass', name: 'Zero-proof peach tea spritz', note: 'Peach tea, citrus and bubbles, no alcohol' },
@@ -471,7 +470,7 @@ const MENUS = {
     ]
   },
   BWI: {
-    sections: [['table', 'The Table'], ['glass', 'The Glass']], sellsOut: [],
+    sections: [['table', 'The Table'], ['glass', 'The Glass']],
     items: [
       { id: 'crab-benedict', sec: 'table', name: 'Crab Benedict bites' },
       { id: 'scrapple',      sec: 'table', name: 'Scrapple and apple butter toast' },
@@ -485,7 +484,7 @@ const MENUS = {
     ]
   },
   HNL: {
-    sections: [['table', 'The Table'], ['glass', 'The Glass']], sellsOut: [],
+    sections: [['table', 'The Table'], ['glass', 'The Glass']], usual: 'refresher',
     items: [
       { id: 'loco-moco',        sec: 'table', name: 'Portuguese sausage loco moco bites', note: 'Rice, Portuguese sausage, egg, brown gravy' },
       { id: 'musubi',           sec: 'table', name: 'Spam musubi', note: 'Seared Spam, rice, nori, teriyaki glaze' },
@@ -530,6 +529,7 @@ const LOUNGES = {
 };
 const SEATS = [['Seat 24', 'Family Zone'], ['Seat 12', 'Living room'], ['Seat 31', 'Dining'], ['Seat 8', 'Bar']];
 const ORDER_STEPS = ['Received', 'Preparing', 'On the way', 'Delivered'];
+const ALLERGEN = 'tree nut';                                   // the saved allergy; the dish marked `avoid` in menu.js contains it
 const ALLERGY = 'Tree-nut allergy (child)';
 const LINK = 'order.bnalounge.example';
 
@@ -605,7 +605,7 @@ function menuRows(query) {
   const row = m => {
     const sold = m.id === S.soldOut, qty = S.cart.filter(c => c.id === m.id).reduce((n, c) => n + c.qty, 0);
     return `<button class="item ${m.avoid ? 'avoid' : ''} ${sold ? 'sold' : ''}" data-do="item" data-id="${m.id}">
-      <span><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><small>${sold ? 'Sold out just now' : m.avoid ? 'Contains tree nut · not for your party' : (isUsual(m) ? 'Your usual · ' : '') + m.note}</small>${sold ? '<i class="tag">Sold out</i>' : ''}</span>
+      <span><b>${qty ? `<em>${qty}×</em>` : ''}${m.name}</b><small>${sold ? 'Sold out just now' : m.avoid ? `Contains ${ALLERGEN} · not for your party` : (isUsual(m) ? 'Your usual · ' : '') + m.note}</small>${sold ? '<i class="tag">Sold out</i>' : ''}</span>
       ${IMG[m.id] ? `<img src="${IMG[m.id]}" alt="">` : ''}</button>`;
   };
   const host = `<button class="host" id="sec-host" data-do="host"><span><b>Notify a host</b><small>We’ll come to ${esc(seatLow())}</small></span>${icon('bell')}</button>`;
@@ -711,7 +711,7 @@ const SCREENS = {
     return { html: `${nav(true)}<div class="scroll pad center">${IMG[m.id] ? `<img class="hero" src="${IMG[m.id]}" alt="">` : ''}
       <h2 class="title">${m.name}</h2>${m.note ? `<p class="mute">${m.note}</p>` : ''}
       ${m.allergens.length ? `<div class="allergens">${m.allergens.map(a => `<i>${a}</i>`).join('')}</div>` : ''}<p class="fine">Tell a host about any allergies or dietary needs.</p>
-      ${m.avoid ? `<div class="alert left"><b>Not for your party.</b> This item contains tree nut, and your saved allergy is tree nut (child). We’ve left it off your order.</div>`
+      ${m.avoid ? `<div class="alert left"><b>Not for your party.</b> This item contains ${ALLERGEN}, and your saved allergy is ${ALLERGEN} (child). We’ve left it off your order.</div>`
         : `<div class="qty">${stepper('qty', S.pick.qty)}</div>${m.opts.length ? `<div class="left"><h3>Make it to your taste</h3><p class="mute">Choose what to include</p><div id="groups">${optionGroups(m)}</div></div>` : ''}`}</div>
       <div class="foot"><button class="cta" data-do="add" data-id="${m.id}" ${m.avoid ? 'disabled' : ''}>${m.avoid ? 'Not available for your party' : S.pick.edit !== null ? 'Update order' : 'Add to order'}</button></div>` };
   },
@@ -777,7 +777,7 @@ const SCREENS = {
     }) }),
 
   welcome: () => ({ html: `${brand()}<div class="scroll"><h1 class="hello">Aloha, ${esc(S.first)}</h1><p class="sub">Welcomed by name. Here is what we remembered.</p>
-      <div class="tags"><i class="blue">Returning · BNA</i><i class="warn">Tree-nut allergy · child</i>${usual() ? `<i>Usual · ${usual().name.toLowerCase()}</i>` : ''}<i>Party of ${S.party}</i></div>
+      <div class="tags"><i class="blue">Returning · BNA</i><i class="warn">${ALLERGY.replace(' (', ' · ').replace(')', '')}</i>${usual() ? `<i>Usual · ${usual().name.toLowerCase()}</i>` : ''}<i>Party of ${S.party}</i></div>
       ${usual() ? `<div class="box"><b>Your usual?</b><p>${usual().name}, brought to your seat near the family room.</p><button class="cta" data-do="usual">Order my usual</button></div>` : ''}
       <div class="box"><b>Showers at this lounge</b><p>A host escorts you to the shower here. We’ll explain it when you book.</p></div>
       <p class="fine pad-x">Your preferences are shared across lounges only with your consent. Change or delete them anytime.</p>
@@ -870,11 +870,19 @@ function startLine() {
     phone.after(2600, () => { if (at('line')) go('thread'); });
   });
 }
+/** The dish that sells out after an order: a random one she did not order, so the moment happens whatever she chose.
+    Dishes she could not have wanted anyway (blocked for her party, or her usual) are used only if nothing else is left. */
+function sellOut(order) {
+  if (!card().sellsOut) return null;
+  const left = menu().filter(m => !order.lines.some(l => l.id === m.id)), likely = left.filter(m => !m.avoid && !isUsual(m));
+  const pool = likely.length ? likely : left;
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)].id : null;
+}
 function startOrder(order) {
   const advance = () => {
     order.at++;
     if (order.at === 1 && !S.soldOut) {                        // the chef marks one item sold out; it changes on every menu at once
-      S.soldOut = card().sellsOut.find(id => !order.lines.some(l => l.id === id)) || null;
+      S.soldOut = sellOut(order);
       if (S.soldOut && at('placed')) phone.flash(`${item(S.soldOut).name}: sold out just now.`);
     }
     if (order.at === 2 && !at('placed')) phone.notify(`${S.lounge.code} LOUNGE`, `Your order is on the way to ${seatLow()}.`, 'order');
