@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-MZ31e9cEBpMUPPDO+vFibd0ESn32OQNCgruKkLFvOnY='; script-src 'sha256-LrHpvlM3vWDM25te36xKOeaNZSuI5d4qKKvkprNZpo8='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-S1SeQW0vxIBTJImFG4HIr7OfjfJh0OGp1mDvSMy9xlw='; script-src 'sha256-fJZDga5Z675PAazinkYUi0jki1KRgQ4eGWh8fEVCMoM='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -281,6 +281,8 @@ textarea:focus{border-color:var(--blue)}
 .box b{font-size:19px}
 .box p{margin-top:4px;font-size:16px;line-height:1.4;color:#666}
 .box b+p{margin-top:4px}
+.box.flush{margin:14px 0 0}
+.box small{margin-bottom:4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--blue)}
 .slots{display:flex;gap:10px;padding:6px 22px 0}
 .slots button{flex:1;padding:12px 6px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #d6d6d6;font-size:18px;font-weight:700;text-align:center}
 .slots small{font-size:13px;font-weight:400}
@@ -518,10 +520,12 @@ Object.values(MENUS).forEach(m => m.items.forEach(i => {
 /* =====================================================================
    JOURNEY · Maya's afternoon as one continuous visit, on her own phone
      at the door     the lounge is full: join the virtual line, get the text
-     in the lounge   one tap onto the Wi-Fi opens the lounge home page. From there she
+     in the lounge   one tap onto the Wi-Fi, then the lounge suggests where to sit by her time to boarding and
+                     her party, and opens the lounge home page. From there she
                      orders to her seat, joins the shower waitlist and reserves the
                      chef's tasting, in any order. Everything in flight stays on the
                      "Your visit" card and in one message thread.
+     boarding        a nudge by text with a small local treat for the plane; then she rates the visit
      next time       two weeks later in Honolulu, already known
 
    One state object (S) carries the whole visit. Each screen is a function that
@@ -534,6 +538,8 @@ let phone;                                                    // set by the shel
 /* ---------- sample data (the dishes are in menu.js) ---------- */
 const LOUNGES = {
   BNA: { code: 'BNA', city: 'Nashville', hello: 'Good afternoon', taste: 'A taste of Nashville',
+         flight: { boards: '4:20 PM', gate: 'C9', left: '1 h 50' },          // illustrative: her onward flight
+         treat: 'A small Nashville sweet for the plane, boxed and waiting at the door.',
          local: ['Local Layover 4:00 PM', 'Tennessee whiskey discovery, with a local host. Free to join. Seats are first come, first served.'] },
   HNL: { code: 'HNL', city: 'Honolulu', hello: 'Aloha', taste: 'A taste of Hawai‘i',
          local: ['Pau hana 4:00 PM', 'A Taste of Hawai‘i: the story behind one local ingredient. Free to join.'] }
@@ -553,6 +559,7 @@ const fresh = () => ({
   consent: true,                      // save preferences for all four lounges
   allergies: { 'Tree nut': 'child' }, // saved on an earlier visit: allergen -> who it is for ('' when not said). Edited in Preferences.
   seatPref: true, usual: {},          // seat near the family room; usual drink per lounge when she changes it (code -> dish id)
+  nudge: null, left: false,           // the boarding text: null, 'due' (on its way) or 'sent'; left once she heads out
   cartNote: '',                       // one-off note for the kitchen on the order being built
   secs: 600,                          // time left to reach the shower once it is ready
   thread: [], unread: 0, feedback: { stars: 0, tags: new Set() }, rated: false
@@ -621,6 +628,7 @@ function visitCard() {
   const o = S.orders[0], sh = S.bookings.shower, ta = S.bookings.tasting, last = S.thread[S.thread.length - 1];
   return `<div class="visit"><h3>Your visit</h3>
     ${o ? row('order', `Order #${o.no}`, ORDER_STEPS[o.at], o.at < 3 ? active : '<i class="chip">Done</i>') : ''}
+    ${S.nudge === 'sent' && !S.left ? row('board', 'Time to board', `Boarding ${S.lounge.flight.boards} · gate ${S.lounge.flight.gate} · One for the Journey is ready`, '<i class="chip blue">Now</i>') : ''}
     ${sh ? row('shower', 'Shower', sh.status, active) : ''}
     ${ta ? row('tasting', `Chef’s tasting · ${ta.time}`, `Party of ${ta.party}${ta.note ? ' · ' + ta.note : ''}`, active) : ''}
     ${row('messages', 'Messages', last ? last.text.slice(0, 44) + '…' : 'No messages yet', S.unread ? `<b class="badge">${S.unread}</b>` : more)}
@@ -707,6 +715,15 @@ const SCREENS = {
       <div><b>Free Wi-Fi</b><p>Welcome, ${esc(S.first)}. One tap connects you and opens everything the lounge offers.</p>
         <button class="cta" data-do="connect">Tap to connect</button><small>By connecting you accept the lounge terms and privacy policy.</small></div></div>` }),
 
+  /* --- find your spot: the lounge suggests a zone by time to boarding and travel party --- */
+  spot: () => ({ html: `${brand()}<div class="scroll pad center">${ok('Free Wi-Fi connected')}<h1 class="title">Find your spot, ${esc(S.first)}</h1>
+      <p class="lead">You have <b>${S.lounge.flight.left}</b> before boarding at ${S.lounge.flight.boards}.</p>
+      <div class="box left flush"><small>SUGGESTED FOR YOUR PARTY OF ${S.party}</small><b>${SEATS[0][1]}</b>
+        <p>With two kids and time to spare, we suggest the ${SEATS[0][1]}: next to the play area and the family restroom. ${SEATS[0][0]} is free.</p>
+        <button class="cta" data-do="takeseat">Take ${SEATS[0][0].toLowerCase()}</button></div>
+      <button class="cta outline" data-do="seats">Choose another zone</button>
+      <p class="fine">A host can walk you over. Change seats any time.</p></div>` }),
+
   /* --- the lounge home page: the hub of the visit --- */
   home: () => ({ html: `${brand()}<div class="scroll"><p class="sub">${S.lounge.city} · ${S.lounge.code} · open until 11 PM</p>
       <h1 class="hello">${S.lounge.hello}, ${esc(S.first)}</h1>${ok('Free Wi-Fi connected')}
@@ -783,6 +800,14 @@ const SCREENS = {
       <button class="cta" data-do="home">Back to the lounge</button><button class="cta outline" data-do="rebook">Change booking</button>
       <p class="fine"><button class="link" data-do="unbook">Cancel booking</button></p></div>`,
     mount: el => SCREENS.booked.update(el) }),
+
+  /* --- one for the journey: the boarding nudge and a local treat, the last beat of the visit --- */
+  board: () => { const f = S.lounge.flight, nuts = 'Tree nut' in S.allergies; return { html: `${nav()}${brand()}<div class="scroll pad center"><h1 class="title">Time to board</h1>
+      <p class="lead">Boarding starts at <b>${f.boards}</b> · gate ${f.gate} · about an 8 minute walk</p>
+      <div class="box left flush"><small>ONE FOR THE JOURNEY</small><b>A little something from Nashville</b>
+        <p>${S.lounge.treat}${saved().length ? ` Packed for your party: ${nuts ? 'no tree nuts' : 'checked against your saved allergies'}.` : ''}</p></div>
+      <div class="note left">Your order and bookings are closed out. Nothing to settle.</div>
+      <button class="cta" data-do="depart">I’m heading out</button><button class="cta outline" data-do="home">Stay a little longer</button></div>` }; },
 
   /* --- feedback --- */
   feedback: () => ({ html: `${nav()}<div class="scroll pad center"><h1 class="title">How was your visit?</h1><p class="lead">It takes about 20 seconds.</p>
@@ -863,15 +888,16 @@ function go(name, params = {}, mode = 'push') {
   if (screen.mount) screen.mount(el);
   setCue();
 }
-const goHome = () => go('home', {}, 'root');
+const goHome = () => { go('home', {}, 'root'); boardingNudge(); };
 /** Redraw the live part of the screen she is looking at. */
 function refresh() { const top = phone.top(), update = top && SCREENS[top.name].update; if (update) update(top.el); }
 
 /** What the lounge suggests next. After ordering it is never "order again". */
-const nextStep = () => S.lounge.code !== 'BNA' ? null : !S.orders.length ? 'order' : !S.bookings.shower ? 'shower' : !S.bookings.tasting ? 'tasting' : !S.rated ? 'rate' : null;
+const nextStep = () => S.lounge.code !== 'BNA' ? null : !S.orders.length ? 'order' : !S.bookings.shower ? 'shower' : !S.bookings.tasting ? 'tasting' : S.bookings.shower.stage !== 'going' || S.nudge === 'due' ? null : S.nudge === 'sent' && !S.left ? 'board' : !S.rated ? 'rate' : null;
 const CUES = {
   cover: '[data-do=begin]', landing: '[data-do=join]', thread: '.bubbles p:last-of-type button', wifi: '[data-do=connect]',
-  home: () => { const k = showerReady() ? null : nextStep(); return k === 'rate' ? '[data-do=visit][data-k=rate]' : k && `[data-do=tile][data-k=${k}]`; },
+  home: () => { const k = showerReady() ? null : nextStep(); return k === 'rate' || k === 'board' ? `[data-do=visit][data-k=${k}]` : k && `[data-do=tile][data-k=${k}]`; },
+  spot: '[data-do=takeseat]', board: '[data-do=depart]',
   seat: '[data-do=start]', menu: () => cartCount() ? '.orderbar' : '.item:not(.avoid)', cart: '[data-do=place]', placed: '[data-do=home]',
   shower: () => S.bookings.shower ? '[data-do=tasting]' : '[data-do=waitlist]', showerStatus: '[data-do=home]', showerReady: '[data-do=coming]',
   tasting: () => S.bookings.tasting ? null : '[data-do=reserve]', booked: '[data-do=home]', later: '[data-do=fly]', welcome: () => usual() ? '[data-do=usual]' : '[data-do=enter]'
@@ -936,6 +962,17 @@ function startShower() {
     if (at('showerStatus')) go('showerReady', {}, 'replace');
   });
 }
+/** One for the Journey: once she has eaten, booked and is not waiting on a shower, the boarding text arrives on the home page. */
+function boardingNudge() {
+  const sh = S.bookings.shower;
+  if (!S.lounge.flight || S.nudge || S.rated || !S.orders.length || !S.bookings.tasting || !sh || sh.stage !== 'going') return;
+  S.nudge = 'due';
+  phone.after(4500, () => {
+    S.nudge = 'sent';
+    say(`${S.first}, boarding starts at ${S.lounge.flight.boards} at gate ${S.lounge.flight.gate}. Your One for the Journey is ready at the door.`, null, 'board');
+    if (at('home')) setCue();
+  });
+}
 /** Honolulu: after a moment the lounge home page closes the story. */
 function closeStory(ms) {
   phone.after(ms, () => { if (!at('home') || phone.sheetOpen()) return closeStory(2500);
@@ -981,7 +1018,7 @@ function busy(button, label, then) { button.disabled = true; button.innerHTML = 
 
 const ACTIONS = {
   close: () => {
-    phone.closeSheet();
+    phone.closeSheet(); setCue();                              // the tap that opened the sheet cleared the cue; point to the next step again
     if (at('item')) go('item', { id: $('[data-do=add]', phone.top().el).dataset.id }, 'replace');   // an item page states the allergy check, so redraw it
   },
   home: goHome,
@@ -1002,18 +1039,25 @@ const ACTIONS = {
   quit: () => { S.line = null; S.thread = []; S.unread = 0; go('landing', {}, 'root'); phone.flash('You’ve left the line.'); },
   messages: () => { phone.hideBanner(); if (!at('thread')) go('thread'); },
   follow: el => { if (el.dataset.to === 'wifi') S.connected ? goHome() : go('wifi', {}, 'root'); },
-  connect: el => busy(el, 'Connecting', () => { S.connected = true; S.line = null; goHome(); phone.flash('Connected to the lounge Wi-Fi'); }),
+  connect: el => busy(el, 'Connecting', () => { S.connected = true; S.line = null; go('spot', {}, 'root'); }),
+  takeseat: () => { S.seat = SEATS[0]; goHome(); phone.flash(`${S.seat[0]} is yours. Enjoy the lounge.`); },
 
   /* the lounge home page */
   tile: el => { const k = el.dataset.k; k === 'order' ? go('seat') : k === 'menu' ? go('menu') : k === 'shower' ? ACTIONS.shower() : k === 'tasting' ? ACTIONS.tasting() : phone.sheet(SHEETS[k]()); },
-  visit: el => ({ order: ACTIONS.order, shower: ACTIONS.shower, tasting: ACTIONS.tasting, messages: ACTIONS.messages, prefs: ACTIONS.prefs, rate: () => go('feedback') })[el.dataset.k](),
+  visit: el => ({ order: ACTIONS.order, shower: ACTIONS.shower, tasting: ACTIONS.tasting, messages: ACTIONS.messages, prefs: ACTIONS.prefs, board: ACTIONS.board, rate: () => go('feedback') })[el.dataset.k](),
   order: () => { phone.hideBanner(); if (!at('placed')) go('placed'); },
+  board: () => { phone.hideBanner(); if (!at('board')) go('board'); },
+  depart: () => { S.left = true; go('feedback', {}, 'root'); phone.flash(`Safe travels, ${S.first}.`); },
   shower: () => { phone.hideBanner(); const b = S.bookings.shower, name = !b ? 'shower' : b.stage === 'wait' ? 'showerStatus' : 'showerReady'; if (!at(name)) go(name); },
   tasting: () => { if (S.bookings.tasting) return go('booked'); S.tasting = fresh().tasting; go('tasting'); },
 
   /* ordering */
   seats: () => phone.sheet(SHEETS.seats()),
-  seat: el => { S.seat = SEATS[+el.dataset.i]; go('seat', {}, 'replace'); phone.flash(`Delivering to ${seatLow()}`); },
+  seat: el => {
+    S.seat = SEATS[+el.dataset.i];
+    if (at('spot')) { goHome(); return phone.flash(`${S.seat[0]} is yours. Enjoy the lounge.`); }      // chosen on arrival
+    go('seat', {}, 'replace'); phone.flash(`Delivering to ${seatLow()}`);
+  },
   start: () => { const first = $('#first', phone.top().el).value.trim(); if (first) S.first = first; go('menu', {}, 'replace'); },
   search: () => { const box = $('.search', phone.top().el); box.hidden = !box.hidden; if (!box.hidden) box.focus(); },
   tab: el => {
@@ -1085,7 +1129,7 @@ const ACTIONS = {
 
   /* next time */
   later: () => { phone.reset(); go('later', {}, 'root'); },
-  fly: () => { Object.assign(S, { lounge: LOUNGES.HNL, seat: ['Seat 18', 'Near the family room'], cart: [], orders: [], bookings: {}, thread: [], unread: 0, soldOut: null, rated: false }); go('lock', {}, 'root'); },
+  fly: () => { Object.assign(S, { lounge: LOUNGES.HNL, seat: ['Seat 18', 'Near the family room'], cart: [], orders: [], bookings: {}, thread: [], unread: 0, soldOut: null, rated: false, nudge: null, left: false }); go('lock', {}, 'root'); },
   unlock: () => go('welcome', {}, 'root'),
   usual: () => {
     const order = { no: ++S.orderNo, at: 0, lines: [{ id: usual().id, qty: 1, name: usual().name }] };
