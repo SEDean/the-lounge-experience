@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-sIslgxvZEK5F1f3g/EKWcNL83P4OEOoO5ImVhL1AUew='; script-src 'sha256-Il+fu3LjWwGywcFNkIIsE4iFdjyvg2lR7/VOe1hh6Lk='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-sIslgxvZEK5F1f3g/EKWcNL83P4OEOoO5ImVhL1AUew='; script-src 'sha256-RD7oakKJCFXdalcigkTigYqVq4MMMUJ+c9B5rMysTtE='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -557,6 +557,7 @@ const LOUNGES = {
 const SEATS = [['Seat 24', 'Family Zone'], ['Seat 12', 'Living room'], ['Seat 31', 'Dining'], ['Seat 8', 'Bar']];
 const ORDER_STEPS = ['Received', 'Preparing', 'On the way', 'Delivered'];
 const LINK = 'order.bnalounge.example';
+const TYPING = 2600;                                          // how long the typing bubble shows before a text appears, in ms
 
 /* ---------- state ---------- */
 const fresh = () => ({
@@ -570,7 +571,7 @@ const fresh = () => ({
   allergies: { 'Tree nut': 'child' }, // saved on an earlier visit: allergen -> who it is for ('' when not said). Edited in Preferences.
   seatPref: true, usual: {},          // seat near the family room; usual drink per lounge when she changes it (code -> dish id)
   nudge: null, left: false,           // the boarding text: null, 'due' (on its way) or 'sent'; left once she heads out
-  typing: false,                      // a typing bubble is showing in the thread
+  typing: false, composing: false,    // texts are being revealed after a typing bubble; the lounge is about to send one
   cartNote: '',                       // one-off note for the kitchen on the order being built
   secs: 600,                          // time left to reach the shower once it is ready
   thread: [], unread: 0, feedback: { stars: 0, tags: new Set() }, rated: false
@@ -683,16 +684,23 @@ function cartRows() {
     ${allergyLine()}<p class="fine">Your saved allergies are shown to the chef on every ticket.</p>`;
 }
 
-/** Draw the thread. Texts she has not seen yet arrive the way a text does: a typing bubble first, then the messages. */
+/** Draw the thread. Texts she has not seen yet arrive the way a text does: a typing bubble first, then the messages.
+    Only what changed is touched, so a bubble that is on screen stays put and never replays its entrance. */
 function drawThread(el) {
-  const box = $('.bubbles', el), incoming = S.thread.some(m => !m.seen); S.unread = 0;
-  const bubble = m => `<p class="${m.mine ? 'mine' : ''}">${esc(m.text)}${m.link ? `<button data-do="follow" data-to="${m.link}"><b>Connect to lounge Wi-Fi ›</b><small>${LINK}</small></button>` : ''}</p>`;
-  box.innerHTML = S.thread.filter(m => m.seen).map(bubble).join('')
-    + (incoming ? '<p class="typing" aria-label="Incoming message"><i></i><i></i><i></i></p>' : S.thread.length ? '<small>Delivered</small>' : '');
-  box.scrollTop = box.scrollHeight;
-  if (!incoming || S.typing) return;
+  const box = $('.bubbles', el), shown = S.thread.filter(m => m.seen), incoming = S.composing || shown.length < S.thread.length;
+  const kids = sel => $$(`:scope > ${sel}`, box);
+  S.unread = 0;
+  if (kids('p:not(.typing)').length > shown.length) box.innerHTML = '';                 // a new conversation
+  const have = kids('p:not(.typing)').length, dots = kids('.typing')[0], done = kids('small')[0];
+  if (have < shown.length || !incoming) { if (dots) dots.remove(); }
+  if (have < shown.length || incoming) { if (done) done.remove(); }
+  shown.slice(have).forEach(m => box.insertAdjacentHTML('beforeend', `<p class="${m.mine ? 'mine' : ''}">${esc(m.text)}${m.link ? `<button data-do="follow" data-to="${m.link}"><b>Connect to lounge Wi-Fi ›</b><small>${LINK}</small></button>` : ''}</p>`));
+  if (incoming && !kids('.typing').length) box.insertAdjacentHTML('beforeend', '<p class="typing" aria-label="Incoming message"><i></i><i></i><i></i></p>');
+  if (!incoming && shown.length && !kids('small').length) box.insertAdjacentHTML('beforeend', '<small>Delivered</small>');
+  if (have < shown.length || incoming) box.scrollTop = box.scrollHeight;
+  if (shown.length === S.thread.length || S.typing) return;
   S.typing = true;
-  phone.after(1300, () => { S.typing = false; S.thread.forEach(m => { m.seen = true; }); if (at('thread')) { refresh(); setCue(); } });
+  phone.after(TYPING, () => { S.typing = false; S.thread.forEach(m => { m.seen = true; }); if (at('thread')) { refresh(); setCue(); } });
 }
 
 /* ---------- screens: name -> params -> { html, mount?(el) } ---------- */
@@ -939,10 +947,12 @@ function startLine() {
   const stop = phone.every(2700, () => {
     if (S.line !== line) return stop();
     line.pos--; line.wait = Math.max(1, line.wait - 3);
-    if (line.pos > 0) return refresh();
-    stop(); line.turn = true;
+    if (line.pos > 0) { S.composing = line.pos === 1; return refresh(); }      // one step before her turn, the lounge starts typing
+    const watching = at('thread');
+    stop(); line.turn = true; S.composing = false;
     say(`${S.first}, it’s your family’s turn! Please head to the e-gate within 10 minutes and show your pass.`, null, true);
     say('When you’re through, tap to connect to the lounge Wi-Fi:', 'wifi');
+    if (watching) { S.thread.forEach(m => { m.seen = true; }); refresh(); setCue(); }     // she watched the typing bubble, so the texts land now
     phone.after(2600, () => { if (at('line')) go('thread'); });
   });
 }
@@ -1053,7 +1063,7 @@ const ACTIONS = {
     busy(el, 'Joining', () => { startLine(); go('line', {}, 'replace'); });
   },
   leave: () => phone.sheet(SHEETS.leave()),
-  quit: () => { S.line = null; S.thread = []; S.unread = 0; go('landing', {}, 'root'); phone.flash('You’ve left the line.'); },
+  quit: () => { S.line = null; S.thread = []; S.unread = 0; S.composing = false; go('landing', {}, 'root'); phone.flash('You’ve left the line.'); },
   messages: () => { phone.hideBanner(); if (!at('thread')) go('thread'); },
   follow: el => { if (el.dataset.to === 'wifi') S.connected ? goHome() : go('wifi', {}, 'root'); },
   connect: el => busy(el, 'Connecting', () => { S.connected = true; S.line = null; go('spot', {}, 'root'); }),
@@ -1146,7 +1156,7 @@ const ACTIONS = {
 
   /* next time */
   later: () => { phone.reset(); go('later', {}, 'root'); },
-  fly: () => { Object.assign(S, { lounge: LOUNGES.HNL, seat: ['Seat 18', 'Near the family room'], cart: [], orders: [], bookings: {}, thread: [], unread: 0, soldOut: null, rated: false, nudge: null, left: false, typing: false }); go('lock', {}, 'root'); },
+  fly: () => { Object.assign(S, { lounge: LOUNGES.HNL, seat: ['Seat 18', 'Near the family room'], cart: [], orders: [], bookings: {}, thread: [], unread: 0, soldOut: null, rated: false, nudge: null, left: false, typing: false, composing: false }); go('lock', {}, 'root'); },
   unlock: () => go('welcome', {}, 'root'),
   usual: () => {
     const order = { no: ++S.orderNo, at: 0, lines: [{ id: usual().id, qty: 1, name: usual().name }] };
