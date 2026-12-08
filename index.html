@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-S1SeQW0vxIBTJImFG4HIr7OfjfJh0OGp1mDvSMy9xlw='; script-src 'sha256-fJZDga5Z675PAazinkYUi0jki1KRgQ4eGWh8fEVCMoM='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-sIslgxvZEK5F1f3g/EKWcNL83P4OEOoO5ImVhL1AUew='; script-src 'sha256-Il+fu3LjWwGywcFNkIIsE4iFdjyvg2lR7/VOe1hh6Lk='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
@@ -83,7 +83,7 @@ small{display:block;font-size:13.5px;color:var(--mute)}
 .cue{animation:cue 1.5s infinite}
 .pill{position:absolute;left:50%;bottom:calc(var(--bottom) + 18px);z-index:25;max-width:80%;padding:11px 20px;border-radius:99px;background:var(--gold);color:var(--navy);font-weight:700;white-space:nowrap;box-shadow:0 8px 24px #0f1a4059;transform:translateX(-50%);animation:nudge 1.5s infinite}
 @keyframes nudge{50%{transform:translate(-50%,-5px)}}
-.item.cue,.visit .cue,.orderbar.cue{animation:cue-row 1.6s infinite}
+.item.cue,.visit .cue,.rows .cue,.orderbar.cue{animation:cue-row 1.6s infinite}
 @keyframes cue{0%{box-shadow:0 0 0 0 #e2b238e0}70%{box-shadow:0 0 0 14px #e2b23800}100%{box-shadow:0 0 0 0 #e2b23800}}
 @keyframes cue-row{50%{background-color:#fdf1cf;color:var(--ink)}}
 
@@ -181,9 +181,19 @@ textarea:focus{border-color:var(--blue)}
 .contact>i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e6e6ea;color:#8e8e93}
 .bubbles{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 14px 8px;scrollbar-width:none}
 .bubbles p{max-width:82%;padding:11px 15px;border-radius:20px 20px 20px 6px;background:var(--orange);color:#fff;line-height:1.35;animation:pop .3s}
+/* an incoming text: a small grey pill with three dots that rise in turn */
+.bubbles p.typing{display:flex;gap:5px;padding:14px 16px;background:#e6e6ea}
+.typing i{width:8px;height:8px;border-radius:50%;background:#8e8e93;animation:typing 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 .bubbles p.mine{align-self:flex-end;border-radius:20px 20px 6px 20px;background:var(--blue)}
-.bubbles button{margin-top:2px;padding:4px 0;border-radius:6px;color:#fff;font-weight:700;text-decoration:underline}
-.bubbles small{margin-left:6px;font-size:12px}
+/* a link in a text is a white button: the one thing to tap in the thread, so it must not blend into the bubble */
+.bubbles button{display:block;width:100%;margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#fff;color:var(--navy);font-size:17px;text-align:center;box-shadow:0 2px 8px #0003}
+.bubbles button small{margin-top:2px;font-size:12.5px;font-weight:400;color:var(--mute)}
+.bubbles button.cue{animation:cue-fill 1.3s infinite}                 /* the whole button turns gold and back, with a ring spreading from it */
+@keyframes cue-fill{0%{background:#fff;box-shadow:0 0 0 0 #e2b238}50%{background:var(--gold);box-shadow:0 0 0 9px #e2b23866}100%{background:#fff;box-shadow:0 0 0 14px #e2b23800}}
+.bubbles>small{margin-left:6px;font-size:12px}
 .compose{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px calc(var(--bottom) + 16px)}
 .compose input{flex:1;min-width:0;padding:10px 16px;border:1px solid #d6d6d6;border-radius:99px;outline:0}
 .compose button{flex:none;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;text-align:center}
@@ -560,6 +570,7 @@ const fresh = () => ({
   allergies: { 'Tree nut': 'child' }, // saved on an earlier visit: allergen -> who it is for ('' when not said). Edited in Preferences.
   seatPref: true, usual: {},          // seat near the family room; usual drink per lounge when she changes it (code -> dish id)
   nudge: null, left: false,           // the boarding text: null, 'due' (on its way) or 'sent'; left once she heads out
+  typing: false,                      // a typing bubble is showing in the thread
   cartNote: '',                       // one-off note for the kitchen on the order being built
   secs: 600,                          // time left to reach the shower once it is ready
   thread: [], unread: 0, feedback: { stars: 0, tags: new Set() }, rated: false
@@ -672,10 +683,16 @@ function cartRows() {
     ${allergyLine()}<p class="fine">Your saved allergies are shown to the chef on every ticket.</p>`;
 }
 
+/** Draw the thread. Texts she has not seen yet arrive the way a text does: a typing bubble first, then the messages. */
 function drawThread(el) {
-  const box = $('.bubbles', el); S.unread = 0;
-  box.innerHTML = S.thread.map(m => `<p class="${m.mine ? 'mine' : ''}">${esc(m.text)}${m.link ? `<br><button data-do="follow" data-to="${m.link}">${LINK}</button>` : ''}</p>`).join('') + '<small>Delivered</small>';
+  const box = $('.bubbles', el), incoming = S.thread.some(m => !m.seen); S.unread = 0;
+  const bubble = m => `<p class="${m.mine ? 'mine' : ''}">${esc(m.text)}${m.link ? `<button data-do="follow" data-to="${m.link}"><b>Connect to lounge Wi-Fi ›</b><small>${LINK}</small></button>` : ''}</p>`;
+  box.innerHTML = S.thread.filter(m => m.seen).map(bubble).join('')
+    + (incoming ? '<p class="typing" aria-label="Incoming message"><i></i><i></i><i></i></p>' : S.thread.length ? '<small>Delivered</small>' : '');
   box.scrollTop = box.scrollHeight;
+  if (!incoming || S.typing) return;
+  S.typing = true;
+  phone.after(1300, () => { S.typing = false; S.thread.forEach(m => { m.seen = true; }); if (at('thread')) { refresh(); setCue(); } });
 }
 
 /* ---------- screens: name -> params -> { html, mount?(el) } ---------- */
@@ -706,7 +723,7 @@ const SCREENS = {
       drawThread(el);
       $('form', el).addEventListener('submit', e => {
         e.preventDefault(); const input = $('input', el), text = input.value.trim(); if (!text) return;
-        input.value = ''; S.thread.push({ text, mine: true }); drawThread(el);
+        input.value = ''; S.thread.push({ text, mine: true, seen: true }); drawThread(el);
         phone.after(900, () => say('Thanks. A host will see this and follow up.'));
       });
     } }),
@@ -849,7 +866,7 @@ SCREENS.line.update = el => {
     <p class="lead">${l.turn ? 'Head to the e-gate and show your pass' : `Est. wait <b>${l.wait}</b> min · we’ll text you`}</p>
     <div class="chips"><i class="chip ok">Joined</i><i class="chip ${l.turn ? 'ok' : 'blue'}">Waiting</i><i class="chip ${l.turn ? 'blue' : ''}">Your turn</i></div>
     <div class="rows"><button data-do="peek" data-k="menu">See today’s menu<i>›</i></button><button data-do="peek" data-k="family">Find the family room<i>›</i></button>
-      <button data-do="messages">Messages${S.unread ? `<b class="badge">${S.unread}</b>` : ''}<i>›</i></button></div>
+      <button class="cue" data-do="messages">Messages${S.unread ? `<b class="badge">${S.unread}</b>` : ''}<i>›</i></button></div>
     <div class="note left">Keep this page open, or just wait for the text.</div><button class="cta outline" data-do="leave">Leave the line</button>`;
 };
 SCREENS.thread.update = drawThread;
@@ -895,7 +912,7 @@ function refresh() { const top = phone.top(), update = top && SCREENS[top.name].
 /** What the lounge suggests next. After ordering it is never "order again". */
 const nextStep = () => S.lounge.code !== 'BNA' ? null : !S.orders.length ? 'order' : !S.bookings.shower ? 'shower' : !S.bookings.tasting ? 'tasting' : S.bookings.shower.stage !== 'going' || S.nudge === 'due' ? null : S.nudge === 'sent' && !S.left ? 'board' : !S.rated ? 'rate' : null;
 const CUES = {
-  cover: '[data-do=begin]', landing: '[data-do=join]', thread: '.bubbles p:last-of-type button', wifi: '[data-do=connect]',
+  cover: '[data-do=begin]', landing: '[data-do=join]', line: '.rows [data-do=messages]', thread: '.bubbles p:last-of-type button', wifi: '[data-do=connect]',
   home: () => { const k = showerReady() ? null : nextStep(); return k === 'rate' || k === 'board' ? `[data-do=visit][data-k=${k}]` : k && `[data-do=tile][data-k=${k}]`; },
   spot: '[data-do=takeseat]', board: '[data-do=depart]',
   seat: '[data-do=start]', menu: () => cartCount() ? '.orderbar' : '.item:not(.avoid)', cart: '[data-do=place]', placed: '[data-do=home]',
@@ -1129,7 +1146,7 @@ const ACTIONS = {
 
   /* next time */
   later: () => { phone.reset(); go('later', {}, 'root'); },
-  fly: () => { Object.assign(S, { lounge: LOUNGES.HNL, seat: ['Seat 18', 'Near the family room'], cart: [], orders: [], bookings: {}, thread: [], unread: 0, soldOut: null, rated: false, nudge: null, left: false }); go('lock', {}, 'root'); },
+  fly: () => { Object.assign(S, { lounge: LOUNGES.HNL, seat: ['Seat 18', 'Near the family room'], cart: [], orders: [], bookings: {}, thread: [], unread: 0, soldOut: null, rated: false, nudge: null, left: false, typing: false }); go('lock', {}, 'root'); },
   unlock: () => go('welcome', {}, 'root'),
   usual: () => {
     const order = { no: ++S.orderNo, at: 0, lines: [{ id: usual().id, qty: 1, name: usual().name }] };
