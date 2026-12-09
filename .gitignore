@@ -1,0 +1,8 @@
+# This branch publishes four files and nothing else.
+# Everything in this folder is ignored unless it is listed below.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/404.html
+!/robots.txt
